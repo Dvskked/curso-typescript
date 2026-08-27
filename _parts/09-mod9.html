@@ -1,0 +1,455 @@
+<!-- MODULO 9: ECOSISTEMA Y HERRAMIENTAS -->
+    <section class="module" id="modulo-9" aria-labelledby="modulo-9-title">
+      <div class="container">
+        <div class="module-progress-header">
+          <span class="module-progress-label">Modulo 9 &mdash; 0/9 lecciones</span>
+          <div class="progress-bar-container"><div class="progress-fill" style="width:0%"></div></div>
+          <button class="module-back-btn" type="button" onclick="document.body.classList.remove('course-mode'); document.querySelectorAll('.module[id]').forEach(function(m){m.classList.remove('active-module')}); window.scrollTo(0,0);">Volver al inicio</button>
+        </div>
+        <header class="module-header">
+          <span class="module-badge">Modulo 09</span>
+          <h2 class="section-title" id="modulo-9-title">Ecosistema y Herramientas</h2>
+          <p class="module-desc">
+            TypeScript vive rodeado de herramientas: tsconfig a fondo, modo observador, strict mode,
+            tipos de terceros, Node, linters, testing y async/await. Este modulo te prepara para
+            proyectos reales.
+          </p>
+        </header>
+
+        <!-- Leccion 9.1 -->
+        <article class="lesson" id="leccion-9-1" aria-labelledby="leccion-9-1-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-9-1"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-9-1-title">9.1 tsconfig en profundidad</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <code>tsconfig.json</code> es el corazon de la configuracion de un proyecto TS:
+              objetivo, modulos, estrictez, inclusion y salida. Dominarlo te da control total sobre
+              la compilacion.
+            </p>            <h4 id="m9-subtema-tsc-1">Configuracion comentada</h4>            <pre class="code-block"><code>{
+  <span class="code-string">"compilerOptions"</span>: {
+    <span class="code-string">"target"</span>: <span class="code-string">"ES2022"</span>,              <span class="code-comment">// version JS de salida</span>
+    <span class="code-string">"module"</span>: <span class="code-string">"esnext"</span>,            <span class="code-comment">// sistema de modulos</span>
+    <span class="code-string">"outDir"</span>: <span class="code-string">"./dist"</span>,           <span class="code-comment">// carpeta del JS compilado</span>
+    <span class="code-string">"rootDir"</span>: <span class="code-string">"./src"</span>,           <span class="code-comment">// carpeta de codigo fuente</span>
+    <span class="code-string">"strict"</span>: <span class="code-keyword">true</span>,               <span class="code-comment">// todo el tipado estricto</span>
+    <span class="code-string">"esModuleInterop"</span>: <span class="code-keyword">true</span>,      <span class="code-comment">// importar CJS desde ESM</span>
+    <span class="code-string">"skipLibCheck"</span>: <span class="code-keyword">true</span>,          <span class="code-comment">// valida mas rapido librerias</span>
+    <span class="code-string">"forceConsistentCasingInFileNames"</span>: <span class="code-keyword">true</span>,
+    <span class="code-string">"noEmitOnError"</span>: <span class="code-keyword">true</span>         <span class="code-comment">// no emitir JS si hay errores</span>
+  },
+  <span class="code-string">"include"</span>: [<span class="code-string">"src"</span>]
+}</code></pre>            <h4 id="m9-subtema-tsc-2">Opciones que veras seguido</h4>            <pre class="code-block"><code>{
+  <span class="code-string">"compilerOptions"</span>: {
+    <span class="code-string">"lib"</span>: [<span class="code-string">"ES2022"</span>, <span class="code-string">"DOM"</span>],   <span class="code-comment">// bibliotecas de tipos cargadas</span>
+    <span class="code-string">"sourceMap"</span>: <span class="code-keyword">true</span>,           <span class="code-comment">// .map para depurar en navegador</span>
+    <span class="code-string">"downlevelIteration"</span>: <span class="code-keyword">true</span>, <span class="code-comment">// for-of en targets antiguos</span>
+    <span class="code-string">"noUnusedLocals"</span>: <span class="code-keyword">true</span>,      <span class="code-comment">// error con variables sin usar</span>
+    <span class="code-string">"noUnusedParameters"</span>: <span class="code-keyword">true</span>,
+    <span class="code-string">"baseUrl"</span>: <span class="code-string">"."</span>,
+    <span class="code-string">"paths"</span>: {
+      <span class="code-string">"@/*"</span>: [<span class="code-string">"src/*"</span>]          <span class="code-comment">// imports con alias @/util</span>
+    }
+  }
+}</code></pre>            <h4 id="m9-subtema-tsc-3">Defaults seguros para empezar</h4>            <pre class="code-block"><code><span class="code-comment">// npx tsc --init</span>
+<span class="code-comment">// npx tsc --init --target ES2022 --module esnext --strict --outDir dist</span>
+<span class="code-comment">// Genera un tsconfig completo listo para ajustar</span></code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>moduleResolution:</strong> si usas ESM puro configura
+              <code>"moduleResolution": "bundler"</code> para que tus imports sin extension sean
+              validos y modernos.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea un proyecto con <code>src</code> y
+              <code>dist</code>. Ajusta <code>target</code> entre ES5, ES2020 y ES2022 y compila el
+              mismo codigo; observa como cambia la sintaxis emitida.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 9.2 -->
+        <article class="lesson" id="leccion-9-2" aria-labelledby="leccion-9-2-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-9-2"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-9-2-title">9.2 Modo observador y compilacion</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <code>tsc --watch</code> recompila al guardar. En proyectos web modernos la
+              compilacion la hace el <em>bundler</em> (Vite, webpack); en Node vanilla usas
+              <code>ts-node</code> o <code>tsx</code> en dev.
+            </p>            <h4 id="m9-subtema-watch">Comandos del dia a dia</h4>            <pre class="code-block"><code><span class="code-comment">// Compilar una vez</span>
+npx tsc
+
+<span class="code-comment">// Modo observador (dev)</span>
+npx tsc --watch
+
+<span class="code-comment">// Verificar tipos sin emitir (CI)</span>
+npx tsc --noEmit
+
+<span class="code-comment">// Con un proyecto concreto</span>
+npx tsc -p tsconfig.build.json</code></pre>            <h4 id="m9-subtema-scripts">Scripts de package.json</h4>            <pre class="code-block"><code>{
+  <span class="code-string">"name"</span>: <span class="code-string">"mi-proyecto-ts"</span>,
+  <span class="code-string">"scripts"</span>: {
+    <span class="code-string">"build"</span>: <span class="code-string">"tsc"</span>,
+    <span class="code-string">"dev"</span>: <span class="code-string">"tsc --watch"</span>,
+    <span class="code-string">"start"</span>: <span class="code-string">"node dist/index.js"</span>,
+    <span class="code-string">"typecheck"</span>: <span class="code-string">"tsc --noEmit"</span>
+  }
+}</code></pre>            <h4 id="m9-subtema-fases">Fases en CI/CD</h4>            <pre class="code-block"><code><span class="code-comment">// En un pipeline de CI puedes hacer:</span>
+<span class="code-comment">// npm run typecheck  -> verifica tipos</span>
+<span class="code-comment">// npm run build      -> genera dist/</span>
+<span class="code-comment">// npm start          -> ejecuta el JS de produccion</span></code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>tsc --noEmit:</strong> es la forma mas rapida de "hace falta un typecheck"
+              en CI sin ensuciar la carpeta <code>dist/</code>.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Configura un proyecto con <code>build</code>,
+              <code>dev</code> y <code>typecheck</code>. Lanza <code>npm run dev</code>, agrega un
+              error de tipos y confirma que el watcher lo pinta en la terminal.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 9.3 -->
+        <article class="lesson" id="leccion-9-3" aria-labelledby="leccion-9-3-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-9-3"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-9-3-title">9.3 Strict mode completo y flags de control</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <code>strict: true</code> activa un paquete de comprobaciones que TypeScript
+              recomienda en serio: <code>noImplicitAny</code>, <code>strictNullChecks</code>,
+              <code>strictFunctionTypes</code>, <code>strictPropertyInitialization</code> y mas.
+            </p>            <h4 id="m9-subtema-strict-1">Que incluye strict</h4>            <pre class="code-block"><code><span class="code-comment">// strict es un atajo que enciende TODAS estas:</span>
+<span class="code-string">"noImplicitAny"</span>: <span class="code-keyword">true</span>,              <span class="code-comment">// any implicito -> error</span>
+<span class="code-string">"strictNullChecks"</span>: <span class="code-keyword">true</span>,          <span class="code-comment">// chequea null y undefined</span>
+<span class="code-string">"strictFunctionTypes"</span>: <span class="code-keyword">true</span>,       <span class="code-comment">// varianza de funciones</span>
+<span class="code-string">"strictBindCallApply"</span>: <span class="code-keyword">true</span>,      <span class="code-comment">// chequea bind/call/apply</span>
+<span class="code-string">"strictPropertyInitialization"</span>: <span class="code-keyword">true</span>, <span class="code-comment">// campos deben inicializarse</span>
+<span class="code-string">"noImplicitThis"</span>: <span class="code-keyword">true</span>,           <span class="code-comment">// this implicito -> error</span>
+<span class="code-string">"alwaysStrict"</span>: <span class="code-keyword">true</span>,              <span class="code-comment">// "use strict" en el JS</span></code></pre>            <h4 id="m9-subtema-strict-2">Ejemplos de errores que previene</h4>            <pre class="code-block"><code><span class="code-comment">// noImplicitAny: parametro sin tipo</span>
+<span class="code-keyword">function</span> <span class="code-func">doblar</span>(n) { <span class="code-keyword">return</span> n * <span class="code-number">2</span>; } <span class="code-comment">// Error: 'n' tiene tipo any implicito</span>
+
+<span class="code-comment">// strictNullChecks: acceder sin comprobar null</span>
+<span class="code-keyword">const</span> posibleNull: <span class="code-type">string</span> | <span class="code-keyword">null</span> = <span class="code-string">"x"</span>;
+posibleNull.<span class="code-func">length</span>; <span class="code-comment">// Error: el objeto podria ser null</span>
+
+<span class="code-comment">// strictPropertyInitialization + strictNullChecks</span>
+<span class="code-keyword">class</span> Mascota {
+  nombre: <span class="code-type">string</span>; <span class="code-comment">// Error: no inicializado (si falta en el constructor)</span>
+  <span class="code-keyword">constructor</span>() {}
+}</code></pre>            <h4 id="m9-subtema-strict-3">Ajustes utiles junto a strict</h4>            <pre class="code-block"><code>{
+  <span class="code-string">"compilerOptions"</span>: {
+    <span class="code-string">"strict"</span>: <span class="code-keyword">true</span>,
+    <span class="code-string">"noFallthroughCasesInSwitch"</span>: <span class="code-keyword">true</span>, <span class="code-comment">// switch sin break suelto</span>
+    <span class="code-string">"noUncheckedIndexedAccess"</span>: <span class="code-keyword">true</span>, <span class="code-comment">// arr[i] es T | undefined</span>
+    <span class="code-string">"exactOptionalPropertyTypes"</span>: <span class="code-keyword">false</span> <span class="code-comment">// (elige segun rigor)</span>
+  }
+}</code></pre>
+            <div class="callout callout-warning" role="alert">
+              <strong>Recomendacion:</strong> empieza <code>strict: true</code> desde el dia 1.
+              Migrar un proyecto de <code>any</code> a strict cuesta mas que mantenerlo desde cero.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Escribe codigo que viole cada flag de strict (un any
+              implicito, un null sin checkear, una propiedad sin inicializar). Activalos y
+              corrígelo hasta que compile sin errores.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 9.4 -->
+        <article class="lesson" id="leccion-9-4" aria-labelledby="leccion-9-4-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-9-4"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-9-4-title">9.4 Tipos de terceros y DefinitelyTyped</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Muchas librerias de JS no traen tipos incluidos. Los tomas de
+              <strong>DefinitelyTyped</strong> con <code>@types/nombre</code>, y si no existen,
+              declaras tu propio <code>.d.ts</code>.
+            </p>            <h4 id="m9-subtema-typo">Instalar tipos</h4>            <pre class="code-block"><code><span class="code-comment">// La libreria no trae sus tipos</span>
+npm install lodash
+
+<span class="code-comment">// Agrega los tipos desde @types</span>
+npm install -D @types/lodash
+
+<span class="code-comment">// Otros habituales</span>
+<span class="code-comment">// @types/node  @types/react  @types/express</span></code></pre>            <h4 id="m9-subtema-dts">Declaracion propia</h4>            <pre class="code-block"><code><span class="code-comment">// tipos-globales.d.ts</span>
+<span class="code-keyword">declare</span> <span class="code-keyword">function</span> <span class="code-func">miGlobal</span>(nombre: <span class="code-type">string</span>): <span class="code-type">string</span>;
+
+<span class="code-keyword">declare namespace</span> VentanaGlobal {
+  <span class="code-keyword">function</span> <span class="code-func">track</span>(evento: <span class="code-type">string</span>): <span class="code-type">void</span>;
+}
+
+<span class="code-keyword">declare const</span> API_KEY: <span class="code-type">string</span>;</code></pre>            <h4 id="m9-subtema-declarar-mod">Declarar un modulo sin tipos</h4>            <pre class="code-block"><code><span class="code-comment">// para-libreria.d.ts</span>
+<span class="code-keyword">declare module</span> <span class="code-string">"texto-plano"</span> {
+  <span class="code-keyword">export function</span> <span class="code-func">resaltar</span>(texto: <span class="code-type">string</span>): <span class="code-type">string</span>;
+  <span class="code-keyword">export function</span> <span class="code-func">limpiar</span>(texto: <span class="code-type">string</span>): <span class="code-type">string</span>;
+}</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Bundled types:</strong> cuando el paquete trae su propio
+              <code>index.d.ts</code> no hace falta <code>@types</code> (comun en Zod, Express 5,
+              Vite y la mayoria de librerias modernas).
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Instala una libreria sin tipos (o simula una) y declara un
+              modulo minimo. <code>import</code>ala y comprueba que el editor autocompleta las
+              funciones declaradas.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 9.5 -->
+        <article class="lesson" id="leccion-9-5" aria-labelledby="leccion-9-5-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-9-5"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-9-5-title">9.5 TypeScript con Node: ts-node y tsx</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              En el backend con Node puedes ejecutar TS directo con <code>ts-node</code> o
+              <code>tsx</code>, y los tipos del runtime vienen de <code>@types/node</code>.
+            </p>            <h4 id="m9-subtema-tsnode">Ejecucion en desarrollo</h4>            <pre class="code-block"><code><span class="code-comment">// Instalar el entorno</span>
+npm install -D tsx @types/node
+
+<span class="code-comment">// Ejecutar TS directamente</span>
+npx tsx src/index.ts
+
+<span class="code-comment">// En package.json</span>
+<span class="code-string">"scripts"</span>: {
+  <span class="code-string">"start"</span>: <span class="code-string">"tsx src/index.ts"</span>
+}</code></pre>            <h4 id="m9-subtema-node-2">Servidor HTTP tipado</h4>            <pre class="code-block"><code><span class="code-keyword">import</span> { createServer, IncomingMessage, ServerResponse } <span class="code-keyword">from</span> <span class="code-string">"node:http"</span>;
+
+<span class="code-keyword">const</span> servidor = <span class="code-func">createServer</span>(
+  (req: IncomingMessage, res: ServerResponse) =&gt; {
+    res.<span class="code-func">writeHead</span>(<span class="code-number">200</span>, { <span class="code-string">"content-type"</span>: <span class="code-string">"text/plain"</span> });
+    res.<span class="code-func">end</span>(<span class="code-string">"Hello, TypeScript"</span>);
+  }
+);
+
+servidor.<span class="code-func">listen</span>(<span class="code-number">3000</span>, () =&gt; {
+  console.<span class="code-func">log</span>(<span class="code-string">"Servidor en http://localhost:3000"</span>);
+});</code></pre>            <h4 id="m9-subtema-node-3">Tipos de proceso y entorno</h4>            <pre class="code-block"><code><span class="code-keyword">import</span> process <span class="code-keyword">from</span> <span class="code-string">"node:process"</span>;
+
+<span class="code-keyword">const</span> puerto = <span class="code-type">Number</span>(process.env.PORT) || <span class="code-number">3000</span>;
+console.<span class="code-func">log</span>(<span class="code-string">`NODE_ENV=</span><span class="code-keyword">${</span>process.env.NODE_ENV ?? <span class="code-string">"development"</span><span class="code-keyword">}</span><span class="code-string">, puerto=</span><span class="code-keyword">${</span>puerto<span class="code-keyword">}</span><span class="code-string">`</span>);
+
+process.<span class="code-func">on</span>(<span class="code-string">"uncaughtException"</span>, (error: Error) =&gt; {
+  console.<span class="code-func">error</span>(<span class="code-string">"Error no capturado"</span>, error);
+});</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Node con tipos:</strong> <code>@types/node</code> provee los tipos de
+              <code>process</code>, <code>fs</code>, <code>http</code>, streams y mas. Sin el,
+              <code>require</code>/import de node fallara al compilar.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Escribe un servidor con <code>node:http</code> que sirva
+              una ruta <code>/api/tareas</code> devolviendo JSON tipado. Agrega log del method y de
+              la URL de cada request.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 9.6 -->
+        <article class="lesson" id="leccion-9-6" aria-labelledby="leccion-9-6-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-9-6"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-9-6-title">9.6 Linters y formatters: ESLint + Prettier</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <strong>ESLint</strong> vigila las reglas de estilo y errores de logica;
+              <strong>Prettier</strong> formatea. Juntos producen codigo consistente y libre de
+              distracciones.
+            </p>            <h4 id="m9-subtema-eslint">Flat config con TS</h4>            <pre class="code-block"><code><span class="code-comment">// eslint.config.js (flat config)</span>
+<span class="code-keyword">import</span> tseslint <span class="code-keyword">from</span> <span class="code-string">"typescript-eslint"</span>;
+
+<span class="code-keyword">export default</span> tseslint.<span class="code-func">config</span>(
+  tseslint.<span class="code-func">configs</span>.recommended,
+  {
+    rules: {
+      <span class="code-string">"@typescript-eslint/no-explicit-any"</span>: <span class="code-string">"warn"</span>,
+      <span class="code-string">"@typescript-eslint/no-unused-vars"</span>: <span class="code-string">"error"</span>,
+    },
+  }
+);</code></pre>            <h4 id="m9-subtema-prettier">Prettier</h4>            <pre class="code-block"><code><span class="code-comment">// .prettierrc</span>
+{
+  <span class="code-string">"semi"</span>: <span class="code-keyword">true</span>,
+  <span class="code-string">"singleQuote"</span>: <span class="code-keyword">true</span>,
+  <span class="code-string">"trailingComma"</span>: <span class="code-string">"all"</span>,
+  <span class="code-string">"printWidth"</span>: 90
+}</code></pre>            <h4 id="m9-subtema-scripts-2">Integracion con scripts</h4>            <pre class="code-block"><code><span class="code-string">"scripts"</span>: {
+  <span class="code-string">"lint"</span>: <span class="code-string">"eslint src --ext .ts"</span>,
+  <span class="code-string">"format"</span>: <span class="code-string">"prettier --write ."</span>,
+  <span class="code-string">"check"</span>: <span class="code-string">"npm run typecheck && npm run lint"</span>
+}</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Reglas de oro:</strong> Prettier formatea (espacios, comillas) y ESLint cuida
+              la calidad (any, unused, null-checks). No compiten: cada uno hace una cosa y va en su
+              script.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Configura ESLint + Prettier en un proyecto pequeno.
+              Desactiva una regla con un comentario <code>/* eslint-disable */</code>, ejecuta
+              <code>npm run lint</code> y <code>npm run format</code> para ver la diferencia.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 9.7 -->
+        <article class="lesson" id="leccion-9-7" aria-labelledby="leccion-9-7-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-9-7"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-9-7-title">9.7 Testing con TypeScript (Vitest)</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <strong>Vitest</strong> corre tests TS de forma nativa. Los tests se benefician de los
+              tipos: tus datos de prueba deben cumplir las mismas interfaces que el codigo.
+            </p>            <h4 id="m9-subtema-vitest">Instalar y configurar</h4>            <pre class="code-block"><code>npm install -D vitest</code></pre>            <h4 id="m9-subtema-vitest-2">Primeros tests</h4>            <pre class="code-block"><code><span class="code-comment">// operaciones.ts</span>
+<span class="code-keyword">export function</span> <span class="code-func">iva</span>(precio: <span class="code-type">number</span>, tasa = <span class="code-number">0.19</span>): <span class="code-type">number</span> {
+  <span class="code-keyword">return</span> precio * (<span class="code-number">1</span> + tasa);
+}
+
+<span class="code-comment">// operaciones.test.ts</span>
+<span class="code-keyword">import</span> { <span class="code-func">describe</span>, <span class="code-func">it</span>, <span class="code-func">expect</span> } <span class="code-keyword">from</span> <span class="code-string">"vitest"</span>;
+<span class="code-keyword">import</span> { <span class="code-func">iva</span> } <span class="code-keyword">from</span> <span class="code-string">"./operaciones"</span>;
+
+<span class="code-func">describe</span>(<span class="code-string">"iva"</span>, () =&gt; {
+  <span class="code-func">it</span>(<span class="code-string">"aplica la tasa por defecto"</span>, () =&gt; {
+    <span class="code-func">expect</span>(<span class="code-func">iva</span>(<span class="code-number">100</span>)).<span class="code-func">toBeCloseTo</span>(<span class="code-number">119</span>);
+  });
+
+  <span class="code-func">it</span>(<span class="code-string">"acepta tasa personalizada"</span>, () =&gt; {
+    <span class="code-func">expect</span>(<span class="code-func">iva</span>(<span class="code-number">100</span>, <span class="code-number">0</span>)).<span class="code-func">toBe</span>(<span class="code-number">100</span>);
+  });
+});</code></pre>            <h4 id="m9-subtema-vitest-3">Tests tipados con fakes</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Usuario {
+  id: <span class="code-type">number</span>;
+  rol: <span class="code-string">"admin"</span> | <span class="code-string">"usuario"</span>;
+}
+
+<span class="code-keyword">function</span> <span class="code-func">puedeBorrar</span>(usuario: <span class="code-type">Usuario</span>): <span class="code-type">boolean</span> {
+  <span class="code-keyword">return</span> usuario.rol === <span class="code-string">"admin"</span>;
+}
+
+<span class="code-keyword">it</span>(<span class="code-string">"el admin puede borrar"</span>, () =&gt; {
+  <span class="code-keyword">const</span> admin: <span class="code-type">Usuario</span> = { id: <span class="code-number">1</span>, rol: <span class="code-string">"admin"</span> };
+  <span class="code-func">expect</span>(<span class="code-func">puedeBorrar</span>(admin)).<span class="code-func">toBe</span>(<span class="code-keyword">true</span>);
+});</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Motivo de existir:</strong> si el falso no cumple la interface, el test no
+              compila. Ese refuerzo evita tests que mienten.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Escribe tests para tu repositorio generico del modulo 7:
+              guardar/actualizar/eliminar y que <code>todos()</code> devuelva una copia. Usa
+              <code>expect</code> con datos que cumplan <code>ConId</code>.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 9.8 -->
+        <article class="lesson" id="leccion-9-8" aria-labelledby="leccion-9-8-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-9-8"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-9-8-title">9.8 Promesas y async/await tipado</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <code>Promise&lt;T&gt;</code> y <code>async</code>/<code>await</code> llevan el tipo
+              del valor resuelto por todo el flujo asincrono. <code>Promise.all</code> combina
+              varias con su union de tipos.
+            </p>            <h4 id="m9-subtema-pro-1">Tipos de promesas</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">esperar</span>(ms: <span class="code-type">number</span>): <span class="code-keyword">Promise</span>&lt;<span class="code-type">void</span>&gt; {
+  <span class="code-keyword">return new</span> Promise(resolve =&gt; setTimeout(resolve, ms));
+}
+
+<span class="code-keyword">async function</span> <span class="code-func">tomarPausa</span>(): <span class="code-keyword">Promise</span>&lt;<span class="code-type">string</span>&gt; {
+  <span class="code-keyword">await</span> <span class="code-func">esperar</span>(<span class="code-number">500</span>);
+  <span class="code-keyword">return</span> <span class="code-string">"listo"</span>; <span class="code-comment">// el retorno se envuelve en Promise</span>
+}</code></pre>            <h4 id="m9-subtema-pro-2">Promise.all tipado</h4>            <pre class="code-block"><code><span class="code-keyword">async function</span> <span class="code-func">cargarTodo</span>() {
+  <span class="code-keyword">const</span> [usuario, pedidos, config] = <span class="code-keyword">await Promise.all</span>([
+    <span class="code-func">obtener</span>&lt;UsuarioApi&gt;(<span class="code-string">"/usuarios/1"</span>),
+    <span class="code-func">obtener</span>&lt;Pedido[]&gt;(<span class="code-string">"/pedidos"</span>),
+    <span class="code-func">obtener</span>&lt;ConfiguracionGeneral&gt;(<span class="code-string">"/config"</span>),
+  ]);
+
+  <span class="code-comment">// cada elemento conserva SU tipo</span>
+  console.<span class="code-func">log</span>(usuario.nombre, pedidos.length, config.modo);
+}</code></pre>            <h4 id="m9-subtema-pro-3">Resultados parciales con allSettled</h4>            <pre class="code-block"><code><span class="code-keyword">async function</span> <span class="code-func">revisarEnlaces</span>(urls: <span class="code-type">string[]</span>) {
+  <span class="code-keyword">const</span> resultados = <span class="code-keyword">await Promise.allSettled</span>(
+    urls.<span class="code-func">map</span>(url =&gt; <span class="code-func">fetch</span>(url))
+  );
+
+  resultados.<span class="code-func">forEach</span>(r =&gt; {
+    <span class="code-keyword">if</span> (r.status === <span class="code-string">"fulfilled"</span>) {
+      console.<span class="code-func">log</span>(<span class="code-string">"ok"</span>, r.value.url);
+    } <span class="code-keyword">else</span> {
+      console.<span class="code-func">log</span>(<span class="code-string">"fallo"</span>, r.reason);
+    }
+  });
+}</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>all vs allSettled:</strong> <code>Promise.all</code> falla ante el primer
+              rechazo; <code>allSettled</code> devuelve estados y no se detiene. Elige segun el
+              comportamiento que necesites.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Escribe <code>analizar(archivos: string[])</code> que lea
+              varios archivos con <code>Promise.all</code> y devuelva conteo de lineas por archivo.
+              Maneja el error de un archivo que no exista con try/catch tipado.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 9.9 -->
+        <article class="lesson" id="leccion-9-9" aria-labelledby="leccion-9-9-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-9-9"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-9-9-title">9.9 Ecosistema real: frameworks y librerias</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              TypeScript es el lenguaje principal del ecosistema web moderno: React, Vue, Express,
+              NestJS, Next.js. El mismo material que aprendiste se aplica con sus convenciones
+              particulares.
+            </p>            <h4 id="m9-subtema-fw-1">React con TypeScript</h4>            <pre class="code-block"><code><span class="code-keyword">import</span> { useState } <span class="code-keyword">from</span> <span class="code-string">"react"</span>;
+
+<span class="code-keyword">type</span> Props = { titulo: <span class="code-type">string</span>; contadorInicial?: <span class="code-type">number</span> };
+
+<span class="code-keyword">function</span> <span class="code-func">TarjetaContador</span>({ titulo, contadorInicial = <span class="code-number">0</span> }: <span class="code-type">Props</span>) {
+  <span class="code-keyword">const</span> [contador, setContador] = useState(contadorInicial);
+
+  <span class="code-keyword">return</span> (
+    &lt;div&gt;
+      &lt;h3&gt;{titulo}&lt;/h3&gt;
+      &lt;p&gt;Valor: {contador}&lt;/p&gt;
+      &lt;button onClick={() =&gt; setContador(c =&gt; c + 1)}&gt;+&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>            <h4 id="m9-subtema-fw-2">Express con TypeScript</h4>            <pre class="code-block"><code><span class="code-keyword">import</span> express, { <span class="code-type">Request</span>, <span class="code-type">Response</span> } <span class="code-keyword">from</span> <span class="code-string">"express"</span>;
+
+<span class="code-keyword">const</span> app = <span class="code-func">express</span>();
+
+app.<span class="code-func">get</span>(<span class="code-string">"/saludar"</span>, (req: <span class="code-type">Request</span>, res: <span class="code-type">Response</span>): <span class="code-type">void</span> =&gt; {
+  <span class="code-keyword">const</span> nombre = req.query.nombre ?? <span class="code-string">"mundo"</span>;
+  res.<span class="code-func">json</span>({ mensaje: <span class="code-string">`Hola </span><span class="code-keyword">${</span>nombre<span class="code-keyword">}</span><span class="code-string">`</span> });
+});</code></pre>            <h4 id="m9-subtema-plantillas">Plantillas listas (CLIs)</h4>            <pre class="code-block"><code><span class="code-comment">// Proyectos que nacen con TS ya configurado</span>
+npm create vite@latest mi-app -- --template react-ts
+npx create-next-app@latest mi-app --ts
+npx nest new mi-api
+npm create vue@latest mi-vue</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Lo que ya dominas se extrapola:</strong> props tipadas, hooks genericos, rutas
+              con tipos... Lo que aprendiste en los modulos 4-7 es la base de estas cascaras.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea un proyecto con una plantilla TS (Vite o Next).
+              Escribe un componente/hoja con props tipadas y un fetch tipado a una API publica,
+              incluyendo sus estados de carga y error.
+            </div>          </div>
+        </article>
+      </div>
+      <div class="module-next-bar">
+        <h3>Siguiente: Modulo 10 &mdash; Proyecto Final Integrador</h3>
+        <p>Continua tu aprendizaje con el siguiente modulo</p>
+        <button class="btn btn-primary module-next-btn" data-next="10">Siguiente Modulo &rarr;</button>
+      </div>
+    </section>

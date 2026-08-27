@@ -1,0 +1,639 @@
+<!-- MODULO 6: CLASES Y POO -->
+    <section class="module" id="modulo-6" aria-labelledby="modulo-6-title">
+      <div class="container">
+        <div class="module-progress-header">
+          <span class="module-progress-label">Modulo 6 &mdash; 0/9 lecciones</span>
+          <div class="progress-bar-container"><div class="progress-fill" style="width:0%"></div></div>
+          <button class="module-back-btn" type="button" onclick="document.body.classList.remove('course-mode'); document.querySelectorAll('.module[id]').forEach(function(m){m.classList.remove('active-module')}); window.scrollTo(0,0);">Volver al inicio</button>
+        </div>
+        <header class="module-header">
+          <span class="module-badge">Modulo 06</span>
+          <h2 class="section-title" id="modulo-6-title">Clases y POO</h2>
+          <p class="module-desc">
+            La Programacion Orientada a Objetos (POO) organiza el codigo en objetos con estado y
+            comportamiento. En este modulo: clases, constructores con sintaxis de parametros,
+            modificadores de acceso, herencia, abstractos, estaticos, getters y setters.
+          </p>
+        </header>
+
+        <!-- Leccion 6.1 -->
+        <article class="lesson" id="leccion-6-1" aria-labelledby="leccion-6-1-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-6-1"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-6-1-title">6.1 Clases con TypeScript</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Las clases en TypeScript agregan <strong>tipos</strong> y <strong>modificadores</strong>
+              a las clases de JavaScript. Declara campos, constructor y metodos y TypeScript valida
+              cada acceso.
+            </p>            <h4 id="m6-subtema-clase">Clase basica tipada</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> Persona {
+  nombre: <span class="code-type">string</span>;
+  edad: <span class="code-type">number</span>;
+
+  <span class="code-keyword">constructor</span>(nombre: <span class="code-type">string</span>, edad: <span class="code-type">number</span>) {
+    <span class="code-keyword">this</span>.nombre = nombre;
+    <span class="code-keyword">this</span>.edad = edad;
+  }
+
+  <span class="code-func">saludar</span>(): <span class="code-type">string</span> {
+    <span class="code-keyword">return</span> <span class="code-string">`Hola, soy </span><span class="code-keyword">${</span><span class="code-keyword">this</span>.nombre<span class="code-keyword">}</span><span class="code-string">`</span>;
+  }
+}
+
+<span class="code-keyword">const</span> ana = <span class="code-keyword">new</span> Persona(<span class="code-string">"Ana"</span>, <span class="code-number">26</span>);
+console.<span class="code-func">log</span>(ana.<span class="code-func">saludar</span>()); <span class="code-comment">// Hola, soy Ana</span></code></pre>            <h4 id="m6-subtema-param">Sintaxis de parametros de propiedad (shorthand)</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> Producto {
+  <span class="code-keyword">constructor</span>(
+    <span class="code-keyword">public</span> id: <span class="code-type">number</span>,
+    <span class="code-keyword">public</span> nombre: <span class="code-type">string</span>,
+    <span class="code-keyword">public</span> precio: <span class="code-type">number</span>
+  ) {}
+
+  <span class="code-func">precioConIva</span>(iva = <span class="code-number">0.19</span>): <span class="code-type">number</span> {
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.precio * (<span class="code-number">1</span> + iva);
+  }
+}
+
+<span class="code-keyword">const</span> mouse = <span class="code-keyword">new</span> Producto(<span class="code-number">1</span>, <span class="code-string">"Mouse"</span>, <span class="code-number">35</span>);
+console.<span class="code-func">log</span>(mouse.<span class="code-func">precioConIva</span>().<span class="code-func">toFixed</span>(<span class="code-number">2</span>)); <span class="code-comment">// 41.65</span></code></pre>            <h4 id="m6-subtema-campos">Campos con inicializadores</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> Contador {
+  cuenta = <span class="code-number">0</span>; <span class="code-comment">// se inicializa al instanciar</span>
+  readonly etiqueta: <span class="code-type">string</span>;
+
+  <span class="code-keyword">constructor</span>(etiqueta: <span class="code-type">string</span>) {
+    <span class="code-keyword">this</span>.etiqueta = etiqueta; <span class="code-comment">// readonly: solo asignable en el constructor</span>
+  }
+
+  <span class="code-func">sumar</span>(n: <span class="code-type">number</span>): <span class="code-type">void</span> {
+    <span class="code-keyword">this</span>.cuenta += n;
+  }
+}</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Sintaxis de parametros:</strong> <code>constructor(public id)</code> crea,
+              asigna el campo y lo publica en una sola linea. Es el estandar en los proyectos
+              Angular y NestJS.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea <code>CuentaBancaria</code> con
+              <code>titular</code>, <code>saldo</code> y metodos <code>depositar</code> y
+              <code>retirar</code> (valida que no quede negativo). Reescríbela con la sintaxis de
+              parametros.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 6.2 -->
+        <article class="lesson" id="leccion-6-2" aria-labelledby="leccion-6-2-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-6-2"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-6-2-title">6.2 Modificadores de acceso</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <code>public</code>, <code>private</code> y <code>protected</code> controlan quien
+              puede ver o tocar los campos y metodos de una clase. Es la base del
+              <strong>encapsulamiento</strong>.
+            </p>            <h4 id="m6-subtema-public">public (por defecto)</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> Vehiculo {
+  <span class="code-keyword">public</span> marca: <span class="code-type">string</span>; <span class="code-comment">// public se puede omitir</span>
+
+  <span class="code-keyword">constructor</span>(marca: <span class="code-type">string</span>) {
+    <span class="code-keyword">this</span>.marca = marca;
+  }
+
+  <span class="code-func">arrancar</span>(): <span class="code-type">void</span> {
+    console.<span class="code-func">log</span>(<span class="code-string">`</span><span class="code-keyword">${</span><span class="code-keyword">this</span>.marca<span class="code-keyword">}</span><span class="code-string"> arrancando...`</span>);
+  }
+}
+
+<span class="code-keyword">const</span> auto = <span class="code-keyword">new</span> Vehiculo(<span class="code-string">"Toyota"</span>);
+console.<span class="code-func">log</span>(auto.marca);  <span class="code-comment">// accesible desde fuera</span>
+auto.<span class="code-func">arrancar</span>();         <span class="code-comment">// accesible desde fuera</span></code></pre>            <h4 id="m6-subtema-private">private: solo dentro de la clase</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> CajaFuerte {
+  <span class="code-keyword">private</span> clave: <span class="code-type">string</span>;
+  <span class="code-keyword">private</span> saldo = <span class="code-number">0</span>;
+
+  <span class="code-keyword">constructor</span>(clave: <span class="code-type">string</span>) {
+    <span class="code-keyword">this</span>.clave = clave;
+  }
+
+  <span class="code-func">ingresar</span>(clave: <span class="code-type">string</span>, monto: <span class="code-type">number</span>): <span class="code-type">void</span> {
+    <span class="code-keyword">if</span> (clave !== <span class="code-keyword">this</span>.clave) <span class="code-keyword">return</span>;
+    <span class="code-keyword">this</span>.saldo += monto;
+  }
+
+  <span class="code-func">consultar</span>(clave: <span class="code-type">string</span>): <span class="code-type">number</span> {
+    <span class="code-keyword">return</span> clave === <span class="code-keyword">this</span>.clave ? <span class="code-keyword">this</span>.saldo : -<span class="code-number">1</span>;
+  }
+}
+
+<span class="code-keyword">const</span> caja = <span class="code-keyword">new</span> CajaFuerte(<span class="code-string">"1234"</span>);
+caja.<span class="code-func">ingresar</span>(<span class="code-string">"1234"</span>, <span class="code-number">500</span>);
+<span class="code-comment">// caja.saldo = 999; // Error: propiedad privada</span>
+console.<span class="code-func">log</span>(caja.<span class="code-func">consultar</span>(<span class="code-string">"1234"</span>)); <span class="code-comment">// 500</span></code></pre>            <h4 id="m6-subtema-protected">protected: accesible en herencia</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> Empleado {
+  <span class="code-keyword">protected</span> sueldoBase: <span class="code-type">number</span>;
+
+  <span class="code-keyword">constructor</span>(sueldoBase: <span class="code-type">number</span>) {
+    <span class="code-keyword">this</span>.sueldoBase = sueldoBase;
+  }
+}
+
+<span class="code-keyword">class</span> Comercial extends <span class="code-type">Empleado</span> {
+  <span class="code-keyword">constructor</span>(sueldoBase: <span class="code-type">number</span>, <span class="code-keyword">private</span> comision: <span class="code-type">number</span>) {
+    <span class="code-keyword">super</span>(sueldoBase);
+  }
+
+  <span class="code-func">calcularPago</span>(): <span class="code-type">number</span> {
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.sueldoBase + <span class="code-keyword">this</span>.comision; <span class="code-comment">// protected se hereda</span>
+  }
+}
+<span class="code-comment">// new Comercial(1000, 200).sueldoBase; // Error: fuera de la jerarquia</span></code></pre>
+            <div class="callout callout-info" role="note">
+              <strong># vs private:</strong> <code>#campo</code> es el encapasulado nativo de JS
+              (verdadero en runtime); <code>private</code> solo es de compilacion. En equipos TS se
+              usa <code>private</code> y a veces <code>#</code> cuando importa el runtime.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Modela <code>CuentaBancaria</code> con
+              <code>saldo</code> privado y metodos publicos <code>depositar</code>,
+              <code>retirar</code> y <code>mostrarSaldo</code>. Hereda una <code>CuentaPremium</code>
+              que use <code>protected</code> y agrege un bonus de deposito.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 6.3 -->
+        <article class="lesson" id="leccion-6-3" aria-labelledby="leccion-6-3-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-6-3"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-6-3-title">6.3 Herencia, super y sobrecarga de metodos</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Con <code>extends</code> una clase hija hereda campos y metodos; con
+              <code>super()</code> llamas al constructor padre. TypeScript exige que las clases
+              hijas llamen a <code>super</code> antes de usar <code>this</code>.
+            </p>            <h4 id="m6-subtema-herencia">Herencia basica</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> Animal {
+  <span class="code-keyword">constructor</span>(<span class="code-keyword">public</span> nombre: <span class="code-type">string</span>) {}
+
+  <span class="code-func">sonido</span>(): <span class="code-type">string</span> {
+    <span class="code-keyword">return</span> <span class="code-string">"...</span>;
+  }
+}
+
+<span class="code-keyword">class</span> Perro extends <span class="code-type">Animal</span> {
+  <span class="code-func">sonido</span>(): <span class="code-type">string</span> { <span class="code-comment">// override del metodo</span>
+    <span class="code-keyword">return</span> <span class="code-string">"Guau"</span>;
+  }
+}
+
+<span class="code-keyword">const</span> firulais = <span class="code-keyword">new</span> Perro(<span class="code-string">"Firulais"</span>);
+console.<span class="code-func">log</span>(firulais.nombre, firulais.<span class="code-func">sonido</span>()); <span class="code-comment">// Firulais Guau</span></code></pre>            <h4 id="m6-subtema-super">super para reutilizar el padre</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> VehiculoMotor {
+  <span class="code-keyword">constructor</span>(<span class="code-keyword">public</span> marca: <span class="code-type">string</span>, <span class="code-keyword">public</span> modelo: <span class="code-type">string</span>) {}
+
+  <span class="code-func">descripcion</span>(): <span class="code-type">string</span> {
+    <span class="code-keyword">return</span> <span class="code-string">`</span><span class="code-keyword">${</span><span class="code-keyword">this</span>.marca<span class="code-keyword">}</span><span class="code-string"> </span><span class="code-keyword">${</span><span class="code-keyword">this</span>.modelo<span class="code-keyword">}</span><span class="code-string">`</span>;
+  }
+}
+
+<span class="code-keyword">class</span> Moto extends <span class="code-type">VehiculoMotor</span> {
+  <span class="code-keyword">constructor</span>(marca: <span class="code-type">string</span>, modelo: <span class="code-type">string</span>, <span class="code-keyword">public</span> cilindraje: <span class="code-type">number</span>) {
+    <span class="code-keyword">super</span>(marca, modelo); <span class="code-comment">// obligatorio antes de this</span>
+  }
+
+  <span class="code-func">descripcion</span>(): <span class="code-type">string</span> {
+    <span class="code-keyword">return</span> <span class="code-func">super</span>.descripcion() + <span class="code-string">` (</span><span class="code-keyword">${</span><span class="code-keyword">this</span>.cilindraje<span class="code-keyword">}</span><span class="code-string"> cc)`</span>;
+  }
+}</code></pre>            <h4 id="m6-subtema-override">override explicito</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> Base {
+  <span class="code-func">accion</span>(): <span class="code-type">void</span> {}
+}
+
+<span class="code-keyword">class</span> Derivada extends <span class="code-type">Base</span> {
+  <span class="code-keyword">override</span> <span class="code-func">accion</span>(): <span class="code-type">void</span> {} <span class="code-comment">// sin "override" seria solo un metodo nuevo</span>
+}</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Sin "override"?</strong> Puedes reescribir metodos sin la palabra, pero
+              declararlo hace que TypeScript avise si el metodo base deja de existir o cambia su
+              firma. Guarda de errores silenciosos al refactorizar.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Construye <code>Figura</code> con <code>nombre</code>,
+              <code>perimetro()</code> y <code>area()</code>; luego <code>Cuadrado</code> y
+              <code>Circulo</code> que la extiendan y <code>super</code> no sea necesario, sin
+              embargo heredan el campo. Agrega <code>override</code> en cada metodo reescrito.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 6.4 -->
+        <article class="lesson" id="leccion-6-4" aria-labelledby="leccion-6-4-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-6-4"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-6-4-title">6.4 Clases abstractas</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Una clase <strong>abstracta</strong> define el contrato y deja metodos sin implementar
+              (<code>abstract</code>) que las hijas deben completar. No se puede instanciar: sirve
+              de plantilla para una familia de clases.
+            </p>            <h4 id="m6-subtema-abs">Clase abstracta</h4>            <pre class="code-block"><code><span class="code-keyword">abstract class</span> Pagare {
+  <span class="code-keyword">constructor</span>(<span class="code-keyword">public</span> monto: <span class="code-type">number</span>) {}
+
+  <span class="code-keyword">abstract</span> <span class="code-func">calcularInteres</span>(): <span class="code-type">number</span>;
+  <span class="code-keyword">abstract</span> <span class="code-func">vencimiento</span>(): <span class="code-type">string</span>;
+
+  <span class="code-func">total</span>(): <span class="code-type">number</span> {  <span class="code-comment">// metodo concreto, se hereda tal cual</span>
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.monto + <span class="code-keyword">this</span>.<span class="code-func">calcularInteres</span>();
+  }
+}
+<span class="code-comment">// new Pagare(100); // Error: clase abstracta no instanciable</span></code></pre>            <h4 id="m6-subtema-abs-hija">Implementacion en hijas</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> Credito extends <span class="code-type">Pagare</span> {
+  <span class="code-keyword">constructor</span>(monto: <span class="code-type">number</span>, <span class="code-keyword">private</span> meses: <span class="code-type">number</span>, <span class="code-keyword">private</span> tasa: <span class="code-type">number</span>) {
+    <span class="code-keyword">super</span>(monto);
+  }
+
+  <span class="code-func">calcularInteres</span>(): <span class="code-type">number</span> {
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.monto * <span class="code-keyword">this</span>.tasa / <span class="code-number">100</span>;
+  }
+
+  <span class="code-func">vencimiento</span>(): <span class="code-type">string</span> {
+    <span class="code-keyword">return</span> <span class="code-string">`Pago a </span><span class="code-keyword">${</span><span class="code-keyword">this</span>.meses<span class="code-keyword">}</span><span class="code-string"> meses`</span>;
+  }
+}
+
+<span class="code-keyword">class</span> Contado extends <span class="code-type">Pagare</span> {
+  <span class="code-func">calcularInteres</span>(): <span class="code-type">number</span> { <span class="code-keyword">return</span> <span class="code-number">0</span>; }
+  <span class="code-func">vencimiento</span>(): <span class="code-type">string</span> { <span class="code-keyword">return</span> <span class="code-string">"Pago inmediato"</span>; }
+}
+
+<span class="code-keyword">const</span> prestamo = <span class="code-keyword">new</span> Credito(<span class="code-number">100000</span>, <span class="code-number">12</span>, <span class="code-number">2.5</span>);
+console.<span class="code-func">log</span>(prestamo.<span class="code-func">total</span>(), prestamo.<span class="code-func">vencimiento</span>());</code></pre>            <h4 id="m6-subtema-polimorfismo">Polimorfismo</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">resumen</span>(pagare: <span class="code-type">Pagare</span>): <span class="code-type">string</span> {
+  <span class="code-keyword">return</span> <span class="code-string">`Total </span><span class="code-keyword">${</span>pagare.<span class="code-func">total</span>()<span class="code-keyword">}</span><span class="code-string"> - </span><span class="code-keyword">${</span>pagare.<span class="code-func">vencimiento</span>()<span class="code-keyword">}</span><span class="code-string">`</span>;
+}
+
+console.<span class="code-func">log</span>(<span class="code-func">resumen</span>(<span class="code-keyword">new</span> Contado(<span class="code-number">5000</span>)));
+<span class="code-comment">// la funcion no sabe ni le importa QUÉ hija es: solo el contrato</span></code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>abstract vs interface:</strong> las interfaces solo declaran contrato; las
+              clases abstractas ademas pueden llevar logica compartida. Usa interfaces para
+              contratos amplios y abstractas para jerarquias con comportamiento en comun.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea <code>Reporte</code> abstracto con
+              <code>obtenerDatos()</code> abstracto y <code>imprimir()</code> concreto que
+              consume <code>obtenerDatos()</code>. Implementa <code>ReporteVentas</code> y
+              <code>ReporteUsuarios</code>.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 6.5 -->
+        <article class="lesson" id="leccion-6-5" aria-labelledby="leccion-6-5-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-6-5"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-6-5-title">6.5 Static, miembros de clase</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Los miembros <code>static</code> existen en la <strong>clase</strong>, no en cada
+              instancia. Compartes valores y metodos entre todas las instancias; ideales para
+              contadores, configuraciones y fabricas.
+            </p>            <h4 id="m6-subtema-static">Propiedades static</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> Configuracion {
+  <span class="code-keyword">static</span> version = <span class="code-string">"1.4.0"</span>;
+  <span class="code-keyword">static</span> readonly urlBase = <span class="code-string">"https://api.example.com"</span>;
+}
+
+console.<span class="code-func">log</span>(Configuracion.version); <span class="code-comment">// 1.4.0</span>
+console.<span class="code-func">log</span>(Configuracion.urlBase); <span class="code-comment">// se accede por la Clase, no por la instancia</span>
+<span class="code-comment">// const c = new Configuracion(); c.version; // Error</span></code></pre>            <h4 id="m6-subtema-metodos">Metodos static y fabricas</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> Usuario {
+  <span class="code-keyword">constructor</span>(<span class="code-keyword">public</span> email: <span class="code-type">string</span>, <span class="code-keyword">public</span> rol: <span class="code-type">string</span> = <span class="code-string">"lector"</span>) {}
+
+  <span class="code-keyword">static</span> <span class="code-func">vincular</span>(a: <span class="code-type">Usuario</span>, b: <span class="code-type">Usuario</span>): <span class="code-type">void</span> {
+    console.<span class="code-func">log</span>(<span class="code-string">`Vinculando </span><span class="code-keyword">${</span>a.email<span class="code-keyword">}</span><span class="code-string"> y </span><span class="code-keyword">${</span>b.email<span class="code-keyword">}</span><span class="code-string">`</span>);
+  }
+
+  <span class="code-keyword">static</span> <span class="code-func">deObjeto</span>(datos: { email: <span class="code-type">string</span>; rol?: <span class="code-type">string</span> }): <span class="code-type">Usuario</span> {
+    <span class="code-keyword">return new</span> Usuario(datos.email, datos.rol);
+  }
+}
+
+<span class="code-keyword">const</span> ana = Usuario.<span class="code-func">deObjeto</span>({ email: <span class="code-string">"ana@mail.com"</span>, rol: <span class="code-string">"admin"</span> });
+console.<span class="code-func">log</span>(ana.rol); <span class="code-comment">// admin</span></code></pre>            <h4 id="m6-subtema-contador">Contador de instancias</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> Ticket {
+  <span class="code-keyword">private static</span> total = <span class="code-number">0</span>;
+
+  <span class="code-keyword">static</span> <span class="code-func">generarNuevo</span>(): <span class="code-type">Ticket</span> {
+    Ticket.total++;
+    <span class="code-keyword">return new</span> Ticket(<span class="code-string">`T-</span><span class="code-keyword">${</span>Ticket.total<span class="code-keyword">}</span><span class="code-string">`</span>);
+  }
+
+  <span class="code-keyword">constructor</span>(<span class="code-keyword">public</span> numero: <span class="code-type">string</span>) {}
+}
+
+<span class="code-keyword">const</span> t1 = Ticket.<span class="code-func">generarNuevo</span>();
+<span class="code-keyword">const</span> t2 = Ticket.<span class="code-func">generarNuevo</span>();
+console.<span class="code-func">log</span>(t1.numero, t2.numero); <span class="code-comment">// T-1 T-2</span></code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Detalle:</strong> el contador <code>static total</code> es privado y crece con
+              cada llamada a <code>generarNuevo</code>. Los ids son autoincrementales y validos
+              para toda la aplicacion.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea <code>Logger</code> con un array estatico de
+              <code>registros</code> y metodos estaticos <code>info</code>, <code>warn</code> y
+              <code>todos()</code>. Registra 3 mensajes y listalos.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 6.6 -->
+        <article class="lesson" id="leccion-6-6" aria-labelledby="leccion-6-6-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-6-6"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-6-6-title">6.6 Getters y setters</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Con <code>get</code> y <code>set</code> controlas el acceso a un campo: validaciones,
+              transformaciones y calculos con una API limpia. LOS campos privados se exponen por
+              metodos de acceso.
+            </p>            <h4 id="m6-subtema-getset">Getter y setter</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> Temperatura {
+  <span class="code-keyword">private</span> _grados: <span class="code-type">number</span>;
+
+  <span class="code-keyword">constructor</span>(gradosC: <span class="code-type">number</span>) {
+    <span class="code-keyword">this</span>._grados = gradosC;
+  }
+
+  <span class="code-func">get</span> celsius(): <span class="code-type">number</span> {
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>._grados;
+  }
+
+  <span class="code-func">set</span> celsius(valor: <span class="code-type">number</span>) {
+    <span class="code-keyword">if</span> (valor &lt; -<span class="code-number">273.15</span>) {
+      <span class="code-keyword">throw new</span> Error(<span class="code-string">"Imposible: bajo cero absoluto"</span>);
+    }
+    <span class="code-keyword">this</span>._grados = valor;
+  }
+}
+
+<span class="code-keyword">const</span> t = <span class="code-keyword">new</span> Temperatura(<span class="code-number">25</span>);
+console.<span class="code-func">log</span>(t.celsius); <span class="code-comment">// 25  (se lee como una propiedad)</span>
+t.celsius = <span class="code-number">30</span>;        <span class="code-comment">// setter aplicado</span>
+<span class="code-comment">// t.celsius = -300; // Error lanzado por la validacion</span></code></pre>            <h4 id="m6-subtema-get">Solo getter (propiedad calculada)</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> Rectangulo {
+  <span class="code-keyword">constructor</span>(<span class="code-keyword">public</span> ancho: <span class="code-type">number</span>, <span class="code-keyword">public</span> alto: <span class="code-type">number</span>) {}
+
+  <span class="code-func">get</span> area(): <span class="code-type">number</span> {
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.ancho * <span class="code-keyword">this</span>.alto;
+  }
+
+  <span class="code-keyword">get</span> <span class="code-func">esCuadrado</span>(): <span class="code-type">boolean</span> {
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.ancho === <span class="code-keyword">this</span>.alto;
+  }
+}
+
+<span class="code-keyword">const</span> r = <span class="code-keyword">new</span> Rectangulo(<span class="code-number">4</span>, <span class="code-number">6</span>);
+console.<span class="code-func">log</span>(r.area, r.esCuadrado); <span class="code-comment">// 24 false</span>
+<span class="code-comment">// r.area = 100; // Error: no hay setter</span></code></pre>            <h4 id="m6-subtema-set">Setter con transformacion</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> Nombre {
+  <span class="code-keyword">private</span> _valor = <span class="code-string">""</span>;
+
+  <span class="code-keyword">get</span> valor(): <span class="code-type">string</span> {
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>._valor;
+  }
+
+  <span class="code-keyword">set</span> valor(texto: <span class="code-type">string</span>) {
+    <span class="code-keyword">this</span>._valor = texto.<span class="code-func">trim</span>().<span class="code-func">replace</span>(/\s+/g, <span class="code-string">" "</span>);
+  }
+}
+
+<span class="code-keyword">const</span> persona = <span class="code-keyword">new</span> Nombre();
+persona.valor = <span class="code-string">"  Ana   Maria  ";</span>
+console.<span class="code-func">log</span>(persona.valor); <span class="code-comment">// "Ana Maria"</span></code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Regla:</strong> si un getter solo devuelve el campo sin nada mas, mejor usa
+              un campo normal; los getters/setters agregan ordenador con encapsulamiento cuando
+              hay validacion o calculo real.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea <code>CuentaInversor</code> con <code>_saldo</code>
+              privado, getter <code>saldo</code> y <code>ingresar</code>/<code>retirar</code> con
+              validaciones. Agrega getter <code>estado</code> que devuelva "activa" o "en riesgo".
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 6.7 -->
+        <article class="lesson" id="leccion-6-7" aria-labelledby="leccion-6-7-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-6-7"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-6-7-title">6.7 Implements: clases que cumplen interfaces</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <code>implements</code> obliga a una clase a cumplir el <strong>contrato</strong> de
+              una interface. La clase aporta la implementacion; la interface declara el "que".
+              Permite programar contra la interface, no contra la clase concreta.
+            </p>            <h4 id="m6-subtema-impl">Clase que implementa</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> RepositorioLibro {
+  listar(): <span class="code-type">Libro[]</span>;
+  <span class="code-func">agregar</span>(libro: <span class="code-type">Libro</span>): <span class="code-type">void</span>;
+  <span class="code-func">porId</span>(id: <span class="code-type">number</span>): <span class="code-type">Libro</span> | <span class="code-keyword">undefined</span>;
+}
+
+<span class="code-keyword">interface</span> Libro { id: <span class="code-type">number</span>; titulo: <span class="code-type">string</span>; }
+
+<span class="code-keyword">class</span> LibreriaLocal implements <span class="code-type">RepositorioLibro</span> {
+  <span class="code-keyword">private</span> libros: <span class="code-type">Libro[]</span> = [];
+
+  <span class="code-func">listar</span>(): <span class="code-type">Libro[]</span> {
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.libros;
+  }
+
+  <span class="code-func">agregar</span>(libro: <span class="code-type">Libro</span>): <span class="code-type">void</span> {
+    <span class="code-keyword">this</span>.libros.<span class="code-func">push</span>(libro);
+  }
+
+  <span class="code-func">porId</span>(id: <span class="code-type">number</span>): <span class="code-type">Libro</span> | <span class="code-keyword">undefined</span> {
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.libros.<span class="code-func">find</span>(l =&gt; l.id === id);
+  }
+}
+<span class="code-comment">// Si olvidas "porId", TypeScript te lo reclama al compilar</span></code></pre>            <h4 id="m6-subtema-implements-2">Varias interfaces</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Serializable {
+  <span class="code-func">aJson</span>(): <span class="code-type">string</span>;
+}
+
+<span class="code-keyword">interface</span> Identificable {
+  id: <span class="code-type">number</span>;
+}
+
+<span class="code-keyword">class</span> Pedido implements <span class="code-type">Serializable</span>, <span class="code-type">Identificable</span> {
+  <span class="code-keyword">constructor</span>(<span class="code-keyword">public</span> id: <span class="code-type">number</span>, <span class="code-keyword">public</span> total: <span class="code-type">number</span>) {}
+
+  <span class="code-func">aJson</span>(): <span class="code-type">string</span> {
+    <span class="code-keyword">return</span> JSON.<span class="code-func">stringify</span>(<span class="code-keyword">this</span>);
+  }
+}
+
+<span class="code-keyword">function</span> <span class="code-func">serializar</span>(dato: <span class="code-type">Serializable</span>): <span class="code-type">string</span> {
+  <span class="code-keyword">return</span> dato.<span class="code-func">aJson</span>();
+}
+
+console.<span class="code-func">log</span>(<span class="code-func">serializar</span>(<span class="code-keyword">new</span> Pedido(<span class="code-number">9</span>, <span class="code-number">150</span>)));</code></pre>            <h4 id="m6-subtema-interface-class">Interface sobre una clase (instancia)</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> Admin {
+  <span class="code-keyword">constructor</span>(<span class="code-keyword">public</span> nombre: <span class="code-type">string</span>) {}
+}
+
+<span class="code-keyword">interface</span> AdminConPermisos extends <span class="code-type">Admin</span> {
+  puedeEliminar: <span class="code-type">boolean</span>;
+}
+
+<span class="code-keyword">const</span> raiz: <span class="code-type">AdminConPermisos</span> = {
+  nombre: <span class="code-string">"Root"</span>,
+  puedeEliminar: <span class="code-keyword">true</span>,
+};</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Inyeccion de dependencias:</strong> programando contra la interface puedes
+              intercambiar implementaciones (base de datos, API, mocks en tests) sin tocar el
+              codigo que consume.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Define <code>MotorPersistencia</code> con
+              <code>guardar(entidad)</code>, <code>obtener(id)</code> y <code>eliminar(id)</code>.
+              Implementa <code>Memoria</code> (arrays) y <code>LocalStorage</code> (con
+              <code>JSON</code>). Cambia la implementacion en el "main" y observa que nada de lo
+              demas cambia.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 6.8 -->
+        <article class="lesson" id="leccion-6-8" aria-labelledby="leccion-6-8-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-6-8"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-6-8-title">6.8 Mixins y composicion</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              TypeScript no tiene herencia multiple nativa, pero los <strong>mixins</strong> y la
+              <strong>composicion</strong> permiten sumar comportamientos de varias fuentes.
+              Composicion = &quot;tiene un&quot; (mas flexible); herencia = &quot;es un&quot;.
+            </p>            <h4 id="m6-subtema-comp">Composicion simple</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Motor { caballos: <span class="code-type">number</span>; <span class="code-func">arrancar</span>(): <span class="code-type">void</span>; }
+
+<span class="code-keyword">class</span> Auto {
+  <span class="code-keyword">constructor</span>(<span class="code-keyword">public</span> marca: <span class="code-type">string</span>, <span class="code-keyword">private</span> motor: <span class="code-type">Motor</span>) {}
+
+  <span class="code-func">encender</span>(): <span class="code-type">void</span> {
+    <span class="code-keyword">this</span>.motor.<span class="code-func">arrancar</span>(); <span class="code-comment">// delega en su parte "motor"</span>
+  }
+}
+
+<span class="code-keyword">const</span> auto = <span class="code-keyword">new</span> Auto(<span class="code-string">"Toyota"</span>, { caballos: <span class="code-number">132</span>, <span class="code-func">arrancar</span>() {} });
+auto.<span class="code-func">encender</span>();</code></pre>            <h4 id="m6-subtema-mixin">Mixins con funciones constructoras</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">conLog</span>&lt;TBase extends <span class="code-keyword">abstract new</span> (...args: <span class="code-type">any[]</span>) =&gt; <span class="code-type">any</span>&gt;(Base: <span class="code-type">TBase</span>) {
+  <span class="code-keyword">return class</span> extends Base {
+    <span class="code-func">log</span>(mensaje: <span class="code-type">string</span>): <span class="code-type">void</span> {
+      console.<span class="code-func">log</span>(<span class="code-string">`[LOG] </span><span class="code-keyword">${</span>mensaje<span class="code-keyword">}</span><span class="code-string">`</span>);
+    }
+  };
+}
+
+<span class="code-keyword">class</span> Servicio { <span class="code-func">ejecutar</span>(): <span class="code-type">void</span> {} }
+
+<span class="code-keyword">const</span> ServicioConLog = <span class="code-func">conLog</span>(Servicio);
+<span class="code-keyword">const</span> instancia = <span class="code-keyword">new</span> ServicioConLog();
+instancia.<span class="code-func">log</span>(<span class="code-string">"inicio"</span>); <span class="code-comment">// [LOG] inicio</span></code></pre>            <h4 id="m6-subtema-comp-vs-her">Cuando usar cada uno</h4>            <div class="units-table">
+              <table>
+                <thead>
+                  <tr><th>Criterio</th><th>Herencia</th><th>Composicion</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Relacion</td><td>es-un</td><td>tiene-un</td></tr>
+                  <tr><td>AcoPlada a la base</td><td>Fuerte</td><td>Debil</td></tr>
+                  <tr><td>Reutilizacion</td><td>Vertical</td><td>Horizontal</td></tr>
+                  <tr><td>Cambios</td><td>Impactan a todas las hijas</td><td>Solo al objeto</td></tr>
+                  <tr><td>Uso en framework</td><td>&lt;template&gt;</td><td>Muy frecuente</td></tr>
+                </tbody>
+              </table>
+            </div>            <div class="callout callout-info" role="note">
+              <strong>Reflexion:</strong> la regla popular es "favor la composicion sobre la
+              herencia". La herencia brilla para jerarquias historicas estables; la composicion
+              para variar comportamientos sin reventar la base.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Modela un jugador con composicion:
+              <code>Posicion</code>, <code>Inventario</code> y <code>Salud</code> como objetos
+              propios que <code>Personaje</code> delega. Luego compara con hacer lo mismo por
+              herencia y reflexiona sobre que cambio es mas simple.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 6.9 -->
+        <article class="lesson" id="leccion-6-9" aria-labelledby="leccion-6-9-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-6-9"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-6-9-title">6.9 Ejercicio: gestor de tareas con POO</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Construyamos un <strong>gestor de tareas</strong> que integre todo el modulo:
+              clases, herencia, abstractas, static, getters/setters y el patron repositorio, todo
+              tipado.
+            </p>            <h4 id="m6-subtema-tareas-1">Modelo abstracto y tarea</h4>            <pre class="code-block"><code><span class="code-keyword">abstract class</span> Entidad {
+  <span class="code-keyword">constructor</span>(<span class="code-keyword">public</span> id: <span class="code-type">number</span>) {}
+  <span class="code-keyword">abstract</span> <span class="code-func">resumen</span>(): <span class="code-type">string</span>;
+}
+
+<span class="code-keyword">class</span> Tarea extends <span class="code-type">Entidad</span> {
+  <span class="code-keyword">private</span> _estado: <span class="code-keyword">"pendiente"</span> | <span class="code-string">"progreso"</span> | <span class="code-string">"hecha"</span> = <span class="code-string">"pendiente"</span>;
+
+  <span class="code-keyword">constructor</span>(id: <span class="code-type">number</span>, <span class="code-keyword">public</span> titulo: <span class="code-type">string</span>, <span class="code-keyword">public</span> prioridad: <span class="code-type">number</span>) {
+    <span class="code-keyword">super</span>(id);
+  }
+
+  <span class="code-keyword">get</span> estado() { <span class="code-keyword">return</span> <span class="code-keyword">this</span>._estado; }
+
+  <span class="code-keyword">set</span> estado(nuevo) {
+    <span class="code-keyword">if</span> (nuevo === <span class="code-string">"pendiente"</span> &amp;&amp; <span class="code-keyword">this</span>._estado === <span class="code-string">"progreso"</span>) {
+      <span class="code-keyword">return</span>; <span class="code-comment">// no se puede regresar de "progreso"</span>
+    }
+    <span class="code-keyword">this</span>._estado = nuevo;
+  }
+
+  <span class="code-func">resumen</span>(): <span class="code-type">string</span> {
+    <span class="code-keyword">return</span> <span class="code-string">`[</span><span class="code-keyword">${</span><span class="code-keyword">this</span>._estado<span class="code-keyword">}</span><span class="code-string">] </span><span class="code-keyword">${</span><span class="code-keyword">this</span>.titulo<span class="code-keyword">}</span><span class="code-string"> (prio </span><span class="code-keyword">${</span><span class="code-keyword">this</span>.prioridad<span class="code-keyword">}</span><span class="code-string">)`</span>;
+  }
+}</code></pre>            <h4 id="m6-subtema-tareas-2">Repositorio con static</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> GestorTareas {
+  <span class="code-keyword">private static</span> siguienteId = <span class="code-number">1</span>;
+  <span class="code-keyword">private</span> tareas: <span class="code-type">Tarea[]</span> = [];
+
+  <span class="code-func">agregar</span>(<span class="code-keyword">public</span> titulo: <span class="code-type">string</span>, prioridad = <span class="code-number">3</span>): <span class="code-type">Tarea</span> {
+    <span class="code-keyword">const</span> tarea = <span class="code-keyword">new</span> Tarea(GestorTareas.siguienteId++, titulo, prioridad);
+    <span class="code-keyword">this</span>.tareas.<span class="code-func">push</span>(tarea);
+    <span class="code-keyword">return</span> tarea;
+  }
+
+  <span class="code-func">porEstado</span>(estado: <span class="code-type">Tarea["estado"]</span>): <span class="code-type">Tarea[]</span> {
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.tareas.<span class="code-func">filter</span>(t =&gt; t.estado === estado);
+  }
+
+  <span class="code-func">prioritarias</span>(minimo = <span class="code-number">1</span>): <span class="code-type">Tarea[]</span> {
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.tareas
+      .<span class="code-func">filter</span>(t =&gt; t.prioridad &lt;= minimo)
+      .<span class="code-func">sort</span>((a, b) =&gt; a.prioridad - b.prioridad);
+  }
+
+  <span class="code-func">informe</span>(): <span class="code-type">string[]</span> {
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.tareas.<span class="code-func">map</span>(t =&gt; t.<span class="code-func">resumen</span>());
+  }
+}</code></pre>            <h4 id="m6-subtema-tareas-3">Ponerlo a trabajar</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> gestor = <span class="code-keyword">new</span> GestorTareas();
+
+<span class="code-keyword">const</span> t1 = gestor.<span class="code-func">agregar</span>(<span class="code-string">"Configurar proyecto"</span>, <span class="code-number">1</span>);
+gestor.<span class="code-func">agregar</span>(<span class="code-string">"Escribir docs"</span>);
+gestor.<span class="code-func">agregar</span>(<span class="code-string">"Hacer deploy"</span>, <span class="code-number">2</span>);
+
+t1.estado = <span class="code-string">"progreso"</span>;
+
+console.<span class="code-func">log</span>(gestor.<span class="code-func">informe</span>());
+console.<span class="code-func">log</span>(<span class="code-string">"Prioritarias:"</span>, gestor.<span class="code-func">prioritarias</span>().<span class="code-func">map</span>(t =&gt; t.titulo));
+console.<span class="code-func">log</span>(<span class="code-string">"En progreso:"</span>, gestor.<span class="code-func">porEstado</span>(<span class="code-string">"progreso"</span>).<span class="code-func">map</span>(t =&gt; t.titulo));</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Repaso de patrones:</strong> encapsulaste el estado privado, validaste en el
+              setter, generaste ids con <code>static</code>, exigiste el contrato con
+              <code>abstract</code> y desacoplapste con index access <code>Tarea["estado"]</code>.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Reto extra:</strong> Agrega una clase <code>TareaRecurrente extends Tarea</code>
+              con <code>cadaN</code> dias, un contador <code>vecesCompletada</code> y override de
+              <code>resumen()</code>. Implementa una tarea y muéstrala en el informe del gestor.
+            </div>          </div>
+        </article>
+      </div>
+      <div class="module-next-bar">
+        <h3>Siguiente: Modulo 7 &mdash; Genericos</h3>
+        <p>Continua tu aprendizaje con el siguiente modulo</p>
+        <button class="btn btn-primary module-next-btn" data-next="7">Siguiente Modulo &rarr;</button>
+      </div>
+    </section>

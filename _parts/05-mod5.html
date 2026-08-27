@@ -1,0 +1,442 @@
+<!-- MODULO 5: FUNCIONES CON TIPOS -->
+    <section class="module" id="modulo-5" aria-labelledby="modulo-5-title">
+      <div class="container">
+        <div class="module-progress-header">
+          <span class="module-progress-label">Modulo 5 &mdash; 0/8 lecciones</span>
+          <div class="progress-bar-container"><div class="progress-fill" style="width:0%"></div></div>
+          <button class="module-back-btn" type="button" onclick="document.body.classList.remove('course-mode'); document.querySelectorAll('.module[id]').forEach(function(m){m.classList.remove('active-module')}); window.scrollTo(0,0);">Volver al inicio</button>
+        </div>
+        <header class="module-header">
+          <span class="module-badge">Modulo 05</span>
+          <h2 class="section-title" id="modulo-5-title">Funciones con Tipos</h2>
+          <p class="module-desc">
+            Las funciones son la unidad basica del codigo. En este modulo aprenderas a tipar
+            parametros, retornos, funciones como callbacks, opciones por defecto, sobrecargas
+            y las utilidades de TypeScript para manejo de funciones.
+          </p>
+        </header>
+
+        <!-- Leccion 5.1 -->
+        <article class="lesson" id="leccion-5-1" aria-labelledby="leccion-5-1-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-5-1"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-5-1-title">5.1 Parametros y retorno tipados</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Tipo el <strong>retorno</strong> despues de los parentesis y cada
+              <strong>parametro</strong>. TypeScript verifica que los valores coincidan y te avisa
+              de errores antes de ejecutar.
+            </p>            <h4 id="m5-subtema-retorno">Funciones con retorno explicito</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">suma</span>(a: <span class="code-type">number</span>, b: <span class="code-type">number</span>): <span class="code-type">number</span> {
+  <span class="code-keyword">return</span> a + b;
+}
+
+<span class="code-keyword">const</span> resultado = <span class="code-func">suma</span>(<span class="code-number">2</span>, <span class="code-number">3</span>);  <span class="code-comment">// number</span>
+<span class="code-comment">// suma("dos", 3); // Error: el string no es parametro valido</span>
+console.<span class="code-func">log</span>(resultado); <span class="code-comment">// 5</span></code></pre>            <h4 id="m5-subtema-void">Funciones sin retorno: void</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">saludar</span>(nombre: <span class="code-type">string</span>): <span class="code-type">void</span> {
+  console.<span class="code-func">log</span>(<span class="code-string">`Hola, </span><span class="code-keyword">${</span>nombre<span class="code-keyword">}</span><span class="code-string">!`</span>);
+}
+
+<span class="code-comment">// const x = saludar("Ana"); // x es void, no se puede usar como valor</span>
+<span class="code-func">saludar</span>(<span class="code-string">"Ana"</span>);</code></pre>            <h4 id="m5-subtema-arrow">Arrow functions tipadas</h4>            <pre class="code-block"><code><span class="code-keyword">type</span> Operacion = (a: <span class="code-type">number</span>, b: <span class="code-type">number</span>) =&gt; <span class="code-type">number</span>;
+
+<span class="code-keyword">const</span> multiplicar: <span class="code-type">Operacion</span> = (a, b) =&gt; a * b;
+<span class="code-keyword">const</span> dividir: <span class="code-type">Operacion</span> = (a, b) =&gt; a / b;
+
+console.<span class="code-func">log</span>(<span class="code-func">multiplicar</span>(<span class="code-number">4</span>, <span class="code-number">2</span>)); <span class="code-comment">// 8</span>
+<span class="code-comment">// Con el alias, (a, b) heredan sus tipos sin repetirlos</span></code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Return type inference:</strong> muchas veces el retorno se infiere solo. Aun
+              asi, declararlo ayuda en funciones de uso publico (APIs, librerias, contratos).
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Escribe <code>areaRectangulo</code> (number) y
+              <code>mostrarMensaje</code> (void). Crea el alias <code>Comparador</code> para una
+              funcion que compare dos numeros y pruebalo con arrow functions.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 5.2 -->
+        <article class="lesson" id="leccion-5-2" aria-labelledby="leccion-5-2-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-5-2"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-5-2-title">5.2 Parametros opcionales, por defecto y rest</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              TypeScript da tipos a las tres variantes clasicas de parametros:
+              <strong>opcionales</strong> (<code>?</code>), <strong>valores por defecto</strong>
+              y <strong>rest</strong>. Cada una tiene sus reglas.
+            </p>            <h4 id="m5-subtema-opcionales-fn">Parametros opcionales</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">enviarEmail</span>(
+  destinatario: <span class="code-type">string</span>,
+  asunto?: <span class="code-type">string</span>
+): <span class="code-type">string</span> {
+  <span class="code-keyword">return</span> <span class="code-string">`Enviando a </span><span class="code-keyword">${</span>destinatario<span class="code-keyword">}</span><span class="code-string">: </span><span class="code-keyword">${</span>asunto ?? <span class="code-string">"(sin asunto)"</span><span class="code-keyword">}</span><span class="code-string">`</span>;
+}
+
+console.<span class="code-func">log</span>(<span class="code-func">enviarEmail</span>(<span class="code-string">"ana@mail.com"</span>));
+console.<span class="code-func">log</span>(<span class="code-func">enviarEmail</span>(<span class="code-string">"luis@mail.com"</span>, <span class="code-string">"Oferta"</span>));</code></pre>            <h4 id="m5-subtema-default">Valores por defecto</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">crearPerfil</span>(
+  nombre: <span class="code-type">string</span>,
+  pais = <span class="code-string">"Colombia"</span>,
+  activo = <span class="code-keyword">true</span>
+): { nombre: <span class="code-type">string</span>; pais: <span class="code-type">string</span>; activo: <span class="code-type">boolean</span> } {
+  <span class="code-keyword">return</span> { nombre, pais, activo };
+}
+
+console.<span class="code-func">log</span>(<span class="code-func">crearPerfil</span>(<span class="code-string">"Ana"</span>));
+console.<span class="code-func">log</span>(<span class="code-func">crearPerfil</span>(<span class="code-string">"Luis"</span>, <span class="code-string">"Mexico"</span>));</code></pre>            <h4 id="m5-subtema-rest">Parametros rest</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">sumarTodo</span>(...numeros: <span class="code-type">number[]</span>): <span class="code-type">number</span> {
+  <span class="code-keyword">return</span> numeros.<span class="code-func">reduce</span>((acc, n) =&gt; acc + n, <span class="code-number">0</span>);
+}
+
+console.<span class="code-func">log</span>(<span class="code-func">sumarTodo</span>(<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>));       <span class="code-comment">// 6</span>
+console.<span class="code-func">log</span>(<span class="code-func">sumarTodo</span>(<span class="code-number">10</span>, <span class="code-number">20</span>, <span class="code-number">30</span>, <span class="code-number">40</span>)); <span class="code-comment">// 100</span>
+
+<span class="code-comment">// Tip: verifica que nadie pase strings en compilacion perfecta</span>
+<span class="code-comment">// sumarTodo("a", 1); // Error</span></code></pre>
+            <div class="callout callout-warning" role="alert">
+              <strong>Orden de parametros:</strong> los opcionales y rest van al final. Un
+              parametro obligatorio nunca puede ir despues de uno opcional o del rest.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea <code>configurar</code> con opcional
+              <code>region</code>, default <code>idioma = "es"</code> y <code>...tags</code>.
+              Llámala de varias formas y prueba pasar el rest como un array con
+              <code>...args</code>.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 5.3 -->
+        <article class="lesson" id="leccion-5-3" aria-labelledby="leccion-5-3-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-5-3"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-5-3-title">5.3 Funciones como valores y callbacks</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              En JavaScript las funciones son <strong>valores</strong>: se pasan como argumentos,
+              se guardan en arrays y se retornan. Tipar un callback es la base de eventos y APIs
+              modernas.
+            </p>            <h4 id="m5-subtema-callback">Callback tipado</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">procesarNumeros</span>(
+  numeros: <span class="code-type">number[]</span>,
+  callback: (n: <span class="code-type">number</span>) =&gt; <span class="code-type">number</span>
+): <span class="code-type">number[]</span> {
+  <span class="code-keyword">return</span> numeros.<span class="code-func">map</span>(callback);
+}
+
+<span class="code-keyword">const</span> duplicados = <span class="code-func">procesarNumeros</span>([<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>], n =&gt; n * <span class="code-number">2</span>);
+console.<span class="code-func">log</span>(duplicados); <span class="code-comment">// [2, 4, 6]</span></code></pre>            <h4 id="m5-subtema-type-cb">Alias de callback</h4>            <pre class="code-block"><code><span class="code-keyword">type</span> EventoHandler = (evento: <span class="code-type">string</span>) =&gt; <span class="code-type">void</span>;
+
+<span class="code-keyword">class</span> Boton {
+  <span class="code-keyword">private</span> listeners: <span class="code-type">EventoHandler[]</span> = [];
+
+  <span class="code-func">onClick</span>(handler: <span class="code-type">EventoHandler</span>): <span class="code-type">void</span> {
+    <span class="code-keyword">this</span>.listeners.<span class="code-func">push</span>(handler);
+  }
+
+  <span class="code-func">click</span>(): <span class="code-type">void</span> {
+    <span class="code-keyword">this</span>.listeners.<span class="code-func">forEach</span>(l =&gt; <span class="code-func">l</span>(<span class="code-string">"click"</span>));
+  }
+}
+
+<span class="code-keyword">const</span> boton = <span class="code-keyword">new</span> Boton();
+boton.<span class="code-func">onClick</span>(e =&gt; console.<span class="code-func">log</span>(<span class="code-string">"Evento:"</span>, e));
+boton.<span class="code-func">click</span>(); <span class="code-comment">// Evento: click</span></code></pre>            <h4 id="m5-subtema-array-cbs">Closure y retornos</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">crearContador</span>(inicio = <span class="code-number">0</span>): () =&gt; <span class="code-type">number</span> {
+  <span class="code-keyword">let</span> valor = inicio;
+  <span class="code-keyword">return</span> () =&gt; ++valor; <span class="code-comment">// devuelve una funcion que "recuerda" su estado</span>
+}
+
+<span class="code-keyword">const</span> contar = <span class="code-func">crearContador</span>();
+console.<span class="code-func">log</span>(<span class="code-func">contar</span>()); <span class="code-comment">// 1</span>
+console.<span class="code-func">log</span>(<span class="code-func">contar</span>()); <span class="code-comment">// 2</span></code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Async:</strong> los callbacks reales suelen ser asincronos. Veremos
+              <code>Promise</code> y <code>async/await</code> en el modulo 9 con el ecosistema.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea un <code>Repositorio&lt;T&gt;</code> en memoria con
+              metodos <code>agregar</code> y <code>listar</code>, agregando un callback
+              <code>onCambio: () =&gt; void</code> que se dispare en cada insercion.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 5.4 -->
+        <article class="lesson" id="leccion-5-4" aria-labelledby="leccion-5-4-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-5-4"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-5-4-title">5.4 Params objetos: como tipar el objeto de config</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Cuando una funcion recibe muchas opciones conviene agruparlas en un solo
+              <strong>objeto de configuracion</strong>. TypeScript permite tiparlo como parametro,
+              y la desestructuracion te da controle sin sacrificar seguridad.
+            </p>            <h4 id="m5-subtema-config">Objeto de config tipado</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> OpcionesConexion {
+  host: <span class="code-type">string</span>;
+  puerto?: <span class="code-type">number</span>;
+  ssl?: <span class="code-type">boolean</span>;
+  timeoutMs?: <span class="code-type">number</span>;
+}
+
+<span class="code-keyword">function</span> <span class="code-func">conectar</span>(opciones: <span class="code-type">OpcionesConexion</span>): <span class="code-type">string</span> {
+  <span class="code-keyword">const</span> puerto = opciones.puerto ?? <span class="code-number">5432</span>;
+  <span class="code-keyword">return</span> <span class="code-string">`Conectando a </span><span class="code-keyword">${</span>opciones.host<span class="code-keyword">}</span><span class="code-string">:</span><span class="code-keyword">${</span>puerto<span class="code-keyword">}</span><span class="code-string">`</span>;
+}
+
+console.<span class="code-func">log</span>(<span class="code-func">conectar</span>({ host: <span class="code-string">"db1"</span> }));
+console.<span class="code-func">log</span>(<span class="code-func">conectar</span>({ host: <span class="code-string">"db1"</span>, ssl: <span class="code-keyword">true</span>, puerto: <span class="code-number">3306</span> }));</code></pre>            <h4 id="m5-subtema-destruct">Desestructuracion tipada</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> ConfigUI {
+  tema: <span class="code-keyword">"claro"</span> | <span class="code-string">"oscuro"</span>;
+  animacion?: <span class="code-type">boolean</span>;
+  tamanoFuente?: <span class="code-type">number</span>;
+}
+
+<span class="code-keyword">function</span> <span class="code-func">iniciarUI</span>({ tema, animacion = <span class="code-keyword">true</span> }: <span class="code-type">ConfigUI</span>): <span class="code-type">string</span> {
+  <span class="code-keyword">return</span> <span class="code-string">`Tema </span><span class="code-keyword">${</span>tema<span class="code-keyword">}</span><span class="code-string">, animaciones </span><span class="code-keyword">${</span>animacion ? <span class="code-string">"on"</span> : <span class="code-string">"off"</span><span class="code-keyword">}</span><span class="code-string">`</span>;
+}
+
+console.<span class="code-func">log</span>(<span class="code-func">iniciarUI</span>({ tema: <span class="code-string">"oscuro"</span> }));
+console.<span class="code-func">log</span>(<span class="code-func">iniciarUI</span>({ tema: <span class="code-string">"claro"</span>, animacion: <span class="code-keyword">false</span> }));</code></pre>            <h4 id="m5-subtema-union">Union de nombre e identificador</h4>            <pre class="code-block"><code><span class="code-keyword">type</span> ClaveProducto =
+  | { tipo: <span class="code-string">"porId"</span>; id: <span class="code-type">number</span> }
+  | { tipo: <span class="code-string">"porNombre"</span>; nombre: <span class="code-type">string</span> };
+
+<span class="code-keyword">function</span> <span class="code-func">buscar</span>(clave: <span class="code-type">ClaveProducto</span>): <span class="code-type">string</span> {
+  <span class="code-keyword">if</span> (clave.tipo === <span class="code-string">"porId"</span>) {
+    <span class="code-keyword">return</span> <span class="code-string">`Buscar por ID </span><span class="code-keyword">${</span>clave.id<span class="code-keyword">}</span><span class="code-string">`</span>;
+  }
+  <span class="code-keyword">return</span> <span class="code-string">`Buscar por nombre </span><span class="code-keyword">${</span>clave.nombre<span class="code-keyword">}</span><span class="code-string">`</span>;
+}</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Union discriminada:</strong> con un campo <code>tipo</code> como discriminante,
+              TypeScript sabe que en <code>porId</code> existe <code>id</code>. Este patron es perla
+              en las apps reales (lo retomaremos en modulos 3 y 7).
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea un <code>OpcionesPaginacion</code> con
+              <code>pagina</code>, <code>limite?</code> y <code>orden?</code>. Escribe
+              <code>listarMotor(opciones)</code> usando desestructuracion con defaults.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 5.5 -->
+        <article class="lesson" id="leccion-5-5" aria-labelledby="leccion-5-5-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-5-5"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-5-5-title">5.5 Return types y never</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <code>never</code> representa valores que <strong>nunca</strong> se producen: funciones
+              que lanzan errores, terminan el programa o tienen retornos imposibles. Es esencial
+              para el analisis de codigo exhaustivo.
+            </p>            <h4 id="m5-subtema-never">Funciones que lanzan</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">error</span>(mensaje: <span class="code-type">string</span>): <span class="code-keyword">never</span> {
+  <span class="code-keyword">throw new</span> Error(mensaje);
+}
+
+<span class="code-keyword">function</span> <span class="code-func">leerConfig</span>(ruta: <span class="code-type">string</span>): <span class="code-keyword">never</span> {
+  <span class="code-keyword">if</span> (!ruta) <span class="code-func">error</span>(<span class="code-string">"Falta la ruta"</span>);
+  <span class="code-keyword">throw new</span> Error(<span class="code-string">"Archivo no encontrado"</span>);
+}</code></pre>            <h4 id="m5-subtema-infinite">Loops infinitos</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">bucleInfinito</span>(): <span class="code-keyword">never</span> {
+  <span class="code-keyword">while</span> (<span class="code-keyword">true</span>) {
+    <span class="code-comment">// espera eventos del sistema</span>
+  }
+}</code></pre>            <h4 id="m5-subtema-exhaustive">Exhaustividad en unions</h4>            <pre class="code-block"><code><span class="code-keyword">type</span> Forma =
+  | { tipo: <span class="code-string">"cuadrado"</span>; lado: <span class="code-type">number</span> }
+  | { tipo: <span class="code-string">"circulo"</span>; radio: <span class="code-type">number</span> };
+
+<span class="code-keyword">function</span> <span class="code-func">area</span>(forma: <span class="code-type">Forma</span>): <span class="code-type">number</span> {
+  <span class="code-keyword">switch</span> (forma.tipo) {
+    <span class="code-keyword">case</span> <span class="code-string">"cuadrado"</span>:
+      <span class="code-keyword">return</span> forma.lado ** <span class="code-number">2</span>;
+    <span class="code-keyword">case</span> <span class="code-string">"circulo"</span>:
+      <span class="code-keyword">return</span> Math.PI * forma.radio ** <span class="code-number">2</span>;
+    <span class="code-keyword">default</span>:
+      <span class="code-keyword">return</span> <span class="code-func">assertNever</span>(forma); <span class="code-comment">// si falta un case, compila con error</span>
+  }
+}
+
+<span class="code-keyword">function</span> <span class="code-func">assertNever</span>(valor: <span class="code-keyword">never</span>): <span class="code-keyword">never</span> {
+  <span class="code-keyword">throw new</span> Error(<span class="code-string">`Caso inesperado: </span><span class="code-keyword">${</span>valor<span class="code-keyword">}</span><span class="code-string">`</span>);
+}
+
+console.<span class="code-func">log</span>(<span class="code-func">area</span>({ tipo: <span class="code-string">"cuadrado"</span>, lado: <span class="code-number">4</span> })); <span class="code-comment">// 16</span></code></pre>
+            <div class="callout callout-warning" role="alert">
+              <strong>never no es void:</strong> <code>void</code> termina bien pero no devuelve
+              valor; <code>never</code> no termina (lanza o itera). Nadie puede asignar a
+              <code>never</code>, pero <code>never</code> es asignable a cualquier tipo.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea <code>logError</code> y <code>terminar</code> que
+              devuelvan <code>never</code>. Agrega un 3er caso a <code>Forma</code> (
+              <code>rectangulo</code> con base y altura) y ve como
+              <code>assertNever</code> te obliga a actualizar el switch.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 5.6 -->
+        <article class="lesson" id="leccion-5-6" aria-labelledby="leccion-5-6-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-5-6"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-5-6-title">5.6 Overloads de funciones</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Las <strong>sobrecargas (overloads)</strong> declaran varias firmas validas para la
+              misma funcion. TypeScript elige la firma segun los argumentos; util cuando una
+              funcion recibirdistintas formas.
+            </p>            <h4 id="m5-subtema-overload">Firmas superpuestas</h4>            <pre class="code-block"><code><span class="code-comment">// 1 - declara las firmas (overloads)</span>
+<span class="code-keyword">function</span> <span class="code-func">formatear</span>(valor: <span class="code-type">string</span>): <span class="code-type">string</span>;
+<span class="code-keyword">function</span> <span class="code-func">formatear</span>(valor: <span class="code-type">number</span>): <span class="code-type">string</span>;
+
+<span class="code-comment">// 2 - implementacion (compatible con todas)</span>
+<span class="code-keyword">function</span> <span class="code-func">formatear</span>(valor: <span class="code-type">string</span> | <span class="code-type">number</span>): <span class="code-type">string</span> {
+  <span class="code-keyword">if</span> (<span class="code-keyword">typeof</span> valor === <span class="code-string">"number"</span>) {
+    <span class="code-keyword">return</span> valor.<span class="code-func">toFixed</span>(<span class="code-number">2</span>).<span class="code-func">replace</span>(<span class="code-string">"."</span>, <span class="code-string">","</span>);
+  }
+  <span class="code-keyword">return</span> valor.<span class="code-func">trim</span>();
+}
+
+console.<span class="code-func">log</span>(<span class="code-func">formatear</span>(<span class="code-number">19.5</span>));     <span class="code-comment">// "19,50"</span>
+console.<span class="code-func">log</span>(<span class="code-func">formatear</span>(<span class="code-string">"  hola  "</span>)); <span class="code-comment">// "hola"</span></code></pre>            <h4 id="m5-subtema-overload-2">Overloads con objetos</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">guardar</span>(dato: <span class="code-type">string</span>): <span class="code-type">void</span>;
+<span class="code-keyword">function</span> <span class="code-func">guardar</span>(datos: <span class="code-type">string[]</span>, comoLista: <span class="code-keyword">true</span>): <span class="code-type">void</span>;
+
+<span class="code-keyword">function</span> <span class="code-func">guardar</span>(datos: <span class="code-type">string</span> | <span class="code-type">string[]</span>, comoLista?: <span class="code-type">boolean</span>): <span class="code-type">void</span> {
+  <span class="code-keyword">if</span> (Array.<span class="code-func">isArray</span>(datos)) {
+    console.<span class="code-func">log</span>(<span class="code-string">`Guardando lista de </span><span class="code-keyword">${</span>datos.length<span class="code-keyword">}</span><span class="code-string">`</span>);
+  } <span class="code-keyword">else</span> {
+    console.<span class="code-func">log</span>(<span class="code-string">`Guardando unico: </span><span class="code-keyword">${</span>datos<span class="code-keyword">}</span><span class="code-string">`</span>);
+  }
+}
+
+<span class="code-func">guardar</span>(<span class="code-string">"perfil"</span>);
+<span class="code-func">guardar</span>([<span class="code-string">"a"</span>, <span class="code-string">"b"</span>], <span class="code-keyword">true</span>);</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Prefer unions:</strong> si la sobrecarga se complica, una union discriminada
+              (con <code>tipo</code>) es mas clara y legible. Los overloads brillan en APIs con
+              2-3 firmas muy definidas.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea <code>duplicar</code> con overloads: para
+              <code>string</code> repite el texto; para <code>number[]</code> devuelve el array
+              duplicado. Implementa la union compatible y prueba ambos casos.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 5.7 -->
+        <article class="lesson" id="leccion-5-7" aria-labelledby="leccion-5-7-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-5-7"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-5-7-title">5.7 this en funciones tipadas</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <code>this</code> es notoriamente raro en JavaScript. TypeScript te deja tiparlo
+              explicitamente y <code>noImplicitThis</code> te alerta cuando se usa sin contexto
+              claro.
+            </p>            <h4 id="m5-subtema-this">Tipar this como parametro</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Contador {
+  cuenta: <span class="code-type">number</span>;
+  <span class="code-func">incrementar</span>(paso: <span class="code-type">number</span>): <span class="code-keyword">this</span>;
+  <span class="code-func">info</span>(): <span class="code-type">void</span>;
+}
+
+<span class="code-keyword">const</span> contador: <span class="code-type">Contador</span> = {
+  cuenta: <span class="code-number">0</span>,
+  <span class="code-func">incrementar</span>(paso) {
+    <span class="code-keyword">this</span>.cuenta += paso;
+    <span class="code-keyword">return this</span>; <span class="code-comment">// permite encadenar</span>
+  },
+  <span class="code-func">info</span>() {
+    console.<span class="code-func">log</span>(<span class="code-string">`Cuenta: </span><span class="code-keyword">${</span><span class="code-keyword">this</span>.cuenta<span class="code-keyword">}</span><span class="code-string">`</span>);
+  },
+};
+
+contador.<span class="code-func">incrementar</span>(<span class="code-number">2</span>).<span class="code-func">incrementar</span>(<span class="code-number">3</span>).<span class="code-func">info</span>(); <span class="code-comment">// Cuenta: 5</span></code></pre>            <h4 id="m5-subtema-this-bind">this explicito como primer parametro</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Configuracion { valor: <span class="code-type">number</span>; }
+
+<span class="code-keyword">const</span> config: <span class="code-type">Configuracion</span> = { valor: <span class="code-number">42</span> };
+
+<span class="code-keyword">function</span> <span class="code-func">imprimirValor</span>(<span class="code-keyword">this</span>: Configuracion, prefijo: <span class="code-type">string</span>): <span class="code-type">void</span> {
+  console.<span class="code-func">log</span>(<span class="code-string">`</span><span class="code-keyword">${</span>prefijo<span class="code-keyword">}</span><span class="code-string"> </span><span class="code-keyword">${</span><span class="code-keyword">this</span>.valor<span class="code-keyword">}</span><span class="code-string">`</span>);
+}
+
+<span class="code-comment">// imprimeValor("x"); // Error: sin "this" de tipo Configuracion</span>
+imprimirValor.<span class="code-func">call</span>(config, <span class="code-string">"Valor:"</span>); <span class="code-comment">// Valor: 42</span></code></pre>            <h4 id="m5-subtema-arrow-this">Arrow no tiene su propio this</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> Servicio {
+  nombre = <span class="code-string">"API"</span>;
+
+  <span class="code-func">procesarAsync</span>() {
+    setTimeout(() =&gt; {
+      <span class="code-comment">// arrow: hereda el this de la clase (no crea uno nuevo)</span>
+      console.<span class="code-func">log</span>(<span class="code-string">`Servicio </span><span class="code-keyword">${</span><span class="code-keyword">this</span>.nombre<span class="code-keyword">}</span><span class="code-string"> listo`</span>);
+    }, <span class="code-number">100</span>);
+  }
+}
+
+<span class="code-keyword">new</span> Servicio().<span class="code-func">procesarAsync</span>(); <span class="code-comment">// Servicio API listo</span></code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Regla simple:</strong> en callback o handlers usa arrow functions para no
+              perder el <code>this</code>; en metodos de clase usa funciones regulares (y la clase
+              tipa el this automaticamente).
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea un objeto <code>Coors</code> con <code>x</code>,
+              <code>y</code> y metodos encadenables <code>mover(dx, dy): this</code> y
+              <code>mostrar(): void</code>. Encadena tres movimientos y llama a mostrar.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 5.8 -->
+        <article class="lesson" id="leccion-5-8" aria-labelledby="leccion-5-8-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-5-8"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-5-8-title">5.8 Ejercicio: pipeline de transformacion de datos</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Construyamos un <strong>pipeline</strong> que corre una secuencia de
+              transformaciones tipadas sobre una lista de productos, combinando callbacks,
+              unions, overloads y arrays tipadas.
+            </p>            <h4 id="m5-subtema-pipe-1">Tipos base</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Producto {
+  id: <span class="code-type">number</span>;
+  nombre: <span class="code-type">string</span>;
+  precio: <span class="code-type">number</span>;
+}
+
+<span class="code-keyword">type</span> Transformacion = (items: <span class="code-type">Producto[]</span>) =&gt; <span class="code-type">Producto[]</span>;</code></pre>            <h4 id="m5-subtema-pipe-2">Composicion de funciones</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">pipeline</span>(...pasos: <span class="code-type">Transformacion[]</span>) {
+  <span class="code-keyword">return</span> <span class="code-func">flujoTipado</span>(pasos);
+}
+
+<span class="code-keyword">function</span> <span class="code-func">flujoTipado</span>(pasos: <span class="code-type">Transformacion[]</span>): <span class="code-type">Transformacion</span> {
+  <span class="code-keyword">return</span> (items) =&gt; pasos.<span class="code-func">reduce</span>((prev, paso) =&gt; <span class="code-func">paso</span>(prev), items);
+}</code></pre>            <h4 id="m5-subtema-pipe-3">Transformaciones concretas</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> filtrarBaratos = (maxPrecio: <span class="code-type">number</span>): <span class="code-type">Transformacion</span> =
+  items =&gt; items.<span class="code-func">filter</span>(p =&gt; p.precio &lt;= maxPrecio);
+
+<span class="code-keyword">const</span> aplicarIva: <span class="code-type">Transformacion</span> =
+  items =&gt; items.<span class="code-func">map</span>(p =&gt; ({ ...p, precio: <span class="code-func">redondear</span>(p.precio * <span class="code-number">1.19</span>) }));
+
+<span class="code-keyword">function</span> <span class="code-func">redondear</span>(n: <span class="code-type">number</span>): <span class="code-type">number</span> {
+  <span class="code-keyword">return</span> Math.<span class="code-func">round</span>(n * <span class="code-number">100</span>) / <span class="code-number">100</span>;
+}</code></pre>            <h4 id="m5-subtema-pipe-4">Ejecutar el pipeline</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> inventario: <span class="code-type">Producto[]</span> = [
+  { id: <span class="code-number">1</span>, nombre: <span class="code-string">"Mouse"</span>, precio: <span class="code-number">35</span> },
+  { id: <span class="code-number">2</span>, nombre: <span class="code-string">"Teclado"</span>, precio: <span class="code-number">60</span> },
+  { id: <span class="code-number">3</span>, nombre: <span class="code-string">"Monitor"</span>, precio: <span class="code-number">480</span> },
+];
+
+<span class="code-keyword">const</span> procesar = <span class="code-func">pipeline</span>(<span class="code-func">filtrarBaratos</span>(<span class="code-number">100</span>), aplicarIva);
+
+console.<span class="code-func">log</span>(<span class="code-func">procesar</span>(inventario));
+<span class="code-comment">// [{Mouse, 41.65}, {Teclado, 71.4}] (sin el Monitor)</span></code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Seguridad al pipeline:</strong> cada paso declara su entrada y salida
+              (<code>Producto[]</code>), de modo que el tipado te guia si agregas una etapa que no
+              encaja.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Reto extra:</strong> Agrega <code>porNombreLargo(min)</code> y un paso
+              <code>soloTop(n)</code> que limite la cantidad. Combina 4 transformaciones en un solo
+              pipeline y documenta el resultado con <code>console.log</code>.
+            </div>          </div>
+        </article>
+      </div>
+      <div class="module-next-bar">
+        <h3>Siguiente: Modulo 6 &mdash; Clases y POO</h3>
+        <p>Continua tu aprendizaje con el siguiente modulo</p>
+        <button class="btn btn-primary module-next-btn" data-next="6">Siguiente Modulo &rarr;</button>
+      </div>
+    </section>

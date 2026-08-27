@@ -1,0 +1,494 @@
+<!-- MODULO 4: INTERFACES Y OBJETOS -->
+    <section class="module" id="modulo-4" aria-labelledby="modulo-4-title">
+      <div class="container">
+        <div class="module-progress-header">
+          <span class="module-progress-label">Modulo 4 &mdash; 0/8 lecciones</span>
+          <div class="progress-bar-container"><div class="progress-fill" style="width:0%"></div></div>
+          <button class="module-back-btn" type="button" onclick="document.body.classList.remove('course-mode'); document.querySelectorAll('.module[id]').forEach(function(m){m.classList.remove('active-module')}); window.scrollTo(0,0);">Volver al inicio</button>
+        </div>
+        <header class="module-header">
+          <span class="module-badge">Modulo 04</span>
+          <h2 class="section-title" id="modulo-4-title">Interfaces y Objetos</h2>
+          <p class="module-desc">
+            Los objetos son el corazon de cualquier aplicacion. En este modulo aprenderas a
+            modelarlos con precision: <strong>interfaces</strong>, propiedades opcionales,
+            de solo lectura, index signatures y el sistema de tipos estructural de TypeScript.
+          </p>
+        </header>
+
+        <!-- Leccion 4.1 -->
+        <article class="lesson" id="leccion-4-1" aria-labelledby="leccion-4-1-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-4-1"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-4-1-title">4.1 Objetos tipados</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Los <strong>objetos</strong> agrupan datos relacionados. En TypeScript puedes anotar su
+              forma directamente o mediante alias. Empieza por lo simple: anotaciones inline y
+              verifica que cada propiedad tenga su tipo.
+            </p>            <h4 id="m4-subtema-inline">Anotacion inline</h4>            <pre class="code-block"><code><span class="code-comment">// Objeto con anotacion de forma en linea</span>
+<span class="code-keyword">const</span> usuario: {
+  nombre: <span class="code-type">string</span>;
+  edad: <span class="code-type">number</span>;
+  activo: <span class="code-type">boolean</span>;
+} = {
+  nombre: <span class="code-string">"Ana"</span>,
+  edad: <span class="code-number">26</span>,
+  activo: <span class="code-keyword">true</span>,
+};
+
+console.<span class="code-func">log</span>(usuario.nombre);
+<span class="code-comment">// usuario.edad.toUpperCase(); // Error: number no tiene ese metodo</span></code></pre>            <h4 id="m4-subtema-funcion">Objetos como parametros</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">presentar</span>(p: { nombre: <span class="code-type">string</span>; edad: <span class="code-type">number</span> }): <span class="code-type">string</span> {
+  <span class="code-keyword">return</span> <span class="code-string">`Soy </span><span class="code-keyword">${</span>p.nombre<span class="code-keyword">}</span><span class="code-string"> y tengo </span><span class="code-keyword">${</span>p.edad<span class="code-keyword">}</span><span class="code-string"> anios`</span>;
+}
+
+console.<span class="code-func">log</span>(<span class="code-func">presentar</span>({ nombre: <span class="code-string">"Luis"</span>, edad: <span class="code-number">30</span> }));
+<span class="code-comment">// presentar({ nombre: "Luis" }); // Error: falta "edad"</span></code></pre>            <h4 id="m4-subtema-desestructuracion">Desestructuracion tipada</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">mostrarCoordenadas</span>({ lat, lng }: { lat: <span class="code-type">number</span>; lng: <span class="code-type">number</span> }): <span class="code-type">string</span> {
+  <span class="code-keyword">return</span> <span class="code-string">`Latitud </span><span class="code-keyword">${</span>lat<span class="code-keyword">}</span><span class="code-string">, Longitud </span><span class="code-keyword">${</span>lng<span class="code-keyword">}</span><span class="code-string">`</span>;
+}
+
+console.<span class="code-func">log</span>(<span class="code-func">mostrarCoordenadas</span>({ lat: <span class="code-number">7.1193</span>, lng: -<span class="code-number">73.1227</span> }));
+<span class="code-comment">// TypeScript infiere "lat" y "lng" como number</span></code></pre>
+            <div class="comparison">
+              <div class="comparison-bad">
+                <h4>&#10007; Inline largo y repetido</h4>
+            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">a</span>(u: { id, nombre, email, rol }) {}
+<span class="code-keyword">function</span> <span class="code-func">b</span>(u: { id, nombre, email, rol }) {}
+<span class="code-comment">// El mismo objeto escrito 5 veces</span></code></pre>
+              </div>
+              <div class="comparison-good">
+                <h4>&#10003; Un solo tipo con nombre</h4>
+            <pre class="code-block"><code><span class="code-keyword">type</span> Usuario = { id, nombre, email, rol };
+<span class="code-keyword">function</span> <span class="code-func">a</span>(u: <span class="code-type">Usuario</span>) {}
+<span class="code-keyword">function</span> <span class="code-func">b</span>(u: <span class="code-type">Usuario</span>) {}</code></pre>
+              </div>
+            </div>            <div class="callout callout-info" role="note">
+              <strong>Recomendacion:</strong> los objetos con nombre y un alias o interface hacen el
+              codigo mas escalable. Las anotaciones inline son utiles para objetos pequenos y
+              puntuales.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea un objeto <code>curso</code> con
+              <code>titulo</code>, <code>horas</code> y <code>temas: string[]</code>. Pásalo a una
+              funcion que muestre un resumen y otra que lo desestructure.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 4.2 -->
+        <article class="lesson" id="leccion-4-2" aria-labelledby="leccion-4-2-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-4-2"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-4-2-title">4.2 Interfaces: sintaxis y uso</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Una <strong>interface</strong> describe la forma de un objeto y actua como contrato.
+              Al pasar objetos a interfaces, TypeScript verifica que la estructura coincida. Son la
+              herramienta principal para modelar datos y contratos en proyectos grandes.
+            </p>            <h4 id="m4-subtema-interface">Interface basica</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Producto {
+  id: <span class="code-type">number</span>;
+  nombre: <span class="code-type">string</span>;
+  precio: <span class="code-type">number</span>;
+  categoria: <span class="code-type">string</span>;
+}
+
+<span class="code-keyword">const</span> monitor: <span class="code-type">Producto</span> = {
+  id: <span class="code-number">101</span>,
+  nombre: <span class="code-string">"Monitor 27"</span>,
+  precio: <span class="code-number">450</span>,
+  categoria: <span class="code-string">"Hardware"</span>,
+};
+
+<span class="code-comment">// Sin la propiedad "categoria" -> Error</span>
+<span class="code-comment">// Sin tipos correctos en cada campo -> Error</span></code></pre>            <h4 id="m4-subtema-interfaces-funciones">Interfaces en funciones y metodos</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Calculadora {
+  sumar(a: <span class="code-type">number</span>, b: <span class="code-type">number</span>): <span class="code-type">number</span>;
+  restar(a: <span class="code-type">number</span>, b: <span class="code-type">number</span>): <span class="code-type">number</span>;
+}
+
+<span class="code-keyword">const</span> basica: <span class="code-type">Calculadora</span> = {
+  <span class="code-func">sumar</span>(a, b) { <span class="code-keyword">return</span> a + b; },
+  <span class="code-func">restar</span>(a, b) { <span class="code-keyword">return</span> a - b; },
+};
+
+console.<span class="code-func">log</span>(basica.<span class="code-func">sumar</span>(<span class="code-number">4</span>, <span class="code-number">5</span>)); <span class="code-comment">// 9</span></code></pre>            <h4 id="m4-subtema-firma">Signature de funciones con interfaces</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Buscador {
+  (texto: <span class="code-type">string</span>, limite: <span class="code-type">number</span>): <span class="code-type">string[]</span>;
+}
+
+<span class="code-keyword">const</span> buscarEn: <span class="code-type">Buscador</span> = (texto, limite) =&gt; {
+  <span class="code-keyword">const</span> resultados: <span class="code-type">string[]</span> = [];
+  <span class="code-comment">// logica de busqueda...</span>
+  <span class="code-keyword">return</span> resultados.<span class="code-func">slice</span>(<span class="code-number">0</span>, limite);
+};
+
+console.<span class="code-func">log</span>(<span class="code-func">buscarEn</span>(<span class="code-string">"ts"</span>, <span class="code-number">10</span>));</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Regla de experiencia:</strong> cuando un objeto aparece en mas de dos lugares de
+              tu codigo, creale una interface. Tu yo del futuro (y tu equipo) lo agradeceran.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Define interfaces para <code>Editorial</code> y
+              <code>Libro</code> (con editorial anidada). Crea el objeto <code>Libro</code> y una
+              funcion que lo reciba. Agrega una interface <code>ActorDeGuardado</code> con un metodo
+              <code>guardar(): void</code>.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 4.3 -->
+        <article class="lesson" id="leccion-4-3" aria-labelledby="leccion-4-3-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-4-3"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-4-3-title">4.3 Propiedades opcionales y readonly</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              No todos los campos son obligatorios. Las propiedades <strong>opcionales</strong>
+              (<code>?</code>) pueden no existir, y <strong>readonly</strong> impide modificar un
+              campo despues de creado. Combinar ambas produce contratos precisos y seguros.
+            </p>            <h4 id="m4-subtema-opcional">Propiedades opcionales</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Perfil {
+  nombre: <span class="code-type">string</span>;
+  biografia?: <span class="code-type">string</span>;   <span class="code-comment">// opcional</span>
+  avatarUrl?: <span class="code-type">string</span>; <span class="code-comment">// opcional</span>
+}
+
+<span class="code-keyword">const</span> basico: <span class="code-type">Perfil</span> = { nombre: <span class="code-string">"Ana"</span> };
+<span class="code-keyword">const</span> completo: <span class="code-type">Perfil</span> = {
+  nombre: <span class="code-string">"Ana"</span>,
+  biografia: <span class="code-string">"Developer"</span>,
+  avatarUrl: <span class="code-string">"/img/ana.png"</span>,
+};
+
+<span class="code-comment">// Accede con seguridad al campo opcional</span>
+<span class="code-keyword">const</span> bio = completo.biografia?.<span class="code-func">toUpperCase</span>() ?? <span class="code-string">"Sin biografia"</span>;
+console.<span class="code-func">log</span>(bio);</code></pre>            <h4 id="m4-subtema-readonly">Propiedades readonly</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> UsuarioRegistrado {
+  readonly id: <span class="code-type">number</span>;
+  readonly creadoEn: <span class="code-type">string</span>;
+  nombre: <span class="code-type">string</span>;
+}
+
+<span class="code-keyword">const</span> usuario: <span class="code-type">UsuarioRegistrado</span> = {
+  id: <span class="code-number">42</span>,
+  creadoEn: <span class="code-string">"2026-01-15"</span>,
+  nombre: <span class="code-string">"Luis"</span>,
+};
+
+usuario.nombre = <span class="code-string">"Luis Carlos"</span>; <span class="code-comment">// ok</span>
+<span class="code-comment">// usuario.id = 99; // Error: readonly no se puede modificar</span></code></pre>            <h4 id="m4-subtema-arrays">Arrays de solo lectura</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Curso {
+  titulo: <span class="code-type">string</span>;
+  readonly modulos: <span class="code-type">string[]</span>;
+}
+
+<span class="code-keyword">const</span> ts: <span class="code-type">Curso</span> = {
+  titulo: <span class="code-string">"TypeScript"</span>,
+  modulos: [<span class="code-string">"basico"</span>, <span class="code-string">"avanzado"</span>],
+};
+
+<span class="code-comment">// ts.modulos.push("poo"); // Error de compilacion: readonly</span>
+<span class="code-comment">// ts.modulos = []; // Tambien se bloquea</span></code></pre>
+            <div class="callout callout-warning" role="alert">
+              <strong>readonly es de compilacion:</strong> solo TypeScript evita la escritura. En el
+              JavaScript emitido la propiedad se puede modificar. Protege los limites de tus datos,
+              no confies en readonly para seguridad en runtime.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Modela un <code>Ticket</code> con <code>numero</code>
+              readonly, <code>descripcion</code> y <code>etiquetas? : string[]</code>. Crea varios
+              tickets validos e intenta (con error) modificar <code>numero</code>.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 4.4 -->
+        <article class="lesson" id="leccion-4-4" aria-labelledby="leccion-4-4-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-4-4"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-4-4-title">4.4 Extension de interfaces (extends)</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Una interface puede <strong>extender</strong> a otra con <code>extends</code>:
+              hereda todas sus propiedades y agrega las suyas. Es la manera correcta de crecer
+              modelos sin duplicar lineas.
+            </p>            <h4 id="m4-subtema-extends">Extender una interface</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Entidad {
+  id: <span class="code-type">number</span>;
+  creadoEn: <span class="code-type">string</span>;
+}
+
+<span class="code-keyword">interface</span> Post extends <span class="code-type">Entidad</span> {
+  titulo: <span class="code-type">string</span>;
+  contenido: <span class="code-type">string</span>;
+  autorId: <span class="code-type">number</span>;
+}
+
+<span class="code-keyword">interface</span> Comentario extends <span class="code-type">Entidad</span> {
+  postId: <span class="code-type">number</span>;
+  texto: <span class="code-type">string</span>;
+}
+
+<span class="code-keyword">const</span> post: <span class="code-type">Post</span> = {
+  id: <span class="code-number">1</span>,
+  creadoEn: <span class="code-string">"2026-08-01"</span>,
+  titulo: <span class="code-string">"Mi primer post"</span>,
+  contenido: <span class="code-string">"Contenido completo"</span>,
+  autorId: <span class="code-number">7</span>,
+};
+<span class="code-comment">// Hay "id" y "creadoEn" heredadas + las propias</span></code></pre>            <h4 id="m4-subtema-multiple">Extension multiple</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Nombrable { nombre: <span class="code-type">string</span>; }
+<span class="code-keyword">interface</span> Fotografiable { fotos: <span class="code-type">string[]</span>; }
+<span class="code-keyword">interface</span> Vendible { precio: <span class="code-type">number</span>; }
+
+<span class="code-keyword">interface</span> ArticuloTurismo
+  extends <span class="code-type">Nombrable</span>, <span class="code-type">Fotografiable</span>, <span class="code-type">Vendible</span> {
+  destino: <span class="code-type">string</span>;
+}
+
+<span class="code-keyword">const</span> tour: <span class="code-type">ArticuloTurismo</span> = {
+  nombre: <span class="code-string">"Tour al canion"</span>,
+  fotos: [<span class="code-string">"canion.jpg"</span>],
+  precio: <span class="code-number">85</span>,
+  destino: <span class="code-string">"Santander"</span>,
+};</code></pre>            <h4 id="m4-subtema-sobrescribir">Sobrescribir tipos heredados</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> ConId { id: <span class="code-type">string</span>; }
+<span class="code-keyword">interface</span> UsuarioConId extends <span class="code-type">ConId</span> { id: <span class="code-string">`u_${string}`</span>; }
+
+<span class="code-comment">// "u_"<span class="code-type">${string}</span> es un template literal type (modulo 7)</span>
+<span class="code-keyword">const</span> usuario: <span class="code-type">UsuarioConId</span> = { id: <span class="code-string">"u_123"</span> };</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Cuando extender:</strong> cuando hay una relacion real de "es un"
+              (un <code>Post</code> es una <code>Entidad</code>). Para relaciones de "tiene",
+              mejor composicion: un objeto que contiene otros.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea <code>BaseDatos</code> con <code>host</code>,
+              <code>puerto</code>; <code>Controlador</code> que la extienda agregando
+              <code>conectar()</code> y <code>desconectar()</code>. Instancia un objeto y llama a
+              ambos metodos.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 4.5 -->
+        <article class="lesson" id="leccion-4-5" aria-labelledby="leccion-4-5-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-4-5"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-4-5-title">4.5 Index signatures (diccionarios)</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Cuando las claves de un objeto son dinamicas, usamos una
+              <strong>index signature</strong>: <code>[clave: string]: valor</code>. Modela
+              diccionarios, mapas y tablas de configuracion de forma tipada.
+            </p>            <h4 id="m4-subtema-index">Mapas de string</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Traducciones {
+  [idioma: <span class="code-type">string</span>]: <span class="code-type">string</span>;
+}
+
+<span class="code-keyword">const</span> hola: <span class="code-type">Traducciones</span> = {
+  es: <span class="code-string">"Hola"</span>,
+  en: <span class="code-string">"Hello"</span>,
+  fr: <span class="code-string">"Bonjour"</span>,
+};
+
+<span class="code-keyword">const</span> clave = <span class="code-string">"it"</span> <span class="code-keyword">as const</span>;
+console.<span class="code-func">log</span>(hola[clave]); <span class="code-comment">// undefined si aun no existe</span></code></pre>            <h4 id="m4-subtema-valores">Con valores tipados</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Carrito {
+  [productoId: <span class="code-type">string</span>]: { cantidad: <span class="code-type">number</span>; precio: <span class="code-type">number</span> };
+}
+
+<span class="code-keyword">const</span> carrito: <span class="code-type">Carrito</span> = {
+  <span class="code-string">"prod-1"</span>: { cantidad: <span class="code-number">2</span>, precio: <span class="code-number">25</span> },
+  <span class="code-string">"prod-2"</span>: { cantidad: <span class="code-number">1</span>, precio: <span class="code-number">60</span> },
+};
+
+<span class="code-keyword">function</span> <span class="code-func">total</span>(c: <span class="code-type">Carrito</span>): <span class="code-type">number</span> {
+  <span class="code-keyword">return</span> Object.<span class="code-func">values</span>(c).<span class="code-func">reduce</span>(
+    (suma, item) =&gt; suma + item.cantidad * item.precio,
+    <span class="code-number">0</span>
+  );
+}
+
+console.<span class="code-func">log</span>(<span class="code-func">total</span>(carrito)); <span class="code-comment">// 110</span></code></pre>            <h4 id="m4-subtema-claves-mixtas">Mezclar propiedades fijas y dinamicas</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Config {
+  nombre: <span class="code-type">string</span>;                     <span class="code-comment">// fija</span>
+  version: <span class="code-type">number</span>;                  <span class="code-comment">// fija</span>
+  [extras: <span class="code-type">string</span>]: <span class="code-type">string</span> | <span class="code-type">number</span>; <span class="code-comment">// dinamico</span>
+}
+
+<span class="code-keyword">const</span> config: <span class="code-type">Config</span> = {
+  nombre: <span class="code-string">"app"</span>,
+  version: <span class="code-number">2</span>,
+  baseUrl: <span class="code-string">"https://api.example.com"</span>,
+  timeout: <span class="code-number">5000</span>,
+};</code></pre>
+            <div class="callout callout-warning" role="alert">
+              <strong>Ojo:</strong> la index signature marca el limite de TODAS las propiedades
+              (fijas incluidas). Si tienes propiedades fijas, su tipo debe ser compatible con el
+              de la firma.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Modela un <code>Inventario</code> con claves de producto y
+              valor <code>number</code>. Escribe funciones para agregar, sumar stock y consultar un
+              producto. Agrega tambien propiedades fijas (ej: <code>nombreTienda</code>).
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 4.6 -->
+        <article class="lesson" id="leccion-4-6" aria-labelledby="leccion-4-6-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-4-6"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-4-6-title">4.6 Structural typing (duck typing)</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              TypeScript usa <strong>tipado estructural</strong>: un valor es compatible si tiene la
+              <em>forma</em> esperada, sin importar su nombre. Esta es la diferencia con lenguajes
+              como Java, donde importa el nombre de la clase ("tipado nominal").
+            </p>            <h4 id="m4-subtema-estructural">Compatibilidad por forma</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Punto2D { x: <span class="code-type">number</span>; y: <span class="code-type">number</span>; }
+
+<span class="code-keyword">interface</span> Punto3D { x: <span class="code-type">number</span>; y: <span class="code-type">number</span>; z: <span class="code-type">number</span>; }
+
+<span class="code-keyword">function</span> <span class="code-func">distancia</span>(p: <span class="code-type">Punto2D</span>): <span class="code-type">number</span> {
+  <span class="code-keyword">return</span> Math.<span class="code-func">sqrt</span>(p.x ** <span class="code-number">2</span> + p.y ** <span class="code-number">2</span>);
+}
+
+<span class="code-keyword">const</span> punto3: <span class="code-type">Punto3D</span> = { x: <span class="code-number">3</span>, y: <span class="code-number">4</span>, z: <span class="code-number">5</span> };
+console.<span class="code-func">log</span>(<span class="code-func">distancia</span>(punto3)); <span class="code-comment">// 5</span>
+<span class="code-comment">// punto3 tiene "más" propiedades: funciona (exceso solo con variables)</span></code></pre>            <h4 id="m4-subtema-exceso">Objetos literales en exceso</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Usuario {
+  nombre: <span class="code-type">string</span>;
+  edad: <span class="code-type">number</span>;
+}
+
+<span class="code-keyword">function</span> <span class="code-func">mostrar</span>(u: <span class="code-type">Usuario</span>): <span class="code-type">string</span> {
+  <span class="code-keyword">return</span> <span class="code-string">`</span><span class="code-keyword">${</span>u.nombre<span class="code-keyword">}</span><span class="code-string"> (</span><span class="code-keyword">${</span>u.edad<span class="code-keyword">}</span><span class="code-string">)`</span>;
+}
+
+<span class="code-comment">// Los literales con propiedades de mas fallan (excess property check)</span>
+<span class="code-comment">// mostrar({ nombre: "Ana", edad: 26, admin: true }); // Error: "admin" inesperado</span>
+
+<span class="code-keyword">const</span> extra = { nombre: <span class="code-string">"Ana"</span>, edad: <span class="code-number">26</span>, admin: <span class="code-keyword">true</span> };
+<span class="code-func">mostrar</span>(extra); <span class="code-comment">// ok: porque llega via variable</span></code></pre>            <h4 id="m4-subtema-asignacion">Casos de exceso con variables</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> ConNombre { nombre: <span class="code-type">string</span>; }
+
+<span class="code-comment">// Compatibilidad: cualquier objeto con "nombre" sirve</span>
+<span class="code-keyword">function</span> <span class="code-func">saludar</span>(objeto: <span class="code-type">ConNombre</span>): <span class="code-type">void</span> {
+  console.<span class="code-func">log</span>(<span class="code-string">`Hola </span><span class="code-keyword">${</span>objeto.nombre<span class="code-keyword">}</span><span class="code-string">`</span>);
+}
+
+<span class="code-keyword">const</span> gato = { nombre: <span class="code-string">"Michi"</span>, color: <span class="code-string">"naranja"</span> };
+<span class="code-func">saludar</span>(gato);   <span class="code-comment">// ok, gato tiene "nombre"</span></code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Ventaja practica:</strong> el tipado estructural facilita probar con mocks y
+              datos fake: basta con que tengan la misma forma, sin herencias artificiales.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Define <code>ConId</code>, <code>ConNombre</code> y
+              <code>ConPrecio</code>. Crea funciones que acepten cada uno y pasa objetos con mas
+              propiedades. Comprueba que los literales directos con exceso de propiedades fallan.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 4.7 -->
+        <article class="lesson" id="leccion-4-7" aria-labelledby="leccion-4-7-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-4-7"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-4-7-title">4.7 interface vs type: cuando usar cada uno</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <code>interface</code> y <code>type</code> se superponen mucho, pero tienen diferencias
+              utiles. Conocerlas te permite elegir con criterio y leer la documentacion de la
+              industria sin confusion.
+            </p>            <h4 id="m4-subtema-interfaces">Ventajas de interface</h4>            <pre class="code-block"><code><span class="code-comment">// Las interfaces se pueden DECLARAR MULTIPLES VECES (declaration merging)</span>
+<span class="code-keyword">interface</span> Usuario { nombre: <span class="code-type">string</span>; }
+<span class="code-keyword">interface</span> Usuario { edad: <span class="code-type">number</span>; } <span class="code-comment">// Se fusionan</span>
+
+<span class="code-keyword">const</span> u: <span class="code-type">Usuario</span> = { nombre: <span class="code-string">"Ana"</span>, edad: <span class="code-number">26</span> };
+<span class="code-comment">// Util para extender tipos de librerias externas</span></code></pre>            <h4 id="m4-subtema-types">Ventajas de type</h4>            <pre class="code-block"><code><span class="code-comment">// Los types crean unions, intersecciones y primitivos</span>
+<span class="code-keyword">type</span> Estado = <span class="code-string">"activo"</span> | <span class="code-string">"inactivo"</span>;
+<span class="code-keyword">type</span> Captura = (msg: <span class="code-type">string</span>) =&gt; <span class="code-type">void</span>;
+<span class="code-keyword">type</span> Combinado = { a: <span class="code-type">string</span> } &amp; { b: <span class="code-type">number</span> };
+
+<span class="code-comment">// Un alias es exactamente eso: un alias (se puede renombrar)</span>
+<span class="code-keyword">type</span> IdUsuario = <span class="code-type">number</span>;</code></pre>            <h4 id="m4-subtema-tabla">Tabla comparativa</h4>            <div class="units-table">
+              <table>
+                <thead>
+                  <tr><th>Caracteristica</th><th>interface</th><th>type</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Objetos y clases</td><td>&#10003; Natural</td><td>&#10003;</td></tr>
+                  <tr><td>Union types</td><td>&#10007;</td><td>&#10003;</td></tr>
+                  <tr><td>Primitivos con nombre</td><td>&#10007;</td><td>&#10003;</td></tr>
+                  <tr><td>Tuplas</td><td>&#10007;</td><td>&#10003;</td></tr>
+                  <tr><td>Declaration merging</td><td>&#10003;</td><td>&#10007;</td></tr>
+                  <tr><td>extends / herencia</td><td>&#10003;</td><td>&amp; (interseccion)</td></tr>
+                  <tr><td>Mensajes de error en tipos complejos</td><td>Mas claros</td><td>Amplios</td></tr>
+                </tbody>
+              </table>
+            </div>            <div class="callout callout-info" role="note">
+              <strong>Recomendacion de la comunidad</strong> (guia oficial de TypeScript): usa
+              <code>interface</code> por defecto para objetos, salvo que necesites unions,
+              tuplas o primitivos con nombre.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Modela el mismo concepto (una tarjeta de credito) con
+              <code>interface</code> y con <code>type</code>. Compara: ¿cual te permite unions?
+              ¿cual puedes declarar dos veces? Anota tus conclusiones.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 4.8 -->
+        <article class="lesson" id="leccion-4-8" aria-labelledby="leccion-4-8-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-4-8"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-4-8-title">4.8 Ejercicio: sistema de usuarios con interfaces</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Construyamos un <strong>sistema de usuarios</strong> completo usando interfaces:
+              modelo de datos, extension, opcionales y funciones que operan sobre ellos.
+            </p>            <h4 id="m4-subtema-interfaces-1">Modelos base</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Base {
+  readonly id: <span class="code-type">number</span>;
+  creadoEn: <span class="code-type">Date</span>;
+}
+
+<span class="code-keyword">interface</span> Usuario extends <span class="code-type">Base</span> {
+  nombre: <span class="code-type">string</span>;
+  email: <span class="code-type">string</span>;
+  rol: <span class="code-type">"admin"</span> | <span class="code-string">"editor"</span> | <span class="code-string">"lector"</span>;
+  bio?: <span class="code-type">string</span>;           <span class="code-comment">// opcional</span>
+  habilidades?: <span class="code-type">string[]</span>; <span class="code-comment">// opcional</span>
+}</code></pre>            <h4 id="m4-subtema-repo">Repositorio tipado</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> usuarios: <span class="code-type">Usuario[]</span> = [
+  { id: <span class="code-number">1</span>, creadoEn: <span class="code-keyword">new Date</span>(<span class="code-string">"2025-01-10"</span>), nombre: <span class="code-string">"Ana"</span>, email: <span class="code-string">"ana@mail.com"</span>, rol: <span class="code-string">"admin"</span>, habilidades: [<span class="code-string">"TS"</span>, <span class="code-string">"Node"</span>] },
+  { id: <span class="code-number">2</span>, creadoEn: <span class="code-keyword">new Date</span>(<span class="code-string">"2025-02-20"</span>), nombre: <span class="code-string">"Luis"</span>, email: <span class="code-string">"luis@mail.com"</span>, rol: <span class="code-string">"lector"</span> },
+];
+
+<span class="code-keyword">function</span> <span class="code-func">porId</span>(id: <span class="code-type">number</span>): <span class="code-type">Usuario</span> | <span class="code-keyword">undefined</span> {
+  <span class="code-keyword">return</span> usuarios.<span class="code-func">find</span>(u =&gt; u.id === id);
+}
+
+<span class="code-keyword">function</span> <span class="code-func">porRol</span>(rol: <span class="code-type">Usuario["rol"]</span>): <span class="code-type">Usuario[]</span> {
+  <span class="code-keyword">return</span> usuarios.<span class="code-func">filter</span>(u =&gt; u.rol === rol);
+}
+
+<span class="code-keyword">function</span> <span class="code-func">etiqueta</span>(usuario: <span class="code-type">Usuario</span>): <span class="code-type">string</span> {
+  <span class="code-keyword">const</span> admin = usuario.rol === <span class="code-string">"admin"</span> ? <span class="code-string">" &#11088;"</span> : <span class="code-string">""</span>;
+  <span class="code-keyword">return</span> <span class="code-string">`</span><span class="code-keyword">${</span>usuario.nombre<span class="code-keyword">}</span><span class="code-string"> (</span><span class="code-keyword">${</span>usuario.rol<span class="code-keyword">}</span><span class="code-string">)`</span> + admin;
+}</code></pre>            <h4 id="m4-subtema-uso">Consumo y validacion</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> ana = <span class="code-func">porId</span>(<span class="code-number">1</span>);
+<span class="code-keyword">if</span> (ana) {
+  console.<span class="code-func">log</span>(<span class="code-func">etiqueta</span>(ana));
+  console.<span class="code-func">log</span>(ana.habilidades?.<span class="code-func">join</span>(<span class="code-string">", "</span>) ?? <span class="code-string">"Sin habilidades"</span>);
+}
+
+console.<span class="code-func">log</span>(<span class="code-func">porRol</span>(<span class="code-string">"admin"</span>).<span class="code-func">map</span>(u =&gt; u.email));
+
+<span class="code-comment">// Usuario["rol"] devuelve el tipo literal del campo rol</span>
+<span class="code-keyword">type</span> Rol = <span class="code-type">Usuario["rol"]</span>; <span class="code-comment">// "admin" | "editor" | "lector"</span></code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Indexed access:</strong> <code>Usuario["rol"]</code> es una forma de extraer el
+              tipo de una propiedad concreta. Lo veras mucho en codigo profesional.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Reto extra:</strong> Agrega una interface <code>Admin extends Usuario</code>
+              con <code>permisos: string[]</code>. Crea una funcion que reciba una lista mixta y
+              filtre solo los admins para ejecutar acciones con privilegios.
+            </div>          </div>
+        </article>
+      </div>
+      <div class="module-next-bar">
+        <h3>Siguiente: Modulo 5 &mdash; Funciones con Tipos</h3>
+        <p>Continua tu aprendizaje con el siguiente modulo</p>
+        <button class="btn btn-primary module-next-btn" data-next="5">Siguiente Modulo &rarr;</button>
+      </div>
+    </section>

@@ -1,0 +1,476 @@
+<!-- MODULO 2: TIPOS PRIMITIVOS Y ANOTACIONES -->
+    <section class="module" id="modulo-2" aria-labelledby="modulo-2-title">
+      <div class="container">
+        <div class="module-progress-header">
+          <span class="module-progress-label">Modulo 2 &mdash; 0/8 lecciones</span>
+          <div class="progress-bar-container"><div class="progress-fill" style="width:0%"></div></div>
+          <button class="module-back-btn" type="button" onclick="document.body.classList.remove('course-mode'); document.querySelectorAll('.module[id]').forEach(function(m){m.classList.remove('active-module')}); window.scrollTo(0,0);">Volver al inicio</button>
+        </div>
+        <header class="module-header">
+          <span class="module-badge">Modulo 02</span>
+          <h2 class="section-title" id="modulo-2-title">Tipos Primitivos y Anotaciones</h2>
+          <p class="module-desc">
+            Aqui dominaras los tipos basicos de TypeScript: texto, numeros, booleanos, arrays,
+            tuplas y los tipos especiales <code>any</code>, <code>unknown</code>, <code>void</code> y
+            <code>never</code>. El tipado correcto de los datos simples es la base de aplicaciones robustas.
+          </p>
+        </header>
+
+        <!-- Leccion 2.1 -->
+        <article class="lesson" id="leccion-2-1" aria-labelledby="leccion-2-1-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-2-1"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-2-1-title">2.1 string, number y boolean</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Los tipos <strong>string</strong>, <strong>number</strong> y <strong>boolean</strong>
+              son los tres tipos primitivos mas usados. Cubren el texto, los numeros (enteros y
+              decimales, todos son <code>number</code>) y los valores de verdad.
+            </p>            <h4 id="m2-subtema-string">El tipo string</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> nombre: <span class="code-type">string</span> = <span class="code-string">"Ana"</span>;
+<span class="code-keyword">const</span> apellido: <span class="code-type">string</span> = <span class="code-string">'Lopez'</span>;
+<span class="code-keyword">const</span> mensaje: <span class="code-type">string</span> = <span class="code-string">`Hola, </span><span class="code-keyword">${</span>nombre<span class="code-keyword">}</span><span class="code-string">!`</span>;
+
+<span class="code-comment">// Metodos de string con autocompletado</span>
+console.<span class="code-func">log</span>(nombre.<span class="code-func">toUpperCase</span>());    <span class="code-comment">// "ANA"</span>
+console.<span class="code-func">log</span>(mensaje.<span class="code-func">includes</span>(<span class="code-string">"Hola"</span>)); <span class="code-comment">// true</span>
+console.<span class="code-func">log</span>(mensaje.<span class="code-func">length</span>);        <span class="code-comment">// 10</span></code></pre>            <h4 id="m2-subtema-number">El tipo number</h4>            <pre class="code-block"><code><span class="code-comment">// Enteros y decimales comparten el tipo number</span>
+<span class="code-keyword">const</span> anio: <span class="code-type">number</span> = <span class="code-number">2026</span>;
+<span class="code-keyword">const</span> precio: <span class="code-type">number</span> = <span class="code-number">19.99</span>;
+<span class="code-keyword">const</span> negativo: <span class="code-type">number</span> = -<span class="code-number">5</span>;
+
+<span class="code-comment">// Tambien numeros especiales</span>
+<span class="code-keyword">const</span> infinito: <span class="code-type">number</span> = <span class="code-number">Infinity</span>;
+<span class="code-keyword">const</span> noEsNumero: <span class="code-type">number</span> = <span class="code-number">NaN</span>;
+
+<span class="code-comment">// Operaciones tipadas</span>
+<span class="code-keyword">const</span> total = precio * <span class="code-number">2</span>; <span class="code-comment">// number inferido</span>
+console.<span class="code-func">log</span>(total.<span class="code-func">toFixed</span>(<span class="code-number">2</span>)); <span class="code-comment">// "39.98"</span></code></pre>            <h4 id="m2-subtema-boolean">El tipo boolean</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> activo: <span class="code-type">boolean</span> = <span class="code-keyword">true</span>;
+<span class="code-keyword">const</span> finalizado: <span class="code-type">boolean</span> = <span class="code-keyword">false</span>;
+
+<span class="code-comment">// Previene el bug clasico de truthy/falsy</span>
+<span class="code-keyword">function</span> <span class="code-func">procesar</span>(tienePermiso: <span class="code-type">boolean</span>) {
+  <span class="code-keyword">if</span> (tienePermiso) {
+    console.<span class="code-func">log</span>(<span class="code-string">"Acceso concedido"</span>);
+  }
+}
+<span class="code-comment">// procesar("si"); // Error: string no es boolean</span></code></pre>            <div class="callout callout-info" role="note">
+              <strong>Dato curioso:</strong> en TypeScript no existe un tipo separado para numeros
+              enteros y decimales. Todo es <code>number</code> (IEEE 754 de doble precision).
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea variables tipadas para: tu nombre completo, tu edad,
+              altura en metros, precio de un producto y si tienes licencia de conduccion. Usa
+              <code>typeof</code> en cada una y muestra el resultado en consola.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 2.2 -->
+        <article class="lesson" id="leccion-2-2" aria-labelledby="leccion-2-2-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-2-2"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-2-2-title">2.2 Arrays y Tuplas</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Los <strong>arrays</strong> almacenan listas de un mismo tipo. Las <strong>tuplas</strong>
+              fijan una longitud y posiciones con tipos definidos. Elegir el correcto evita muchos
+              errores en datos tabulares o pares clave-valor.
+            </p>            <h4 id="m2-subtema-arrays">Arrays: dos sintaxis</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> numeros: <span class="code-type">number[]</span> = [<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>];
+<span class="code-keyword">const</span> textos: <span class="code-type">string[]</span> = [<span class="code-string">"a"</span>, <span class="code-string">"b"</span>];
+<span class="code-keyword">const</span> flags: <span class="code-type">boolean[]</span> = [<span class="code-keyword">true</span>, <span class="code-keyword">false</span>];
+
+<span class="code-comment">// Sintaxis generica equivalente</span>
+<span class="code-keyword">const</span> nombres: <span class="code-type">Array&lt;string&gt;</span> = [<span class="code-string">"Ana"</span>, <span class="code-string">"Luis"</span>];
+
+<span class="code-comment">// Metodos tipados</span>
+numeros.<span class="code-func">push</span>(<span class="code-number">4</span>);              <span class="code-comment">// ok</span>
+<span class="code-comment">// numeros.push("cinco"); // Error: string no es number</span>
+<span class="code-keyword">const</span> dobles = numeros.<span class="code-func">map</span>(n =&gt; n * <span class="code-number">2</span>); <span class="code-comment">// number[]</span></code></pre>            <h4 id="m2-subtema-array-readonly">Arrays de solo lectura</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> fijo: <span class="code-type">readonly</span> <span class="code-type">number[]</span> = [<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>];
+<span class="code-comment">// fijo.push(4); // Error: no existe en readonly number[]</span>
+console.<span class="code-func">log</span>(fijo.<span class="code-func">length</span>); <span class="code-comment">// ok - lectura permitida</span>
+
+<span class="code-keyword">function</span> <span class="code-func">promedio</span>(valores: <span class="code-type">readonly</span> <span class="code-type">number[]</span>): <span class="code-type">number</span> {
+  <span class="code-keyword">return</span> valores.<span class="code-func">reduce</span>((a, b) =&gt; a + b, <span class="code-number">0</span>) / valores.length;
+}</code></pre>            <h4 id="m2-subtema-tuplas">Tuplas</h4>            <pre class="code-block"><code><span class="code-comment">// Tupla: posicion fija con tipos por posicion</span>
+<span class="code-keyword">const</span> usuario: [<span class="code-type">string</span>, <span class="code-type">number</span>] = [<span class="code-string">"ana_99"</span>, <span class="code-number">25</span>];
+
+<span class="code-keyword">const</span> nombreUsuario = usuario[<span class="code-number">0</span>]; <span class="code-comment">// string</span>
+<span class="code-keyword">const</span> edadUsuario = usuario[<span class="code-number">1</span>];   <span class="code-comment">// number</span>
+
+<span class="code-comment">// Tupla con etiquetas (mas legible)</span>
+<span class="code-keyword">type</span> Coordenada = [latitud: <span class="code-type">number</span>, longitud: <span class="code-type">number</span>];
+<span class="code-keyword">const</span> bogota: <span class="code-type">Coordenada</span> = [<span class="code-number">4.711</span>, -<span class="code-number">74.0721</span>];
+
+<span class="code-comment">// Tupla con rest: nombre mas valores numericos</span>
+<span class="code-keyword">type</span> ParColor = [nombre: <span class="code-type">string</span>, ...rgb: <span class="code-type">number[]</span>];
+<span class="code-keyword">const</span> colorFavorito: <span class="code-type">ParColor</span> = [<span class="code-string">"cian"</span>, <span class="code-number">0</span>, <span class="code-number">255</span>, <span class="code-number">255</span>];</code></pre>
+            <div class="comparison">
+              <div class="comparison-bad">
+                <h4>&#10007; Typo: variable "parcolor"</h4>
+            <pre class="code-block"><code><span class="code-keyword">type</span> ParColor = [nombre: <span class="code-type">string</span>, ...rgb: <span class="code-type">number[]</span>];
+<span class="code-comment">// Uso correcto abajo, ver leccion de types</span></code></pre>
+              </div>
+              <div class="comparison-good">
+                <h4>&#10003; Redefinido correctamente</h4>
+            <pre class="code-block"><code><span class="code-keyword">type</span> ParColor = [nombre: <span class="code-type">string</span>, r: <span class="code-type">number</span>, g: <span class="code-type">number</span>, b: <span class="code-type">number</span>];
+<span class="code-keyword">const</span> rojo: <span class="code-type">ParColor</span> = [<span class="code-string">"rojo"</span>, <span class="code-number">255</span>, <span class="code-number">0</span>, <span class="code-number">0</span>];</code></pre>
+              </div>
+            </div>            <div class="callout callout-warning" role="alert">
+              <strong>Cuando usar tuplas:</strong> solo para datos con posiciones semanticas fijas
+              (coordenadas, pares, rangos). Para el resto, usa objetos tipados o interfaces.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea un array de notas <code>number[]</code>, calcula el
+              promedio y la maxima. Define una tupla <code>[titulo: string, anio: number]</code> para
+              una pelicula y muestra ambos campos.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 2.3 -->
+        <article class="lesson" id="leccion-2-3" aria-labelledby="leccion-2-3-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-2-3"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-2-3-title">2.3 any, unknown y never</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              TypeScript incluye tres tipos especiales para situaciones limites:
+              <code>any</code> (desactiva el chequeo), <code>unknown</code> (valor desconocido que
+              exige verificacion) y <code>never</code> (valores que nunca ocurren). Usarlos bien
+              marca la diferencia entre codigo seguro y trampas para errores.
+            </p>            <h4 id="m2-subtema-any">any: evitalo</h4>            <pre class="code-block"><code><span class="code-comment">// any: todo esta permitido, nada es seguro</span>
+<span class="code-keyword">let</span> dato: <span class="code-type">any</span> = <span class="code-string">"texto"</span>;
+dato = <span class="code-number">42</span>;            <span class="code-comment">// ok</span>
+dato = <span class="code-keyword">false</span>;           <span class="code-comment">// ok</span>
+dato.puede.cualquier.cosa; <span class="code-comment">// sin errores, pero rompe en runtime</span>
+
+<span class="code-comment">// Con strict, "any" implicito tambien es error</span>
+<span class="code-keyword">function</span> <span class="code-func">parsear</span>(cadena) { <span class="code-comment">// Parametro con "any" implicito</span>
+  <span class="code-keyword">return</span> JSON.<span class="code-func">parse</span>(cadena);
+}</code></pre>            <h4 id="m2-subtema-unknown">unknown: valor desconocido seguro</h4>            <pre class="code-block"><code><span class="code-comment">// unknown: no se puede usar sin verificar el tipo</span>
+<span class="code-keyword">let</span> entrada: <span class="code-type">unknown</span> = <span class="code-func">obtenerEntrada</span>();
+
+<span class="code-comment">// entrada.toUpperCase(); // Error: Object is of type 'unknown'</span>
+
+<span class="code-keyword">if</span> (<span class="code-keyword">typeof</span> entrada === <span class="code-string">"string"</span>) {
+  entrada.<span class="code-func">toUpperCase</span>(); <span class="code-comment">// ok: dentro del guard de tipo</span>
+}</code></pre>            <h4 id="m2-subtema-never">never: que nunca ocurre</h4>            <pre class="code-block"><code><span class="code-comment">// never: una funcion que siempre lanza un error</span>
+<span class="code-keyword">function</span> <span class="code-func">errorFatal</span>(mensaje: <span class="code-type">string</span>): <span class="code-type">never</span> {
+  <span class="code-keyword">throw</span> <span class="code-keyword">new</span> <span class="code-func">Error</span>(mensaje);
+}
+
+<span class="code-comment">// never en exhausitividad (exhaustiveness)</span>
+<span class="code-keyword">type</span> Color = <span class="code-string">"rojo"</span> | <span class="code-string">"verde"</span> | <span class="code-string">"azul"</span>;
+
+<span class="code-keyword">function</span> <span class="code-func">hex</span>(color: <span class="code-type">Color</span>): <span class="code-type">string</span> {
+  <span class="code-keyword">switch</span> (color) {
+    <span class="code-keyword">case</span> <span class="code-string">"rojo"</span>: <span class="code-keyword">return</span> <span class="code-string">"#f00"</span>;
+    <span class="code-keyword">case</span> <span class="code-string">"verde"</span>: <span class="code-keyword">return</span> <span class="code-string">"#0f0"</span>;
+    <span class="code-keyword">case</span> <span class="code-string">"azul"</span>: <span class="code-keyword">return</span> <span class="code-string">"#00f"</span>;
+    <span class="code-keyword">default</span>: <span class="code-keyword">return</span> <span class="code-func">errorFatal</span>(<span class="code-string">"Color no soportado"</span>); <span class="code-comment">// never</span>
+  }
+}</code></pre>            <div class="callout callout-warning" role="alert">
+              <strong>Regla:</strong> si ves <code>any</code> en tu codigo, preguntate por que.
+              Usa <code>unknown</code> para entradas externas y <code>never</code> para estados
+              imposibles. Con <code>tsconfig</code> puedes prohibir <code>any</code> implicito.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Declara una variable <code>unknown</code> y escribe guards
+              de tipo para <code>string</code>, <code>number</code> y <code>boolean</code> que
+              muestren el valor de forma segura. Crea una funcion que retorne <code>never</code>.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 2.4 -->
+        <article class="lesson" id="leccion-2-4" aria-labelledby="leccion-2-4-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-2-4"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-2-4-title">2.4 void: funciones sin retorno</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              El tipo <strong>void</strong> se usa para funciones que no devuelven valor. Indica
+              intencion: esta funcion <em>hace</em> algo (imprime, modifica, envia) pero no
+              <em>devuelve</em> nada.
+            </p>            <h4 id="m2-subtema-void-basico">Void basico</h4>            <pre class="code-block"><code><span class="code-comment">// void: no hay valor de retorno</span>
+<span class="code-keyword">function</span> <span class="code-func">registrar</span>(evento: <span class="code-type">string</span>): <span class="code-type">void</span> {
+  console.<span class="code-func">log</span>(<span class="code-string">`[LOG] </span><span class="code-keyword">${</span>evento<span class="code-keyword">}</span><span class="code-string">`</span>);
+}
+
+<span class="code-keyword">function</span> <span class="code-func">guardar</span>(dato: <span class="code-type">string</span>): <span class="code-type">void</span> {
+  localStorage.<span class="code-func">setItem</span>(<span class="code-string">"dato"</span>, dato);
+}
+
+<span class="code-func">registrar</span>(<span class="code-string">"inicio de sesion"</span>);
+<span class="code-func">guardar</span>(<span class="code-string">"usuario: ana"</span>);</code></pre>            <h4 id="m2-subtema-retorno-img">El detalle: return sin valor</h4>            <pre class="code-block"><code><span class="code-comment">// return sin expresion tambien es void</span>
+<span class="code-keyword">function</span> <span class="code-func">detener</span>(): <span class="code-type">void</span> {
+  console.<span class="code-func">log</span>(<span class="code-string">"Deteniendo..."</span>);
+  <span class="code-keyword">return</span>; <span class="code-comment">// valido en funciones void</span>
+}</code></pre>            <h4 id="m2-subtema-callback-void">Callbacks que no retornan</h4>            <pre class="code-block"><code><span class="code-comment">// El tipo void en parametros de funciones</span>
+<span class="code-keyword">function</span> <span class="code-func">ejecutarPorCada</span>(
+  items: <span class="code-type">string[]</span>,
+  accion: (item: <span class="code-type">string</span>) =&gt; <span class="code-type">void</span>
+): <span class="code-type">void</span> {
+  items.<span class="code-func">forEach</span>(accion);
+}
+
+<span class="code-func">ejecutarPorCada</span>([<span class="code-string">"a"</span>, <span class="code-string">"b"</span>], (item) =&gt; {
+  console.<span class="code-func">log</span>(item.<span class="code-func">toUpperCase</span>());
+});</code></pre>            <div class="comparison">
+              <div class="comparison-bad">
+                <h4>&#10007; Retorno accidental</h4>
+            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">mostrar</span>(msg: <span class="code-type">string</span>): <span class="code-type">void</span> {
+  console.<span class="code-func">log</span>(msg);
+  <span class="code-keyword">return</span> msg.<span class="code-func">length</span>; <span class="code-comment">// Error: no se puede retornar number en void</span>
+}</code></pre>
+              </div>
+              <div class="comparison-good">
+                <h4>&#10003; Sin retorno, claro</h4>
+            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">mostrar</span>(msg: <span class="code-type">string</span>): <span class="code-type">void</span> {
+  console.<span class="code-func">log</span>(msg);
+}</code></pre>
+              </div>
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Escribe tres funciones <code>void</code>: una que registre
+              en consola, una que modifique un array pasado por referencia y otra que muestre un
+              usuario. Explica por que no necesitan retornar un valor.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 2.5 -->
+        <article class="lesson" id="leccion-2-5" aria-labelledby="leccion-2-5-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-2-5"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-2-5-title">2.5 null y undefined (strictNullChecks)</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <code>null</code> representa una <strong>ausencia intencional</strong> de valor y
+              <code>undefined</code> un valor <strong>aun no asignado</strong>. Con la opcion
+              <code>strictNullChecks</code> (parte de <code>strict</code>), TypeScript te obliga
+              a manejarlos explicitamente.
+            </p>            <h4 id="m2-subtema-basico">La diferencia</h4>            <pre class="code-block"><code><span class="code-keyword">let</span> a: <span class="code-type">string</span> | <span class="code-keyword">null</span> = <span class="code-keyword">null</span>;      <span class="code-comment">// ausencia intencional</span>
+<span class="code-keyword">let</span> b: <span class="code-type">string</span> | <span class="code-keyword">undefined</span>;       <span class="code-comment">// nunca se asigno</span>
+
+console.<span class="code-func">log</span>(a); <span class="code-comment">// null</span>
+console.<span class="code-func">log</span>(b); <span class="code-comment">// undefined</span>
+
+<span class="code-comment">// Con strictNullChecks no puedes mezclarlos sin declararlo</span>
+<span class="code-keyword">let</span> nombre: <span class="code-type">string</span>;
+<span class="code-comment">// console.log(nombre); // Error: used before being assigned</span></code></pre>            <h4 id="m2-subtema-guards">Manejar valores nulos</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">buscar</span>(id: <span class="code-type">number</span>): <span class="code-type">Usuario</span> | <span class="code-keyword">null</span> {
+  <span class="code-keyword">const</span> encontrado = usuarios.<span class="code-func">find</span>(u =&gt; u.id === id);
+  <span class="code-keyword">return</span> encontrado ?? <span class="code-keyword">null</span>;
+}
+
+<span class="code-keyword">const</span> usuario = <span class="code-func">buscar</span>(<span class="code-number">1</span>);
+
+<span class="code-comment">// Guard: verifica antes de usar</span>
+<span class="code-keyword">if</span> (usuario !== <span class="code-keyword">null</span>) {
+  console.<span class="code-func">log</span>(usuario.nombre); <span class="code-comment">// ok: dentro del guard</span>
+}
+
+<span class="code-comment">// Nullish coalescing: valor por defecto</span>
+<span class="code-keyword">const</span> nombre = usuario?.nombre ?? <span class="code-string">"Invitado"</span>;
+
+<span class="code-comment">// Non-null assertion: "confia en mi, existe"</span>
+<span class="code-comment">// const primera = usuarios[0]!.nombre;  // ! quita null/undefined</span></code></pre>            <h4 id="m2-subtema-opciones">Cambiar el comportamiento</h4>            <pre class="code-block"><code><span class="code-comment">// tsconfig.json - control estricto de null</span>
+{
+  <span class="code-string">"compilerOptions"</span>: {
+    <span class="code-string">"strict": </span><span class="code-keyword">true</span>,   <span class="code-comment">// incluye strictNullChecks</span>
+    <span class="code-string">"strictNullChecks": </span><span class="code-keyword">true</span>
+  }
+}</code></pre>
+            <div class="callout callout-warning" role="alert">
+              <strong>No uses "!" sin justificacion:</strong> el operador de asercion no nulable
+              silencia errores reales. Preferelo solo cuando el editor te garantiza que un valor
+              existe, como tras DOMContentLoaded.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Define una funcion <code>dividir(a, b)</code> que retorne
+              <code>number | null</code> cuando <code>b</code> es 0. Escribe llamadas con guard,
+              con <code>??</code> y con <code>!</code>, y comenta los errores de cada caso.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 2.6 -->
+        <article class="lesson" id="leccion-2-6" aria-labelledby="leccion-2-6-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-2-6"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-2-6-title">2.6 bigint y symbol</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <strong>bigint</strong> representa enteros de cualquier tamanio (mas alla de los
+              limites de <code>number</code>) y <strong>symbol</strong> crea identificadores unicos
+              e irrepetibles. Son tipos menos comunes pero esenciales en ciertos escenarios.
+            </p>            <h4 id="m2-subtema-bigint">BigInt para numeros gigantes</h4>            <pre class="code-block"><code><span class="code-comment">// number tiene un limite (~9 billones de trillones)</span>
+console.<span class="code-func">log</span>(<span class="code-number">Number.MAX_SAFE_INTEGER</span>); <span class="code-comment">// 9007199254740991</span>
+
+<span class="code-comment">// bigint permite enteros sin limite practico</span>
+<span class="code-keyword">const</span> grande: <span class="code-type">bigint</span> = <span class="code-number">9007199254740993n</span>;
+<span class="code-keyword">const</span> otro = <span class="code-func">BigInt</span>(<span class="code-string">"123456789012345678901234567890"</span>);
+
+<span class="code-comment">// Las operaciones entre bigint requieren bigint</span>
+<span class="code-keyword">const</span> suma = grande + otro; <span class="code-comment">// ok</span>
+<span class="code-comment">// const mezcla = grande + 1; // Error: no puedes sumar number + bigint</span></code></pre>            <h4 id="m2-subtema-symbol">Symbol para unicidad</h4>            <pre class="code-block"><code><span class="code-comment">// Cada Symbol() es unico, incluso con la misma descripcion</span>
+<span class="code-keyword">const</span> claveA = <span class="code-func">Symbol</span>(<span class="code-string">"acceso"</span>);
+<span class="code-keyword">const</span> claveB = <span class="code-func">Symbol</span>(<span class="code-string">"acceso"</span>);
+console.<span class="code-func">log</span>(claveA === claveB); <span class="code-comment">// false</span>
+
+<span class="code-comment">// Ideal para claves de objetos que no deben colisionar</span>
+<span class="code-keyword">const</span> ID = <span class="code-func">Symbol</span>(<span class="code-string">"id"</span>);
+<span class="code-keyword">const</span> carrito = {
+  [ID]: <span class="code-number">123</span>,
+  nombre: <span class="code-string">"Carrito"</span>,
+};
+console.<span class="code-func">log</span>(carrito[ID]); <span class="code-comment">// 123</span></code></pre>            <div class="callout callout-info" role="note">
+              <strong>Cuando usarlos:</strong> <code>bigint</code> para calculos financieros o
+              criptograficos con precision extrema. <code>symbol</code> para metadatos, iteradores
+              custom o claves privadas de objetos.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Declara un <code>bigint</code> que exceda
+              <code>Number.MAX_SAFE_INTEGER</code> y verifica que sea exacto. Crea dos symbols con la
+              misma descripcion y comprueba que son distintos al compararlos.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 2.7 -->
+        <article class="lesson" id="leccion-2-7" aria-labelledby="leccion-2-7-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-2-7"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-2-7-title">2.7 Aserciones de tipo: as y as const</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Las <strong>aserciones de tipo</strong> le dicen al compilador "yo se el tipo mejor
+              que tu". Se usan con moderacion: cuando el editor no puede deducir algo que tu
+              conoces (por ejemplo, al seleccionar elementos del DOM). <code>as const</code> hace
+              que un valor sea literal e inmutable.
+            </p>            <h4 id="m2-subtema-as">Aserciones con as</h4>            <pre class="code-block"><code><span class="code-comment">// DOM: querySelector devuelve Element | null</span>
+<span class="code-keyword">const</span> input = document.<span class="code-func">querySelector</span>(<span class="code-string">"#nombre"</span>) <span class="code-keyword">as</span> HTMLInputElement;
+
+input.value = <span class="code-string">"Ana"</span>; <span class="code-comment">// Sin la asercion seria un error</span>
+
+<span class="code-comment">// Doble asercion (solo en casos extremos)</span>
+<span class="code-keyword">const</span> extra = <span class="code-func">algoComoMixto</span>() <span class="code-keyword">as</span> <span class="code-keyword">unknown</span> <span class="code-keyword">as</span> <span class="code-type">string</span>;</code></pre>            <h4 id="m2-subtema-const">as const: literales congelados</h4>            <pre class="code-block"><code><span class="code-comment">// Sin as const: los literales se "ensanchan"</span>
+<span class="code-keyword">const</span> direccion = <span class="code-string">"izquierda"</span>; <span class="code-comment">// type: string</span>
+
+<span class="code-comment">// Con as const: el literal es exacto</span>
+<span class="code-keyword">const</span> direccionExacta = <span class="code-string">"izquierda"</span> <span class="code-keyword">as const</span>; <span class="code-comment">// type: "izquierda"</span>
+
+<span class="code-comment">// Objetos con as const: todas las propiedades readonly</span>
+<span class="code-keyword">const</span> config = {
+  tema: <span class="code-string">"dark"</span>,
+  idioma: <span class="code-string">"es"</span>,
+} <span class="code-keyword">as const</span>;
+<span class="code-comment">// config.tema = "light"; // Error: readonly</span></code></pre>            <div class="callout callout-warning" role="alert">
+              <strong>Las aserciones no convierten tipos:</strong> <code>as</code> dice "confia en
+              mi", no "convierte el dato". Si el tipo real no coincide, el error aparecera en
+              tiempo de ejecucion.
+            </div>            <div class="comparison">
+              <div class="comparison-bad">
+                <h4>&#10007; Asercion sobre un valor nulo</h4>
+            <pre class="code-block"><code><span class="code-comment">// Si #nombre no existe, esto rompe en runtime</span>
+<span class="code-keyword">const</span> input = document.<span class="code-func">querySelector</span>(<span class="code-string">"#nombre"</span>) <span class="code-keyword">as</span> HTMLInputElement;
+input.value = <span class="code-string">"x"</span>; <span class="code-comment">// TypeError si no existe</span></code></pre>
+              </div>
+              <div class="comparison-good">
+                <h4>&#10003; Verifica la existencia</h4>
+            <pre class="code-block"><code><span class="code-keyword">const</span> el = document.<span class="code-func">querySelector</span>(<span class="code-string">"#nombre"</span>);
+<span class="code-keyword">if</span> (!el) <span class="code-keyword">throw</span> <span class="code-keyword">new</span> <span class="code-func">Error</span>(<span class="code-string">"Elemento no encontrado"</span>);
+<span class="code-keyword">const</span> input = el <span class="code-keyword">as</span> HTMLInputElement;
+input.value = <span class="code-string">"x"</span>; <span class="code-comment">// Seguro</span></code></pre>
+              </div>
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea un objeto de configuracion con <code>as const</code> e
+              intenta modificarlo (observa el error). Selecciona un elemento del HTML con
+              <code>querySelector</code> y anotalo como <code>HTMLButtonElement</code>.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 2.8 -->
+        <article class="lesson" id="leccion-2-8" aria-labelledby="leccion-2-8-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-2-8"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-2-8-title">2.8 Ejercicio: catalogo de un videojuego</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Apliquemos los tipos primitivos en un caso real: un <strong>catalogo de un videojuego</strong>.
+              Modelaremos datos tipados de personajes, inventario y estadisticas. Puedes copiar,
+              modificar y extender este codigo en tu proyecto.
+            </p>            <h4 id="m2-subtema-modelos">Modelos tipados</h4>            <pre class="code-block"><code><span class="code-comment">// src/juego.ts</span>
+<span class="code-keyword">type</span> Elemento = <span class="code-string">"fuego"</span> | <span class="code-string">"agua"</span> | <span class="code-string">"tierra"</span> | <span class="code-string">"aire"</span>;
+
+<span class="code-keyword">type</span> Estadisticas = {
+  vida: <span class="code-type">number</span>;
+  ataque: <span class="code-type">number</span>;
+  defensa: <span class="code-type">number</span>;
+  velocidad: <span class="code-type">number</span>;
+};
+
+<span class="code-keyword">type</span> Personaje = {
+  id: <span class="code-type">number</span>;
+  nombre: <span class="code-type">string</span>;
+  elemental: <span class="code-type">Elemento</span>;
+  stats: <span class="code-type">Estadisticas</span>;
+  niveles: <span class="code-type">number[]</span>;
+  activo: <span class="code-type">boolean</span>;
+  mision?: <span class="code-type">string</span>;
+};</code></pre>            <h4 id="m2-subtema-datos">Datos de ejemplo</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> personajes: <span class="code-type">Personaje[]</span> = [
+  {
+    id: <span class="code-number">1</span>,
+    nombre: <span class="code-string">"Pyra"</span>,
+    elemental: <span class="code-string">"fuego"</span>,
+    stats: { vida: <span class="code-number">100</span>, ataque: <span class="code-number">85</span>, defensa: <span class="code-number">60</span>, velocidad: <span class="code-number">70</span> },
+    niveles: [<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>],
+    activo: <span class="code-keyword">true</span>,
+  },
+  {
+    id: <span class="code-number">2</span>,
+    nombre: <span class="code-string">"Mizu"</span>,
+    elemental: <span class="code-string">"agua"</span>,
+    stats: { vida: <span class="code-number">90</span>, ataque: <span class="code-number">70</span>, defensa: <span class="code-number">75</span>, velocidad: <span class="code-number">80</span> },
+    niveles: [<span class="code-number">1</span>, <span class="code-number">2</span>],
+    activo: <span class="code-keyword">false</span>,
+    mision: <span class="code-string">"Encontrar el lago antiguo"</span>,
+  },
+];</code></pre>            <h4 id="m2-subtema-funciones">Funciones tipadas</h4>            <pre class="code-block"><code><span class="code-comment">// Ordenar por ataque</span>
+<span class="code-keyword">function</span> <span class="code-func">poderTotal</span>(p: <span class="code-type">Personaje</span>): <span class="code-type">number</span> {
+  <span class="code-keyword">const</span> { ataque, defensa, velocidad } = p.stats;
+  <span class="code-keyword">return</span> ataque + defensa + velocidad;
+}
+
+<span class="code-comment">// Filtrar por elemento</span>
+<span class="code-keyword">function</span> <span class="code-func">porElemento</span>(elemento: <span class="code-type">Elemento</span>): <span class="code-type">Personaje[]</span> {
+  <span class="code-keyword">return</span> personajes.<span class="code-func">filter</span>(p =&gt; p.elemental === elemento);
+}
+
+<span class="code-comment">// Contar activos</span>
+<span class="code-keyword">function</span> <span class="code-func">contarActivos</span>(lista: <span class="code-type">Personaje[]</span>): <span class="code-type">number</span> {
+  <span class="code-keyword">return</span> lista.<span class="code-func">filter</span>(p =&gt; p.activo).length;
+}
+
+console.<span class="code-func">log</span>(<span class="code-func">poderTotal</span>(personajes[<span class="code-number">0</span>]));
+console.<span class="code-func">log</span>(<span class="code-func">porElemento</span>(<span class="code-string">"fuego"</span>).<span class="code-func">map</span>(p =&gt; p.nombre));
+console.<span class="code-func">log</span>(<span class="code-func">contarActivos</span>(personajes));</code></pre>            <div class="callout callout-info" role="note">
+              <strong>Nota:</strong> los objetos tipados (<code>type</code>) los veras a fondo en el
+              modulo 3 y las interfaces en el modulo 4. Aqui los usamos ya con naturalidad.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Reto:</strong> Agrega un nuevo personaje de elemento <code>"aire"</code>,
+              una funcion <code>promedioDeNiveles(personaje)</code> y una funcion que devuelva los
+              nombres de todos los personajes con <code>mision</code> asignada.
+            </div>          </div>
+        </article>
+      </div>
+      <div class="module-next-bar">
+        <h3>Siguiente: Modulo 3 &mdash; Tipado Avanzado</h3>
+        <p>Continua tu aprendizaje con el siguiente modulo</p>
+        <button class="btn btn-primary module-next-btn" data-next="3">Siguiente Modulo &rarr;</button>
+      </div>
+    </section>

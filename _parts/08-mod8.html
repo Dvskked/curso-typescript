@@ -1,0 +1,419 @@
+<!-- MODULO 8: MODULOS Y DOM -->
+    <section class="module" id="modulo-8" aria-labelledby="modulo-8-title">
+      <div class="container">
+        <div class="module-progress-header">
+          <span class="module-progress-label">Modulo 8 &mdash; 0/8 lecciones</span>
+          <div class="progress-bar-container"><div class="progress-fill" style="width:0%"></div></div>
+          <button class="module-back-btn" type="button" onclick="document.body.classList.remove('course-mode'); document.querySelectorAll('.module[id]').forEach(function(m){m.classList.remove('active-module')}); window.scrollTo(0,0);">Volver al inicio</button>
+        </div>
+        <header class="module-header">
+          <span class="module-badge">Modulo 08</span>
+          <h2 class="section-title" id="modulo-8-title">Modulos y DOM</h2>
+          <p class="module-desc">
+            Organiza tu codigo en <strong>modulos</strong> (export/import) y potencia el
+            <strong>DOM</strong> con TypeScript: seleccion de elementos, eventos, generacion de
+            contenido y manipulacion segura con tipos.
+          </p>
+        </header>
+
+        <!-- Leccion 8.1 -->
+        <article class="lesson" id="leccion-8-1" aria-labelledby="leccion-8-1-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-8-1"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-8-1-title">8.1 Concepto de modulos (export/import)</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Los <strong>modulos</strong> son archivos que exportan valores y los importan otros.
+              TypeScript los respeta por completo y nivela el tipado entre archivos desde la carpeta
+              de origen.
+            </p>            <h4 id="m8-subtema-mat">Archivo: matematica.ts</h4>            <pre class="code-block"><code><span class="code-comment">// matematicas.ts</span>
+<span class="code-keyword">export const</span> PI = <span class="code-number">3.1416</span>;
+
+<span class="code-keyword">export function</span> <span class="code-func">circunferencia</span>(radio: <span class="code-type">number</span>): <span class="code-type">number</span> {
+  <span class="code-keyword">return</span> <span class="code-number">2</span> * PI * radio;
+}
+
+<span class="code-keyword">export class</span> Punto {
+  <span class="code-keyword">constructor</span>(<span class="code-keyword">public</span> x: <span class="code-type">number</span>, <span class="code-keyword">public</span> y: <span class="code-type">number</span>) {}
+}</code></pre>            <h4 id="m8-subtema-app">Archivo: app.ts</h4>            <pre class="code-block"><code><span class="code-comment">// app.ts</span>
+<span class="code-keyword">import</span> { PI, <span class="code-func">circunferencia</span>, Punto } <span class="code-keyword">from</span> <span class="code-string">"./matematicas"</span>;
+
+console.<span class="code-func">log</span>(<span class="code-func">circunferencia</span>(<span class="code-number">2</span>));
+<span class="code-keyword">const</span> origen = <span class="code-keyword">new</span> Punto(<span class="code-number">0</span>, <span class="code-number">0</span>);
+console.<span class="code-func">log</span>(PI, origen.x);</code></pre>            <h4 id="m8-subtema-default">Default y alias</h4>            <pre class="code-block"><code><span class="code-comment">// config.ts</span>
+<span class="code-keyword">export default</span> {
+  appName: <span class="code-string">"curso-ts"</span>,
+  port: <span class="code-number">3000</span>,
+};
+
+<span class="code-comment">// server.ts</span>
+<span class="code-keyword">import</span> config <span class="code-keyword">from</span> <span class="code-string">"./config"</span>; <span class="code-comment">// nombre libre para el default</span>
+<span class="code-keyword">import</span> { <span class="code-func">circunferencia</span> <span class="code-keyword">as</span> <span class="code-func">perimetro</span> } <span class="code-keyword">from</span> <span class="code-string">"./matematicas"</span>; <span class="code-comment">// alias</span></code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Compilacion:</strong> con <code>module: "esnext"</code> el navegador resuelve
+              los imports directos; con "<code>commonjs</code>" Node los resuelve en require. El
+              modulo decide segun el objetivo.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea 3 archivos: <code>tipos.ts</code> (con interfaces),
+              <code>funciones.ts</code> (que las use) y <code>main.ts</code> que importe todo.
+              Exporta un default y comprueba la diferencia con exports con nombre.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 8.2 -->
+        <article class="lesson" id="leccion-8-2" aria-labelledby="leccion-8-2-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-8-2"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-8-2-title">8.2 Seleccion de elementos del DOM</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Para manipular el DOM primero <strong>seleccionas</strong> elementos.
+              <code>document.getElementById</code> y <code>document.querySelector</code> devuelven
+              tipos especificos que puedes contrastar con <code>HTMLElement</code>.
+            </p>            <h4 id="m8-subtema-null">El problema del null</h4>            <pre class="code-block"><code><span class="code-comment">// getElementById devuelve HTMLElement | null</span>
+<span class="code-keyword">const</span> titulo = document.<span class="code-func">getElementById</span>(<span class="code-string">"titulo"</span>);
+
+titulo.textContent = <span class="code-string">"Hola"</span>; <span class="code-comment">// Error: posiblemente null</span>
+<span class="code-comment">// Hay que comprobar antes</span>
+<span class="code-keyword">if</span> (titulo) {
+  titulo.textContent = <span class="code-string">"Hola TS"</span>;
+}</code></pre>            <h4 id="m8-subtema-not-null">Non-null assertion (!)</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> boton = document.<span class="code-func">getElementById</span>(<span class="code-string">"btn"</span>)!; <span class="code-comment">// afirmamos: seguro existe</span>
+boton.<span class="code-func">addEventListener</span>(<span class="code-string">"click"</span>, () =&gt; console.<span class="code-func">log</span>(<span class="code-string">"click"</span>));
+<span class="code-comment">// Usalo solo cuando estés 100% seguro que el elemento esta en el HTML</span></code></pre>            <h4 id="m8-subtema-selecciones">Selectores y tipos especificos</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> form = document.<span class="code-func">querySelector</span>(<span class="code-string">"form"</span>) <span class="code-keyword">as</span> HTMLFormElement;
+<span class="code-keyword">const</span> inputTexto = document.<span class="code-func">querySelector</span>(<span class="code-string">"input[name='email']"</span>) <span class="code-keyword">as</span> HTMLInputElement;
+
+inputTexto.value; <span class="code-comment">// ahora sí tiene la propiedad .value</span>
+
+<span class="code-keyword">const</span> lista = document.<span class="code-func">querySelectorAll</span>(<span class="code-string">"li"</span>);
+lista.<span class="code-func">forEach</span>(li =&gt; console.<span class="code-func">log</span>(li.textContent));</code></pre>
+            <div class="callout callout-warning" role="alert">
+              <strong>!</strong> (non-null) silencia el null sin verificarlo: si el elemento no
+              existe, el error aparece en runtime. Prefiere <code>if</code>/<code>??</code> o
+              <code>as</code> con responsabilidad.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> En una pagina de demo selecciona por id y por clase,
+              comprueba el null de una forma y usa <code>!</code> en otra. Lee el valor de un
+              <code>&lt;input&gt;</code> tipado como HTMLInputElement.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 8.3 -->
+        <article class="lesson" id="leccion-8-3" aria-labelledby="leccion-8-3-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-8-3"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-8-3-title">8.3 Tipos de eventos</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              El parametro del callback de un evento tiene un tipo especifico:
+              <code>MouseEvent</code>, <code>KeyboardEvent</code>, <code>Event</code>, etc.
+            </p>            <h4 id="m8-subtema-mouse">Eventos de mouse</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> caja = document.<span class="code-func">getElementById</span>(<span class="code-string">"caja"</span>)!;
+
+caja.<span class="code-func">addEventListener</span>(<span class="code-string">"click"</span>, (evento: MouseEvent) =&gt; {
+  console.<span class="code-func">log</span>(<span class="code-string">`Clic en (</span><span class="code-keyword">${</span>evento.clientX<span class="code-keyword">}</span>, <span class="code-keyword">${</span>evento.clientY<span class="code-keyword">}</span><span class="code-string">)`</span>);
+});
+
+caja.<span class="code-func">addEventListener</span>(<span class="code-string">"mousemove"</span>, (e: MouseEvent) =&gt; {
+  <span class="code-comment">// e.shiftKey, e.altKey, e.buttons estan tipados</span>
+});</code></pre>            <h4 id="m8-subtema-teclado">Eventos de teclado</h4>            <pre class="code-block"><code><span class="code-keyword">document</span>.<span class="code-func">addEventListener</span>(<span class="code-string">"keydown"</span>, (e: KeyboardEvent) =&gt; {
+  <span class="code-keyword">if</span> (e.key === <span class="code-string">"Enter"</span>) console.<span class="code-func">log</span>(<span class="code-string">"Presionaste Enter"</span>);
+  <span class="code-keyword">if</span> (e.ctrlKey &amp;&amp; e.key === <span class="code-string">"s"</span>) {
+    e.preventDefault(); <span class="code-comment">// bloquea guardar del navegador</span>
+    console.<span class="code-func">log</span>(<span class="code-string">"Ctrl+S interceptado"</span>);
+  }
+});</code></pre>            <h4 id="m8-subtema-input">Eventos de formularios</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> input = document.<span class="code-func">getElementById</span>(<span class="code-string">"nombre"</span>) <span class="code-keyword">as</span> HTMLInputElement;
+
+input.<span class="code-func">addEventListener</span>(<span class="code-string">"input"</span>, (e: Event) =&gt; {
+  <span class="code-keyword">const</span> objetivo = e.<span class="code-func">target</span> <span class="code-keyword">as</span> HTMLInputElement;
+  console.<span class="code-func">log</span>(objetivo.value.<span class="code-func">length</span>);
+});</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Sobre e.target:</strong> <code>EventTarget</code> no tiene <code>value</code>;
+              hay que afirmar <code>as HTMLInputElement</code> (o un elemento mas general) al leer
+              el objetivo.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Agrega eventos <code>click</code>, <code>keyup</code>,
+              <code>mouseover</code> y <code>submit</code> con sus tipos de evento correctos. En
+              cada handler imprime una propiedad tipada del evento correspondiente.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 8.4 -->
+        <article class="lesson" id="leccion-8-4" aria-labelledby="leccion-8-4-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-8-4"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-8-4-title">8.4 Crear y manipular elementos</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <code>document.createElement</code> devuelve tipos especificos segun la etiqueta.
+              Construye el DOM de forma tipada y evita <code>innerHTML</code> inseguro.
+            </p>            <h4 id="m8-subtema-crear">createElement tipado</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> lista = document.<span class="code-func">getElementById</span>(<span class="code-string">"lista"</span>)!;
+
+<span class="code-keyword">function</span> <span class="code-func">crearItem</span>(texto: <span class="code-type">string</span>): HTMLLIElement {
+  <span class="code-keyword">const</span> li = document.<span class="code-func">createElement</span>(<span class="code-string">"li"</span>); <span class="code-comment">// HTMLLIElement</span>
+  li.textContent = texto;
+  li.className = <span class="code-string">"item"</span>;
+  <span class="code-keyword">return</span> li;
+}
+
+[<span class="code-string">"TS"</span>, <span class="code-string">"HTML"</span>, <span class="code-string">"CSS"</span>].<span class="code-func">forEach</span>(t =&gt; lista.<span class="code-func">appendChild</span>(<span class="code-func">crearItem</span>(t)));</code></pre>            <h4 id="m8-subtema-texto">TextContent vs innerHTML</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> contenedor = document.<span class="code-func">getElementById</span>(<span class="code-string">"salida"</span>)!;
+
+<span class="code-comment">// Seguro: se muestra literal, el HTML no se interpreta</span>
+contenedor.textContent = <span class="code-string">"&lt;b&gt;hola&lt;/b&gt;"</span>;
+
+<span class="code-comment">// Peligroso si incluye datos de usuario (XSS)</span>
+<span class="code-comment">// contenedor.innerHTML = "&lt;img src=x onerror=alert(1)&gt;";</span></code></pre>            <h4 id="m8-subtema-delegacion">Delegacion con tipos</h4>            <pre class="code-block"><code>lista.<span class="code-func">addEventListener</span>(<span class="code-string">"click"</span>, (e: MouseEvent) =&gt; {
+  <span class="code-keyword">const</span> objetivo = e.<span class="code-func">target</span> <span class="code-keyword">as</span> HTMLElement;
+  <span class="code-keyword">if</span> (objetivo.tagName === <span class="code-string">"LI"</span>) {
+    console.<span class="code-func">log</span>(<span class="code-string">"Seleccionaste:"</span>, objetivo.textContent);
+  }
+});</code></pre>
+            <div class="callout callout-warning" role="alert">
+              <strong>innerHTML + datos de usuario = XSS.</strong> Prefiere <code>textContent</code>
+              y <code>createElement</code>; si debes usar <code>innerHTML</code> con datos externos,
+              sanealo antes.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Construye una tabla a partir de un array de objetos
+              tipado. Por cada fila crea los <code>&lt;td&gt;</code> con elementos nativos y
+              agregalos al DOM. Borra la tabla y vuelve a renderizarla con nuevos datos.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 8.5 -->
+        <article class="lesson" id="leccion-8-5" aria-labelledby="leccion-8-5-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-8-5"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-8-5-title">8.5 Fetch tipado y manejo de respuestas</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <code>fetch</code> devuelve <code>Promise&lt;Response&gt;</code>, no conoce la forma
+              de tus datos. Tú defines una interface del contrato y conviertes la respuesta con
+              genericos para que el tipado te acompanhe.
+            </p>            <h4 id="m8-subtema-fetch-1">Fetch con interface</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> UsuarioApi {
+  id: <span class="code-type">number</span>;
+  nombre: <span class="code-type">string</span>;
+  email: <span class="code-type">string</span>;
+}
+
+<span class="code-keyword">async function</span> <span class="code-func">cargarUsuario</span>(id: <span class="code-type">number</span>): <span class="code-keyword">Promise</span>&lt;UsuarioApi&gt; {
+  <span class="code-keyword">const</span> respuesta = <span class="code-keyword">await fetch</span>(<span class="code-string">`https://api.example.com/usuarios/</span><span class="code-keyword">${</span>id<span class="code-keyword">}</span><span class="code-string">`</span>);
+
+  <span class="code-keyword">if</span> (!respuesta.ok) {
+    <span class="code-keyword">throw new</span> Error(<span class="code-string">`Error </span><span class="code-keyword">${</span>respuesta.status<span class="code-keyword">}</span><span class="code-string">`</span>);
+  }
+
+  <span class="code-keyword">return</span> <span class="code-keyword">await</span> respuesta.<span class="code-func">json</span>() <span class="code-keyword">as</span> UsuarioApi;
+}</code></pre>            <h4 id="m8-subtema-fetch-generico">Version generica reutilizable</h4>            <pre class="code-block"><code><span class="code-keyword">async function</span> <span class="code-func">obtener</span>&lt;T&gt;(url: <span class="code-type">string</span>): <span class="code-keyword">Promise</span>&lt;T&gt; {
+  <span class="code-keyword">const</span> respuesta = <span class="code-keyword">await fetch</span>(url);
+
+  <span class="code-keyword">if</span> (!respuesta.ok) {
+    <span class="code-keyword">throw new</span> Error(<span class="code-string">`Fallo la peticion: </span><span class="code-keyword">${</span>respuesta.status<span class="code-keyword">}</span><span class="code-string">`</span>);
+  }
+
+  <span class="code-keyword">return</span> <span class="code-keyword">await</span> respuesta.<span class="code-func">json</span>() <span class="code-keyword">as</span> T;
+}
+
+<span class="code-keyword">const</span> usuarios = <span class="code-keyword">await</span> <span class="code-func">obtener</span>&lt;UsuarioApi[]&gt;(<span class="code-string">"https://api.example.com/usuarios"</span>);
+usuarios.<span class="code-func">forEach</span>(u =&gt; console.<span class="code-func">log</span>(u.nombre)); <span class="code-comment">// autocompletado de UsuarioApi</span></code></pre>            <h4 id="m8-subtema-errores">Manejo de errores</h4>            <pre class="code-block"><code><span class="code-keyword">async function</span> <span class="code-func">main</span>(): <span class="code-keyword">Promise</span>&lt;<span class="code-type">void</span>&gt; {
+  <span class="code-keyword">try</span> {
+    <span class="code-keyword">const</span> datos = <span class="code-keyword">await</span> <span class="code-func">obtener</span>&lt;UsuarioApi&gt;(<span class="code-string">"...ruta"</span>);
+    console.<span class="code-func">log</span>(datos.email);
+  } <span class="code-keyword">catch</span> (error) {
+    <span class="code-comment">// En TS 4.4+ error tiene tipo unknown: hay que comprobarlo</span>
+    <span class="code-keyword">if</span> (error <span class="code-keyword">instanceof</span> Error) {
+      console.<span class="code-func">error</span>(error.message);
+    } <span class="code-keyword">else</span> {
+      console.<span class="code-func">error</span>(<span class="code-string">"Error desconocido"</span>, error);
+    }
+  }
+}</code></pre>
+            <div class="callout callout-warning" role="alert">
+              <strong>as es una promesa:</strong> <code>respuesta.json() as T</code> no valida en
+              runtime que la respuesta tenga esa forma. Para datos criticos usa validadores de
+              schema (por ejemplo Zod).
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Escribe una funcion <code>postear&lt;T&gt;</code> que envie
+              JSON con <code>fetch</code> y <code>method: "POST"</code>. Usala para crear un nuevo
+              usuario y renderiza la respuesta en una lista del DOM.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 8.6 -->
+        <article class="lesson" id="leccion-8-6" aria-labelledby="leccion-8-6-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-8-6"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-8-6-title">8.6 Tipos para storage local (localStorage)</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <code>localStorage</code> solo guarda strings; los objetos pasan por
+              <code>JSON</code>. Envuélvelo en funciones genericas para leer y escribir de forma
+              tipada y segura.
+            </p>            <h4 id="m8-subtema-storage-1">Leer y escribir generico</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">guardarDato</span>&lt;T&gt;(clave: <span class="code-type">string</span>, valor: <span class="code-type">T</span>): <span class="code-type">void</span> {
+  localStorage.<span class="code-func">setItem</span>(clave, JSON.<span class="code-func">stringify</span>(valor));
+}
+
+<span class="code-keyword">function</span> <span class="code-func">leerDato</span>&lt;T&gt;(clave: <span class="code-type">string</span>): <span class="code-type">T</span> | <span class="code-keyword">null</span> {
+  <span class="code-keyword">const</span> guardado = localStorage.<span class="code-func">getItem</span>(clave);
+  <span class="code-keyword">if</span> (!guardado) <span class="code-keyword">return null</span>;
+  <span class="code-keyword">try</span> {
+    <span class="code-keyword">return</span> JSON.<span class="code-func">parse</span>(guardado) <span class="code-keyword">as</span> T;
+  } <span class="code-keyword">catch</span> {
+    <span class="code-keyword">return null</span>; <span class="code-comment">// JSON corrupto</span>
+  }
+}</code></pre>            <h4 id="m8-subtema-storage-2">Uso tipado</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Preferencias {
+  tema: <span class="code-string">"claro"</span> | <span class="code-string">"oscuro"</span>;
+  idioma: <span class="code-type">string</span>;
+}
+
+<span class="code-keyword">const</span> prefs: <span class="code-type">Preferencias</span> = { tema: <span class="code-string">"oscuro"</span>, idioma: <span class="code-string">"es"</span> };
+<span class="code-func">guardarDato</span>(<span class="code-string">"preferencias"</span>, prefs);
+
+<span class="code-keyword">const</span> cargadas = <span class="code-func">leerDato</span>&lt;Preferencias&gt;(<span class="code-string">"preferencias"</span>);
+<span class="code-keyword">if</span> (cargadas) {
+  document.<span class="code-func">documentElement</span>.dataset.tema = cargadas.tema; <span class="code-comment">// 'oscuro' tipado</span>
+}</code></pre>            <h4 id="m8-subtema-eliminar">Eliminar y limpiar</h4>            <pre class="code-block"><code>localStorage.<span class="code-func">removeItem</span>(<span class="code-string">"preferencias"</span>); <span class="code-comment">// borra una clave</span>
+localStorage.<span class="code-func">clear</span>(); <span class="code-comment">// borra todo (¡cuidado!)</span></code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Persistencia:</strong> localStorage sobrevive al cierre del navegador.
+              sessionStorage se borra al cerrar la pestana. Ambos solo permiten strings.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea un carrito de compras persistente: guarda un
+              <code>Carrito[]</code> al modificar y recupéralo al cargar. Añade un botón "vaciar"
+              y comprueba que los tipos viajan intactos.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 8.7 -->
+        <article class="lesson" id="leccion-8-7" aria-labelledby="leccion-8-7-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-8-7"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-8-7-title">8.7 Web APIs: timers, geolocation, canvas</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              TypeScript trae tipos para las APIs del navegador: <code>setTimeout</code>,
+              geolocation y canvas tienen firmas completas que evitan errores sutiles.
+            </p>            <h4 id="m8-subtema-timers">Timers con tipos</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> timer: <span class="code-type">ReturnType</span>&lt;<span class="code-keyword">typeof</span> setTimeout&gt; = <span class="code-func">setTimeout</span>(() =&gt; {
+  console.<span class="code-func">log</span>(<span class="code-string">"paso 1s"</span>);
+}, <span class="code-number">1000</span>);
+
+<span class="code-comment">// clearTimeout espera ese mismo tipo: sin errores entre plataformas</span>
+clearTimeout(timer);</code></pre>            <h4 id="m8-subtema-geo">Geolocation tipada</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">obtenerPosicion</span>(): <span class="code-keyword">void</span> {
+  <span class="code-keyword">if</span> (!navigator.geolocation) {
+    console.<span class="code-func">log</span>(<span class="code-string">"Sin soporte de geolocalizacion"</span>);
+    <span class="code-keyword">return</span>;
+  }
+
+  navigator.geolocation.<span class="code-func">getCurrentPosition</span>(
+    (posicion: GeolocationPosition) =&gt; {
+      <span class="code-keyword">const</span> { latitude, longitude } = posicion.coords;
+      console.<span class="code-func">log</span>(`<span class="code-string">Lat:</span><span class="code-keyword">${</span>latitude<span class="code-keyword">}</span><span class="code-string"> Lng:</span><span class="code-keyword">${</span>longitude<span class="code-keyword">}</span><span class="code-string">`</span>);
+    },
+    (error: GeolocationPositionError) =&gt; {
+      console.<span class="code-func">error</span>(<span class="code-string">"Error"</span>, error.message);
+    }
+  );
+}</code></pre>            <h4 id="m8-subtema-canvas">Canvas 2D tipado</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> canvas = document.<span class="code-func">getElementById</span>(<span class="code-string">"lienzo"</span>) <span class="code-keyword">as</span> HTMLCanvasElement;
+<span class="code-keyword">const</span> ctx = canvas.<span class="code-func">getContext</span>(<span class="code-string">"2d"</span>);
+
+<span class="code-keyword">if</span> (ctx) {
+  ctx.fillStyle = <span class="code-string">"#3178c6"</span>;
+  ctx.<span class="code-func">fillRect</span>(<span class="code-number">10</span>, <span class="code-number">10</span>, <span class="code-number">100</span>, <span class="code-number">50</span>); <span class="code-comment">// x, y, ancho, alto</span>
+  ctx.<span class="code-func">beginPath</span>();
+  ctx.arc(<span class="code-number">200</span>, <span class="code-number">100</span>, <span class="code-number">30</span>, <span class="code-number">0</span>, Math.PI * <span class="code-number">2</span>);
+  ctx.<span class="code-func">fill</span>();
+}</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>ReturnType&lt;typeof setTimeout&gt;:</strong> en el navegador devuelve
+              <code>number</code>; en Node devuelve un objeto <code>Timeout</code>. Usar el tipo
+              derivado hace que tu codigo compile en ambas plataformas.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea un reloj con <code>setInterval</code> que actualice
+              un <code>&lt;span&gt;</code> cada segundo y se detenga con el boton. Dibuja una
+              forma simple en canvas marcada con tus iniciales.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 8.8 -->
+        <article class="lesson" id="leccion-8-8" aria-labelledby="leccion-8-8-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-8-8"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-8-8-title">8.8 Ejercicio: lista de tareas con DOM tipado</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Construyamos una <strong>lista de tareas</strong> completa: formulario tipado,
+              eventos, render en DOM, estado en memoria y persistencia en localStorage, todo con
+              tipos al cruzar los limites.
+            </p>            <h4 id="m8-subtema-todo-1">Modelo y estado</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Tarea {
+  id: <span class="code-type">number</span>;
+  texto: <span class="code-type">string</span>;
+  hecha: <span class="code-type">boolean</span>;
+}
+
+<span class="code-keyword">let</span> tareas: <span class="code-type">Tarea[]</span> = <span class="code-func">leerDato</span>&lt;Tarea[]&gt;(<span class="code-string">"tareas-ts"</span>) ?? [];
+<span class="code-keyword">let</span> siguienteId = <span class="code-number">1</span>;</code></pre>            <h4 id="m8-subtema-todo-2">Referencias del DOM</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> form = document.<span class="code-func">querySelector</span>(<span class="code-string">"#formulario"</span>) <span class="code-keyword">as</span> HTMLFormElement;
+<span class="code-keyword">const</span> input = document.<span class="code-func">querySelector</span>(<span class="code-string">"#texto"</span>) <span class="code-keyword">as</span> HTMLInputElement;
+<span class="code-keyword">const</span> lista = document.<span class="code-func">querySelector</span>(<span class="code-string">"#tareas"</span>) <span class="code-keyword">as</span> HTMLUListElement;</code></pre>            <h4 id="m8-subtema-todo-3">Agregar y renderizar</h4>            <pre class="code-block"><code>form.<span class="code-func">addEventListener</span>(<span class="code-string">"submit"</span>, (evento: SubmitEvent) =&gt; {
+  evento.<span class="code-func">preventDefault</span>();
+
+  <span class="code-keyword">const</span> texto = input.value.<span class="code-func">trim</span>();
+  <span class="code-keyword">if</span> (!texto) <span class="code-keyword">return</span>;
+
+  tareas.<span class="code-func">push</span>({ id: siguienteId++, texto, hecha: <span class="code-keyword">false</span> });
+  <span class="code-func">guardarDato</span>(<span class="code-string">"tareas-ts"</span>, tareas);
+  <span class="code-func">renderizar</span>();
+  input.value = <span class="code-string">""</span>;
+});
+
+<span class="code-keyword">function</span> <span class="code-func">renderizar</span>(): <span class="code-type">void</span> {
+  lista.<span class="code-func">replaceChildren</span>();
+
+  tareas.<span class="code-func">forEach</span>(tarea =&gt; {
+    <span class="code-keyword">const</span> li = document.<span class="code-func">createElement</span>(<span class="code-string">"li"</span>);
+    li.className = tarea.hecha ? <span class="code-string">"tarea hecha"</span> : <span class="code-string">"tarea"</span>;
+    li.<span class="code-func">appendChild</span>(<span class="code-func">crearBoton</span>(tarea));
+    lista.<span class="code-func">appendChild</span>(li);
+  });
+}</code></pre>            <h4 id="m8-subtema-todo-4">Boton de alternar y cierre</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">crearBoton</span>(tarea: <span class="code-type">Tarea</span>): HTMLButtonElement {
+  <span class="code-keyword">const</span> boton = document.<span class="code-func">createElement</span>(<span class="code-string">"button"</span>);
+  boton.textContent = tarea.texto;
+  boton.<span class="code-func">addEventListener</span>(<span class="code-string">"click"</span>, () =&gt; {
+    tarea.hecha = !tarea.hecha;
+    <span class="code-func">guardarDato</span>(<span class="code-string">"tareas-ts"</span>, tareas);
+    <span class="code-func">renderizar</span>();
+  });
+  <span class="code-keyword">return</span> boton;
+}
+
+<span class="code-func">renderizar</span>(); <span class="code-comment">// carga inicial</span></code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Todo el flujo esta tipado:</strong> formulario, eventos, modelo y storage
+              comparten los mismos tipos. Si cambia <code>Tarea</code>, el compilador te marca todas
+              las piezas a ajustar.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Reto extra:</strong> Agrega un filtro de estado (todas / pendientes / hechas)
+              y un contador visible de pendientes. Guarda tambien la posicion del filtro en el
+              localStorage usando <code>leerDato</code> tipado.
+            </div>          </div>
+        </article>
+      </div>
+      <div class="module-next-bar">
+        <h3>Siguiente: Modulo 9 &mdash; Ecosistema y Herramientas</h3>
+        <p>Continua tu aprendizaje con el siguiente modulo</p>
+        <button class="btn btn-primary module-next-btn" data-next="9">Siguiente Modulo &rarr;</button>
+      </div>
+    </section>

@@ -1,0 +1,518 @@
+<!-- MODULO 10: PROYECTO FINAL INTEGRADOR -->
+    <section class="module" id="modulo-10" aria-labelledby="modulo-10-title">
+      <div class="container">
+        <div class="module-progress-header">
+          <span class="module-progress-label">Modulo 10 &mdash; 0/8 lecciones</span>
+          <div class="progress-bar-container"><div class="progress-fill" style="width:0%"></div></div>
+          <button class="module-back-btn" type="button" onclick="document.body.classList.remove('course-mode'); document.querySelectorAll('.module[id]').forEach(function(m){m.classList.remove('active-module')}); window.scrollTo(0,0);">Volver al inicio</button>
+        </div>
+        <header class="module-header">
+          <span class="module-badge">Modulo 10</span>
+          <h2 class="section-title" id="modulo-10-title">Proyecto Final Integrador</h2>
+          <p class="module-desc">
+            Pongamos a prueba todo lo aprendido: construiremos una <strong>app completa</strong>
+            de presupuesto personal con modulos, interfaces, clases, genericos, localStorage,
+            fetch y DOM tipado. Paso a paso, con cada archivo del proyecto.
+          </p>
+        </header>
+
+        <!-- Leccion 10.1 -->
+        <article class="lesson" id="leccion-10-1" aria-labelledby="leccion-10-1-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-10-1"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-10-1-title">10.1 Objetivo y plan del proyecto</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Crearemos <strong>&quot;Mi Presupuesto&quot;</strong>: una aplicacion que registra
+              ingresos y gastos, los clasifica por categoria, muestra un resumen y persiste todo en
+              el navegador. Podras guardarla como tu primer proyecto TypeScript de la vida real.
+            </p>            <h4 id="m10-subtema-func">Funcionalidades</h4>            <ul class="lesson-list">
+              <li>Agregar movimientos (ingreso o gasto) con importe, categoria y descripcion.</li>
+              <li>Listar, completar y eliminar movimientos.</li>
+              <li>Resumen en vivo: total ingresado, total gastado y saldo.</li>
+              <li>Persistencia en <code>localStorage</code>.</li>
+              <li>Modulos, interfaces, clases, genericos, DOM y fetch tipado.</li>
+            </ul>            <h4 id="m10-subtema-arbol">Estructura de archivos</h4>            <pre class="code-block"><code>mi-presupuesto/
+|-- index.html
+|-- package.json
+|-- tsconfig.json
+|-- src/
+   |-- main.ts              <span class="code-comment">// punto de entrada e integracion</span>
+   |-- tipos.ts             <span class="code-comment">// interfaces y tipos del dominio</span>
+   |-- almacen.ts           <span class="code-comment">// localstorage generico</span>
+   |-- repositorio.ts       <span class="code-comment">// CRUD generico sobre el almacen</span>
+   |-- presupuesto.ts       <span class="code-comment">// logica del negocio (clases)</span>
+   |-- tabla.ts             <span class="code-comment">// render de la tabla en el DOM</span></code></pre>            <h4 id="m10-subtema-criterios">Criterios de calidad</h4>            <div class="units-table">
+              <table>
+                <thead>
+                  <tr><th>Criterio</th><th>Cumple con</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Sin any explicito ni implicito</td><td>strict mode activo</td></tr>
+                  <tr><td>Modelo de datos con interfaces</td><td>tipos.ts</td></tr>
+                  <tr><td>Codigo reutilizable</td><td>genericos en almacen y repositorio</td></tr>
+                  <tr><td>Logica separada de la vista</td><td>presupuesto.ts vs tabla.ts</td></tr>
+                  <tr><td>Persistencia</td><td>localStorage tipado</td></tr>
+                </tbody>
+              </table>
+            </div>            <div class="callout callout-info" role="note">
+              <strong>Empieza asi:</strong> copia esto a una carpeta nueva y anda leccion por
+              leccion. Cada paso compila de forma independiente.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Esboza en papel las interfaces que necesitas
+              (<code>Movimiento</code>, <code>Categoria</code>) y enumera 3 funciones de dominio
+              antes de leer la leccion 10.3. Comparar despuÃ©s con las que el curso propone.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 10.2 -->
+        <article class="lesson" id="leccion-10-2" aria-labelledby="leccion-10-2-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-10-2"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-10-2-title">10.2 Configuracion del proyecto</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Configuramos <code>tsconfig.json</code> y <code>package.json</code> con la base del
+              dia a dia: strict, ESNext, outDir y scripts para compilar y servir.
+            </p>            <h4 id="m10-subtema-pro-1">tsconfig.json</h4>            <pre class="code-block"><code>{
+  <span class="code-string">"compilerOptions"</span>: {
+    <span class="code-string">"target"</span>: <span class="code-string">"ES2022"</span>,
+    <span class="code-string">"module"</span>: <span class="code-string">"ESNext"</span>,
+    <span class="code-string">"moduleResolution"</span>: <span class="code-string">"bundler"</span>,
+    <span class="code-string">"strict"</span>: <span class="code-keyword">true</span>,
+    <span class="code-string">"outDir"</span>: <span class="code-string">"./dist"</span>,
+    <span class="code-string">"rootDir"</span>: <span class="code-string">"./src"</span>,
+    <span class="code-string">"lib"</span>: [<span class="code-string">"ES2022"</span>, <span class="code-string">"DOM"</span>],
+    <span class="code-string">"noUnusedLocals"</span>: <span class="code-keyword">true</span>,
+    <span class="code-string">"noUnusedParameters"</span>: <span class="code-keyword">true</span>
+  },
+  <span class="code-string">"include"</span>: [<span class="code-string">"src"</span>]
+}</code></pre>            <h4 id="m10-subtema-pro-2">package.json</h4>            <pre class="code-block"><code>{
+  <span class="code-string">"name"</span>: <span class="code-string">"mi-presupuesto"</span>,
+  <span class="code-string">"version"</span>: <span class="code-string">"1.0.0"</span>,
+  <span class="code-string">"type"</span>: <span class="code-string">"module"</span>,
+  <span class="code-string">"scripts"</span>: {
+    <span class="code-string">"build"</span>: <span class="code-string">"tsc"</span>,
+    <span class="code-string">"typecheck"</span>: <span class="code-string">"tsc --noEmit"</span>,
+    <span class="code-string">"dev"</span>: <span class="code-string">"tsc --watch"</span>
+  },
+  <span class="code-string">"devDependencies"</span>: {
+    <span class="code-string">"typescript"</span>: <span class="code-string">"^5.5.0"</span>
+  }
+}</code></pre>            <h4 id="m10-subtema-pro-3">HTML minimo</h4>            <pre class="code-block"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  <span class="code-tag">&lt;meta</span> <span class="code-attr">charset</span>=<span class="code-string">"UTF-8"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;title&gt;</span>Mi Presupuesto<span class="code-tag">&lt;/title&gt;</span>
+<span class="code-tag">&lt;/head&gt;</span>
+&lt;body&gt;
+  <span class="code-tag">&lt;main</span> <span class="code-attr">id</span>=<span class="code-string">"app"</span><span class="code-tag">&gt;</span>
+    <span class="code-tag">&lt;h1&gt;</span>Mi Presupuesto<span class="code-tag">&lt;/h1&gt;</span>
+    <span class="code-tag">&lt;form</span> <span class="code-attr">id</span>=<span class="code-string">"formulario"</span><span class="code-tag">&gt;</span>
+      <span class="code-tag">&lt;select</span> <span class="code-attr">id</span>=<span class="code-string">"tipo"</span><span class="code-tag">&gt;</span><span class="code-tag">&lt;option</span> <span class="code-attr">value</span>=<span class="code-string">"ingreso"</span><span class="code-tag">&gt;</span>Ingreso<span class="code-tag">&lt;/option&gt;</span><span class="code-tag">&lt;option</span> <span class="code-attr">value</span>=<span class="code-string">"gasto"</span><span class="code-tag">&gt;</span>Gasto<span class="code-tag">&lt;/option&gt;</span><span class="code-tag">&lt;/select&gt;</span>
+      <span class="code-tag">&lt;input</span> <span class="code-attr">id</span>=<span class="code-string">"importe"</span> <span class="code-attr">type</span>=<span class="code-string">"number"</span> <span class="code-attr">step</span>=<span class="code-string">"0.01"</span> <span class="code-attr">required</span><span class="code-tag">&gt;</span>
+      <span class="code-tag">&lt;input</span> <span class="code-attr">id</span>=<span class="code-string">"descripcion"</span> <span class="code-attr">required</span><span class="code-tag">&gt;</span>
+      <span class="code-tag">&lt;button&gt;</span>Agregar<span class="code-tag">&lt;/button&gt;</span>
+    <span class="code-tag">&lt;/form&gt;</span>
+    <span class="code-tag">&lt;div</span> <span class="code-attr">id</span>=<span class="code-string">"resumen"</span><span class="code-tag">&gt;</span><span class="code-tag">&lt;/div&gt;</span>
+    <span class="code-tag">&lt;table</span> <span class="code-attr">id</span>=<span class="code-string">"tabla"</span><span class="code-tag">&gt;</span><span class="code-tag">&lt;tbody</span> <span class="code-attr">id</span>=<span class="code-string">"cuerpo"</span><span class="code-tag">&gt;</span><span class="code-tag">&lt;/tbody&gt;</span><span class="code-tag">&lt;/table&gt;</span>
+  <span class="code-tag">&lt;/main&gt;</span>
+  <span class="code-tag">&lt;script</span> <span class="code-attr">type</span>=<span class="code-string">"module"</span> <span class="code-attr">src</span>=<span class="code-string">"./dist/main.js"</span><span class="code-tag">&gt;</span><span class="code-tag">&lt;/script&gt;</span>
+<span class="code-tag">&lt;/body&gt;</span>
+<span class="code-tag">&lt;/html&gt;</span></code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Servir:</strong> los modulos ESNext requieren un servidor (no abrir con
+              file://). Indecisos: <code>npx serve .</code> o cualquier extension "Live Server".
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea la carpeta, ejecuta <code>npm install</code> y
+              <code>npx tsc</code> con un <code>src/main.ts</code> minimo que imprima algo.
+              Confirma que se genera <code>dist/main.js</code>.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 10.3 -->
+        <article class="lesson" id="leccion-10-3" aria-labelledby="leccion-10-3-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-10-3"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-10-3-title">10.3 Modelo de datos con interfaces</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Empezamos por el <strong>dominio</strong>: interfaces con readonly, unions y tipos
+              derivados. Todo lo demas depende de estas definiciones.
+            </p>            <h4 id="m10-subtema-utopos">src/tipos.ts</h4>            <pre class="code-block"><code><span class="code-keyword">export type</span> TipoMovimiento = <span class="code-string">"ingreso"</span> | <span class="code-string">"gasto"</span>;
+
+<span class="code-keyword">export interface</span> Movimiento {
+  readonly id: <span class="code-type">number</span>;
+  tipo: <span class="code-type">TipoMovimiento</span>;
+  importe: <span class="code-type">number</span>;
+  descripcion: <span class="code-type">string</span>;
+  <span class="code-func">creadoEn</span>: <span class="code-type">string</span>;
+}
+
+<span class="code-keyword">export interface</span> Resumen {
+  ingresos: <span class="code-type">number</span>;
+  gastos: <span class="code-type">number</span>;
+  saldo: <span class="code-type">number</span>;
+}
+
+<span class="code-keyword">export const</span> CATEGORIAS = [<span class="code-string">"Salario"</span>, <span class="code-string">"Comida"</span>, <span class="code-string">"Transporte"</span>, <span class="code-string">"Ocio"</span>] <span class="code-keyword">as const</span>;
+<span class="code-keyword">export type</span> Categoria = <span class="code-keyword">typeof</span> CATEGORIAS[<span class="code-type">number</span>];</code></pre>            <h4 id="m10-subtema-utopos-2">Extender el modelo</h4>            <pre class="code-block"><code><span class="code-keyword">import</span> { Movimiento, Categoria } <span class="code-keyword">from</span> <span class="code-string">"./tipos"</span>;
+
+<span class="code-keyword">export interface</span> MovimientoConCategoria extends <span class="code-type">Movimiento</span> {
+  categoria: <span class="code-type">Categoria</span>;
+}
+
+<span class="code-keyword">export type</span> NuevoMovimiento = <span class="code-type">Omit</span>&lt;MovimientoConCategoria, <span class="code-string">"id"</span> | <span class="code-string">"creadoEn"</span>&gt;;
+
+<span class="code-comment">// Uso:</span>
+<span class="code-keyword">const</span> nuevo: <span class="code-type">NuevoMovimiento</span> = {
+  tipo: <span class="code-string">"gasto"</span>,
+  importe: <span class="code-number">12.5</span>,
+  descripcion: <span class="code-string">"Almuerzo"</span>,
+  categoria: <span class="code-string">"Comida"</span>,
+};</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>as const:</strong> convierte el array en una tupla de literales; luego
+              <code>typeof CATEGORIAS[number]</code> extrae la union de sus valores. Un patron que
+              evita duplicar la lista de categorias.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Agrega <code>metodoPago</code> como union
+              (<code>"tarjeta" | "efectivo" | "transferencia"</code>) en una extension de
+              <code>Movimiento</code>. Crea 3 objets de ejemplo que cumplan el contrato.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 10.4 -->
+        <article class="lesson" id="leccion-10-4" aria-labelledby="leccion-10-4-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-10-4"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-10-4-title">10.4 Almacen y repositorio genericos</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Reutilizamos el modulo 7: un <strong>almacen generico</strong> sobre localStorage y un
+              <strong>repositorio generico</strong> encima. Dos piezas que sirven para cualquier
+              entidad futura.
+            </p>            <h4 id="m10-subtema-alm">src/almacen.ts</h4>            <pre class="code-block"><code><span class="code-keyword">export function</span> <span class="code-func">guardar</span>&lt;T&gt;(clave: <span class="code-type">string</span>, valor: <span class="code-type">T</span>): <span class="code-type">void</span> {
+  localStorage.<span class="code-func">setItem</span>(clave, JSON.<span class="code-func">stringify</span>(valor));
+}
+
+<span class="code-keyword">export function</span> <span class="code-func">cargar</span>&lt;T&gt;(clave: <span class="code-type">string</span>): <span class="code-type">T</span> | <span class="code-keyword">null</span> {
+  <span class="code-keyword">const</span> dato = localStorage.<span class="code-func">getItem</span>(clave);
+  <span class="code-keyword">if</span> (!dato) <span class="code-keyword">return null</span>;
+  <span class="code-keyword">try</span> {
+    <span class="code-keyword">return</span> JSON.<span class="code-func">parse</span>(dato) <span class="code-keyword">as</span> T;
+  } <span class="code-keyword">catch</span> {
+    <span class="code-keyword">return null</span>;
+  }
+}</code></pre>            <h4 id="m10-subtema-repo">src/repositorio.ts</h4>            <pre class="code-block"><code><span class="code-keyword">import</span> { <span class="code-func">guardar</span>, <span class="code-func">cargar</span> } <span class="code-keyword">from</span> <span class="code-string">"./almacen"</span>;
+
+<span class="code-keyword">interface</span> ConId { readonly id: <span class="code-type">number</span>; }
+
+<span class="code-keyword">export class</span> Repositorio&lt;T extends <span class="code-type">ConId</span>&gt; {
+  <span class="code-keyword">constructor</span>(<span class="code-keyword">private</span> clave: <span class="code-type">string</span>) {}
+
+  <span class="code-keyword">private</span> <span class="code-func">leerTodo</span>(): <span class="code-type">T[]</span> {
+    <span class="code-keyword">return</span> <span class="code-func">cargar</span>&lt;T[]&gt;(<span class="code-keyword">this</span>.clave) ?? [];
+  }
+
+  <span class="code-func">todos</span>(): <span class="code-type">T[]</span> {
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.<span class="code-func">leerTodo</span>();
+  }
+
+  <span class="code-func">guardar</span>(item: <span class="code-type">T</span>): <span class="code-type">T</span> {
+    <span class="code-keyword">const</span> items = <span class="code-keyword">this</span>.<span class="code-func">leerTodo</span>();
+    <span class="code-keyword">const</span> indice = items.<span class="code-func">findIndex</span>(e =&gt; e.id === item.id);
+
+    <span class="code-keyword">if</span> (indice &gt;= <span class="code-number">0</span>) items[indice] = item;
+    <span class="code-keyword">else</span> items.<span class="code-func">push</span>(item);
+
+    <span class="code-func">guardar</span>(<span class="code-keyword">this</span>.clave, items);
+    <span class="code-keyword">return</span> item;
+  }
+
+  <span class="code-func">eliminar</span>(id: <span class="code-type">number</span>): <span class="code-type">void</span> {
+    <span class="code-keyword">const</span> restantes = <span class="code-keyword">this</span>.<span class="code-func">leerTodo</span>().<span class="code-func">filter</span>(e =&gt; e.id !== id);
+    <span class="code-func">guardar</span>(<span class="code-keyword">this</span>.clave, restantes);
+  }
+}</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Generico + storage:</strong> usa el repositorio para
+              <code>Movimiento</code>, <code>Usuario</code> o lo que agregue tu app, sin tocar la
+              persistencia otra vez.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Instancia un <code>Repositorio&lt;MovimientoConCategoria&gt;</code>
+              y un <code>Repositorio&lt;{ id: number; etiqueta: string }&gt;</code>. Verifica que el
+              mismo codigo sirve para ambos (por el contrato <code>ConId</code>).
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 10.5 -->
+        <article class="lesson" id="leccion-10-5" aria-labelledby="leccion-10-5-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-10-5"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-10-5-title">10.5 Logica del negocio con clases</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              La logica vive en <code>presupuesto.ts</code>: una clase que agrega movimientos,
+              calcula resÃºmenes y genera ids, sin saber nada del DOM (separacion de responsabilidad).
+            </p>            <h4 id="m10-subtema-neg-1">src/presupuesto.ts</h4>            <pre class="code-block"><code><span class="code-keyword">import</span> { Repositorio } <span class="code-keyword">from</span> <span class="code-string">"./repositorio"</span>;
+<span class="code-keyword">import</span> { MovimientoConCategoria, <span class="code-type">NuevoMovimiento</span>, Resumen } <span class="code-keyword">from</span> <span class="code-string">"./tipos"</span>;
+
+<span class="code-keyword">export class</span> Presupuesto {
+  <span class="code-keyword">private</span> siguienteId = <span class="code-number">1</span>;
+
+  <span class="code-keyword">constructor</span>(<span class="code-keyword">private</span> repositorio: <span class="code-type">Repositorio</span>&lt;MovimientoConCategoria&gt;) {
+    <span class="code-keyword">const</span> ultimo = repositorio.<span class="code-func">todos</span>().<span class="code-func">at</span>(-<span class="code-number">1</span>);
+    <span class="code-keyword">if</span> (ultimo) <span class="code-keyword">this</span>.siguienteId = ultimo.id + <span class="code-number">1</span>;
+  }
+
+  <span class="code-func">agregar</span>(nuevo: <span class="code-type">NuevoMovimiento</span>): <span class="code-type">MovimientoConCategoria</span> {
+    <span class="code-keyword">const</span> movimiento: <span class="code-type">MovimientoConCategoria</span> = {
+      ...nuevo,
+      id: <span class="code-keyword">this</span>.siguienteId++,
+      <span class="code-func">creadoEn</span>: <span class="code-keyword">new</span> Date().<span class="code-func">toISOString</span>(),
+    };
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.repositorio.<span class="code-func">guardar</span>(movimiento);
+  }
+
+  <span class="code-func">listar</span>(): <span class="code-type">MovimientoConCategoria[]</span> {
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.repositorio.<span class="code-func">todos</span>();
+  }
+
+  <span class="code-func">eliminar</span>(id: <span class="code-type">number</span>): <span class="code-type">void</span> {
+    <span class="code-keyword">this</span>.repositorio.<span class="code-func">eliminar</span>(id);
+  }
+
+  <span class="code-func">resumen</span>(): <span class="code-type">Resumen</span> {
+    <span class="code-keyword">const</span> ingresos = <span class="code-keyword">this</span>.<span class="code-func">listar</span>()
+      .<span class="code-func">filter</span>(m =&gt; m.tipo === <span class="code-string">"ingreso"</span>)
+      .<span class="code-func">reduce</span>((acc, m) =&gt; acc + m.importe, <span class="code-number">0</span>);
+
+    <span class="code-keyword">const</span> gastos = <span class="code-keyword">this</span>.<span class="code-func">listar</span>()
+      .<span class="code-func">filter</span>(m =&gt; m.tipo === <span class="code-string">"gasto"</span>)
+      .<span class="code-func">reduce</span>((acc, m) =&gt; acc + m.importe, <span class="code-number">0</span>);
+
+    <span class="code-keyword">return</span> { ingresos, gastos, saldo: ingresos - gastos };
+  }
+}</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Inyeccion:</strong> la clase recibe el repositorio por constructor. Pruebas,
+              otra base de datos o mocks pueden reemplazarlo sin cambiar <code>Presupuesto</code>.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Agrega un metodo <code>porCategoria(categoria)</code> que
+              filtre y un <code>gastoSemanal()</code> que filtre la ultima semana. Usa
+              <code>Date</code> para comparar <code>creadoEn</code>.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 10.6 -->
+        <article class="lesson" id="leccion-10-6" aria-labelledby="leccion-10-6-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-10-6"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-10-6-title">10.6 Render de la tabla en el DOM</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <code>tabla.ts</code> recibe datos tipados y los pinta en el DOM con
+              <code>createElement</code>, delegacion de eventos y celdas con formato.
+            </p>            <h4 id="m10-subtema-tab-1">src/tabla.ts</h4>            <pre class="code-block"><code><span class="code-keyword">import</span> { MovimientoConCategoria } <span class="code-keyword">from</span> <span class="code-string">"./tipos"</span>;
+
+<span class="code-keyword">const</span> cuerpo = document.<span class="code-func">querySelector</span>(<span class="code-string">"#cuerpo"</span>)!;
+<span class="code-keyword">const</span> resumenEl = document.<span class="code-func">querySelector</span>(<span class="code-string">"#resumen"</span>)!;
+
+<span class="code-keyword">const</span> formato = <span class="code-keyword">new</span> Intl.NumberFormat(<span class="code-string">"es-CO"</span>, {
+  style: <span class="code-string">"currency"</span>,
+  currency: <span class="code-string">"COP"</span>,
+  maximumFractionDigits: <span class="code-number">0</span>,
+});
+
+<span class="code-keyword">export function</span> <span class="code-func">renderizarTabla</span>(
+  movimientos: <span class="code-type">MovimientoConCategoria[]</span>,
+  alEliminar: (id: <span class="code-type">number</span>) =&gt; <span class="code-type">void</span>
+): <span class="code-type">void</span> {
+  cuerpo.<span class="code-func">replaceChildren</span>();
+
+  movimientos.<span class="code-func">forEach</span>(m =&gt; {
+    <span class="code-keyword">const</span> fila = document.<span class="code-func">createElement</span>(<span class="code-string">"tr"</span>);
+    fila.className = <span class="code-string">`movimiento </span><span class="code-keyword">${</span>m.tipo<span class="code-keyword">}</span><span class="code-string">`</span>;
+
+    fila.<span class="code-func">appendChild</span>(<span class="code-func">celda</span>(m.descripcion));
+    fila.<span class="code-func">appendChild</span>(<span class="code-func">celda</span>(m.categoria));
+    fila.<span class="code-func">appendChild</span>(<span class="code-func">celda</span>(formato.<span class="code-func">format</span>(m.importe)));
+    fila.<span class="code-func">appendChild</span>(<span class="code-func">botonEliminar</span>(m.id, alEliminar));
+
+    cuerpo.<span class="code-func">appendChild</span>(fila);
+  });
+}</code></pre>            <h4 id="m10-subtema-tab-2">Helpers del render</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">celda</span>(texto: <span class="code-type">string</span>): HTMLTableCellElement {
+  <span class="code-keyword">const</span> td = document.<span class="code-func">createElement</span>(<span class="code-string">"td"</span>);
+  td.textContent = texto;
+  <span class="code-keyword">return</span> td;
+}
+
+<span class="code-keyword">function</span> <span class="code-func">botonEliminar</span>(
+  id: <span class="code-type">number</span>,
+  alEliminar: (id: <span class="code-type">number</span>) =&gt; <span class="code-type">void</span>
+): HTMLTableCellElement {
+  <span class="code-keyword">const</span> td = <span class="code-func">celda</span>(<span class="code-string">""</span>);
+  <span class="code-keyword">const</span> boton = document.<span class="code-func">createElement</span>(<span class="code-string">"button"</span>);
+  boton.textContent = <span class="code-string">"Eliminar"</span>;
+  boton.<span class="code-func">addEventListener</span>(<span class="code-string">"click"</span>, () =&gt; <span class="code-func">alEliminar</span>(id));
+  td.<span class="code-func">appendChild</span>(boton);
+  <span class="code-keyword">return</span> td;
+}
+
+<span class="code-keyword">export function</span> <span class="code-func">renderizarResumen</span>(r: { ingresos: <span class="code-type">number</span>; gastos: <span class="code-type">number</span>; saldo: <span class="code-type">number</span> }): <span class="code-type">void</span> {
+  resumenEl.textContent = <span class="code-string">`Ingresos </span><span class="code-keyword">${</span>formato.<span class="code-func">format</span>(r.ingresos)<span class="code-keyword">}</span><span class="code-string"> | Gastos </span><span class="code-keyword">${</span>formato.<span class="code-func">format</span>(r.gastos)<span class="code-keyword">}</span><span class="code-string"> | Saldo </span><span class="code-keyword">${</span>formato.<span class="code-func">format</span>(r.saldo)<span class="code-keyword">}</span><span class="code-string">`</span>;
+  resumenEl.className = r.saldo &gt;= <span class="code-number">0</span> ? <span class="code-string">"resumen positivo"</span> : <span class="code-string">"resumen negativo"</span>;
+}</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>textContent siempre:</strong> nunca interpolamos HTML de datos de usuario;
+              usamos <code>createElement</code> y <code>textContent</code> para prevenir XSS.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Agrega una columna con la fecha formateada usando
+              <code>Intl.DateTimeFormat</code> y una clase CSS a las filas de tipo gasto.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 10.7 -->
+        <article class="lesson" id="leccion-10-7" aria-labelledby="leccion-10-7-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-10-7"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-10-7-title">10.7 Integracion: formulario, eventos y main</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <code>main.ts</code> une todo: crea el repositorio y la clase de negocio, conecta el
+              formulario, los eventos y vuelve a pintar la vista tras cada cambio.
+            </p>            <h4 id="m10-subtema-main-1">src/main.ts</h4>            <pre class="code-block"><code><span class="code-keyword">import</span> { Repositorio } <span class="code-keyword">from</span> <span class="code-string">"./repositorio"</span>;
+<span class="code-keyword">import</span> { Presupuesto } <span class="code-keyword">from</span> <span class="code-string">"./presupuesto"</span>;
+<span class="code-keyword">import</span> { <span class="code-func">renderizarTabla</span>, <span class="code-func">renderizarResumen</span> } <span class="code-keyword">from</span> <span class="code-string">"./tabla"</span>;
+<span class="code-keyword">import</span> { MovimientoConCategoria, <span class="code-type">TipoMovimiento</span> } <span class="code-keyword">from</span> <span class="code-string">"./tipos"</span>;
+
+<span class="code-keyword">const</span> app = <span class="code-keyword">new</span> Presupuesto(<span class="code-keyword">new</span> Repositorio&lt;MovimientoConCategoria&gt;(<span class="code-string">"movimientos"</span>));
+
+<span class="code-keyword">const</span> formulario = document.<span class="code-func">querySelector</span>(<span class="code-string">"#formulario"</span>) <span class="code-keyword">as</span> HTMLFormElement;
+<span class="code-keyword">const</span> selectTipo = document.<span class="code-func">querySelector</span>(<span class="code-string">"#tipo"</span>) <span class="code-keyword">as</span> HTMLSelectElement;
+<span class="code-keyword">const</span> inputImporte = document.<span class="code-func">querySelector</span>(<span class="code-string">"#importe"</span>) <span class="code-keyword">as</span> HTMLInputElement;
+<span class="code-keyword">const</span> inputDescripcion = document.<span class="code-func">querySelector</span>(<span class="code-string">"#descripcion"</span>) <span class="code-keyword">as</span> HTMLInputElement;</code></pre>            <h4 id="m10-subtema-main-2">Manejo del submit y refresco</h4>            <pre class="code-block"><code>formulario.<span class="code-func">addEventListener</span>(<span class="code-string">"submit"</span>, (evento: SubmitEvent) =&gt; {
+  evento.<span class="code-func">preventDefault</span>();
+
+  <span class="code-keyword">const</span> importe = <span class="code-type">Number</span>(inputImporte.value);
+  <span class="code-keyword">if</span> (!inputImporte.value || importe &lt;= <span class="code-number">0</span>) <span class="code-keyword">return</span>;
+
+  app.<span class="code-func">agregar</span>({
+    tipo: selectTipo.value <span class="code-keyword">as</span> TipoMovimiento,
+    importe,
+    descripcion: inputDescripcion.value.<span class="code-func">trim</span>() || <span class="code-string">"Sin descripcion"</span>,
+    categoria: <span class="code-string">"Comida"</span>,
+  });
+
+  formulario.<span class="code-func">reset</span>();
+  <span class="code-func">refrescar</span>();
+});
+
+<span class="code-keyword">function</span> <span class="code-func">refrescar</span>(): <span class="code-type">void</span> {
+  <span class="code-func">renderizarTabla</span>(app.<span class="code-func">listar</span>(), id =&gt; {
+    app.<span class="code-func">eliminar</span>(id);
+    <span class="code-func">refrescar</span>();
+  });
+  <span class="code-func">renderizarResumen</span>(app.<span class="code-func">resumen</span>());
+}
+
+<span class="code-func">refrescar</span>(); <span class="code-comment">// carga inicial (persistido o vacio)</span></code></pre>            <h4 id="m10-subtema-reto-fetch">Integrar una API de cotizacion (opcional)</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Cotizacion { usd: <span class="code-type">number</span>; fecha: <span class="code-type">string</span>; }
+
+<span class="code-keyword">async function</span> <span class="code-func">mostrarCotizacion</span>(): <span class="code-keyword">Promise</span>&lt;<span class="code-type">void</span>&gt; {
+  <span class="code-keyword">try</span> {
+    <span class="code-keyword">const</span> respuesta = <span class="code-keyword">await fetch</span>(<span class="code-string">"/api/cotizacion"</span>);
+    <span class="code-keyword">const</span> dato = <span class="code-keyword">await</span> respuesta.<span class="code-func">json</span>() <span class="code-keyword">as</span> Cotizacion;
+    console.<span class="code-func">log</span>(`<span class="code-string">USD</span> <span class="code-keyword">${</span>dato.usd<span class="code-keyword">}</span><span class="code-string"> (`</span><span class="code-keyword">${</span>dato.fecha<span class="code-keyword">}</span><span class="code-string">)`</span>);
+  } <span class="code-keyword">catch</span> (error) {
+    <span class="code-keyword">if</span> (error <span class="code-keyword">instanceof</span> Error) console.<span class="code-func">error</span>(error.message);
+  }
+}
+
+<span class="code-func">mostrarCotizacion</span>();</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Flujo completo:</strong> formulario &rarr; negocio &rarr; repositorio &rarr;
+              almacen &rarr; render. Cada capa tiene tipos que conectan sin friccion.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Cambia el <code>selectTipo.value as TipoMovimiento</code>
+              por una funcion de guardia (<code>esTipoValido</code>) que valide antes de castear.
+              Agrega un mensaje de error en el formulario.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 10.8 -->
+        <article class="lesson" id="leccion-10-8" aria-labelledby="leccion-10-8-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-10-8"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-10-8-title">10.8 Build, certificacion y cierre del curso</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Ultimo paso: compilar en produccion, verificar tipado, hacer un repaso de todo el
+              curso y dejar tu proyecto listo para compartir o publicar.
+            </p>            <h4 id="m10-subtema-build-1">Compilar y verificar</h4>            <pre class="code-block"><code><span class="code-comment">// 1. Verificar tipos (sin emitir)</span>
+npm run typecheck
+
+<span class="code-comment">// 2. Compilar a dist/</span>
+npm run build
+
+<span class="code-comment">// 3. Listo para publicar la carpeta</span>
+ls dist/main.js</code></pre>            <h4 id="m10-subtema-checklist">Checklist de un proyecto TS saludable</h4>            <ul class="lesson-list">
+              <li><code>strict: true</code> activo y cero errores en <code>npm run typecheck</code>.</li>
+              <li>Cero <code>any</code> salvo justificacion y comentario visible.</li>
+              <li>Dominio con interfaces: unions, readonly y tipos derivados.</li>
+              <li>Logica separada del DOM (presupuesto.ts NO toca document).</li>
+              <li>Genericos reutilizados para el CRUD y el almacen.</li>
+              <li>Los datos de usuario viajan siempre por <code>textContent</code>/<code>createElement</code>.</li>
+            </ul>            <h4 id="m10-subtema-repaso">Repaso de los 10 modulos en una tabla</h4>            <div class="units-table">
+              <table>
+                <thead>
+                  <tr><th>Tema</th><th>Lo esencial que ya dominas</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1 Fundamentos</td><td>tsc, tsconfig, compilacion</td></tr>
+                  <tr><td>2 Tipos basicos</td><td>string, number, arrays, tuplas, enums, inference</td></tr>
+                  <tr><td>3 Tipado avanzado</td><td>union, literal, narrowing, nunca</td></tr>
+                  <tr><td>4 Interfaces y objetos</td><td>extends, opcional, readonly, structural</td></tr>
+                  <tr><td>5 Funciones</td><td>callbacks, overloads, never, this</td></tr>
+                  <tr><td>6 POO</td><td>clases, acceso, abstractas, static, getters</td></tr>
+                  <tr><td>7 Genericos</td><td>funciones, clases, constrains, utilities, template</td></tr>
+                  <tr><td>8 Modulos y DOM</td><td>import/export, eventos, fetch, storage</td></tr>
+                  <tr><td>9 Ecosistema</td><td>tsconfig, strict, node, lint, tests, async</td></tr>
+                  <tr><td>10 Proyecto</td><td>construiste una app completa tipada</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout callout-success" role="note">
+              <strong>&#127891; &#161;Felicidades, terminaste el curso!</strong> Este modulo cierra el
+              recorrido completo. Vuelve a practicar cada leccion en tus proyectos personales:
+              crea tus propios tipos, pide autocompletado y deja que el compilador sea tu guia.
+              Tienes una base solida de TypeScript.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Reto de continuacion:</strong> publica tu app en GitHub Pages, agrega tests
+              con Vitest y convierte el gasto en un formulario con categorias seleccionables desde
+              <code>CATEGORIAS</code>. Compartela en tus redes como tu primer proyecto TypeScript.
+            </div>          </div>
+        </article>
+      </div>
+      <div class="module-next-bar">
+        <h3>Final del curso</h3>
+        <p>Has completado los 10 modulos. Revisa los proyectos y recursos de ejemplo</p>
+        <button class="btn btn-primary module-next-btn" data-next="fin">Ver proyectos &rarr;</button>
+      </div>
+    </section>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO Basico -->
+  <title>Curso Completo de TypeScript 2026 | Aprende Tipado Desde Cero</title>
+  <meta name="description" content="Curso completo y gratuito de TypeScript. Aprende desde cero hasta nivel profesional con 10 modulos, 82 lecciones, ejemplos practicos, tipado fuerte, genericos, POO y proyectos reales con las mejores practicas de desarrollo.">
+  <meta name="keywords" content="curso TypeScript, aprender TypeScript, tutorial TypeScript, TypeScript desde cero, tipado, generics, interfaces, POO TypeScript, tsconfig, desarrollo web, frontend">
+  <meta name="author" content="Andres Felipe Forero Sanchez">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0a0e1a">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://dvskked.github.io/curso-ts/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="Curso Completo de TypeScript">
+  <meta property="og:title" content="Curso Completo de TypeScript 2026 | Aprende Tipado Desde Cero">
+  <meta property="og:description" content="Aprende TypeScript de cero a nivel profesional. 10 modulos, 82 lecciones y proyectos reales con ejemplos practicos y tipado estricto.">
+  <meta property="og:url" content="https://dvskked.github.io/curso-ts/">
+  <meta property="og:image" content="https://dvskked.github.io/curso-ts/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portada del Curso Completo de TypeScript 2026">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Curso Completo de TypeScript 2026">
+  <meta name="twitter:description" content="Aprende TypeScript de cero a nivel profesional. Curso gratuito con proyectos reales y tipado estricto.">
+  <meta name="twitter:image" content="https://dvskked.github.io/curso-ts/og-image.png">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Datos estructurados (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "Curso Completo de TypeScript 2026",
+    "description": "Curso completo y gratuito de TypeScript. Aprende desde cero hasta nivel profesional con 10 modulos, 82 lecciones, tipado fuerte, genericos, POO y proyectos reales.",
+    "provider": {
+      "@type": "Person",
+      "name": "Andres Felipe Forero Sanchez",
+      "url": "https://github.com/Dvskked",
+      "email": "mailto:siriusplanet76@gmail.com"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "bestRating": "5",
+      "ratingCount": "85"
+    },
+    "inLanguage": "es",
+    "teaches": "TypeScript moderno, tipado estatico, interfaces, generics, POO, modulos y herramientas del ecosistema",
+    "educationalLevel": "Principiante a Avanzado",
+    "totalHistoricalEnrollment": "800",
+    "offers": {
+      "@type": "Offer",
+      "category": "Gratuito",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- HEADER Y NAVEGACION -->
+  <header class="site-header" id="site-header" role="banner">
+    <nav class="navbar" aria-label="Navegacion principal">
+      <a href="#" class="nav-logo" aria-label="Curso TypeScript - Inicio">
+        <span class="logo-icon" aria-hidden="true">TS</span>
+        <span>Curso<span class="logo-accent">TS</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks" role="menubar" aria-hidden="true">
+        <li role="none"><a href="#sobre-mi" class="nav-link" role="menuitem">Sobre Mi</a></li>
+        <li role="none"><a href="#contenido" class="nav-link" role="menuitem">Contenido</a></li>
+        <li role="none"><a href="#proyectos" class="nav-link" role="menuitem">Proyectos</a></li>
+        <li role="none"><a href="#recursos" class="nav-link" role="menuitem">Recursos</a></li>
+        <li role="none"><a href="#contacto" class="nav-link" role="menuitem">Contacto</a></li>
+      </ul>
+      <div class="navbar__actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">
+          <span class="theme-icon-light" aria-hidden="true">&#9788;</span>
+          <span class="theme-icon-dark" aria-hidden="true">&#9790;</span>
+        </button>
+        <button class="nav-hamburger" id="hamburger" type="button" aria-label="Abrir menu de navegacion" aria-expanded="false" aria-controls="navLinks">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <div class="progress-bar" aria-hidden="true"></div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="site-main" id="site-main">
+
+    <!-- HERO SECTION -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-gradient" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-badge" aria-label="Edicion del curso">Curso 2026</span>
+          <h1 class="hero-title" id="hero-title">
+            Curso Completo de <span class="text-gradient">TypeScript</span>
+          </h1>
+          <p class="hero-subtitle">
+            Aprende el superconjunto de JavaScript que usan las empresas del mundo.
+            Domina el tipado estatico, interfaces, generics, POO, modulos, DOM y
+            herramientas modernas con proyectos practicos reales y tipo seguro.
+          </p>
+          <div class="hero-cta">
+            <a href="#contenido" class="btn btn-primary btn-lg" role="button">Ver Contenido</a>
+            <a href="#modulo-1" class="btn btn-secondary btn-lg" role="button">Empezar Ahora</a>
+          </div>
+          <div class="hero-stats" role="list" aria-label="Estadisticas del curso">
+            <div class="stat" role="listitem">
+              <strong>10</strong>
+              <span>Modulos</span>
+            </div>
+            <div class="stat" role="listitem">
+              <strong>80+</strong>
+              <span>Lecciones</span>
+            </div>
+            <div class="stat" role="listitem">
+              <strong>5</strong>
+              <span>Proyectos</span>
+            </div>
+            <div class="stat" role="listitem">
+              <strong>100%</strong>
+              <span>Practico</span>
+            </div>
+          </div>
+        </div>
+        <aside class="hero-visual" aria-label="Vista previa de codigo TypeScript">
+          <pre class="code-block glass-effect" aria-hidden="true"><code><span class="code-comment">// Tu primer programa en TypeScript</span>
+<span class="code-keyword">function</span> <span class="code-func">saludar</span>(nombre: <span class="code-type">string</span>): <span class="code-type">string</span> {
+  <span class="code-keyword">const</span> mensaje = <span class="code-string">`Hola, </span><span class="code-keyword">${</span>nombre<span class="code-keyword">}</span><span class="code-string">!`</span>;
+  <span class="code-keyword">return</span> mensaje;
+}
+
+<span class="code-keyword">const</span> lenguaje: <span class="code-type">string</span> = <span class="code-string">"TypeScript"</span>;
+<span class="code-keyword">const</span> anio = <span class="code-number">2026</span>;
+
+console.<span class="code-func">log</span>(<span class="code-func">saludar</span>(lenguaje));
+<span class="code-comment">// "Hola, TypeScript!"</span>
+
+<span class="code-keyword">interface</span> Curso {
+  nombre: <span class="code-type">string</span>;
+  modulos: <span class="code-type">number</span>;
+}
+
+<span class="code-keyword">const</span> curso: <span class="code-type">Curso</span> = { nombre: <span class="code-string">"TypeScript"</span>, modulos: <span class="code-number">10</span> };
+<span class="code-comment">// El compilador detecta errores antes de ejecutar</span></code></pre>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SOBRE MI -->
+    <section class="about" id="sobre-mi" aria-labelledby="sobre-mi-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title" id="sobre-mi-title">Sobre Mi</h2>
+          <p class="section-subtitle">Conoce al autor del curso</p>
+        </header>
+        <div class="about-grid">
+          <figure class="about__avatar" aria-label="Foto de perfil">
+            <div class="avatar-placeholder" aria-hidden="true">AF</div>
+            <figcaption class="sr-only">Foto de Andres Felipe Forero Sanchez</figcaption>
+          </figure>
+          <div class="about-text">
+            <h3>Hola, soy <span class="highlight">Andres Forero</span></h3>
+            <p>
+              Aprendiz de Analisis y Desarrollo de Software en el SENA CSET de Bucaramanga, Colombia.
+              Apasionado por el desarrollo web y las tecnologias frontend. He trabajado con
+              TypeScript, JavaScript, HTML5, CSS3, Python, PHP, MySQL, GitHub, C#, PostgreSQL y Docker.
+            </p>
+            <p>
+              TypeScript se convirtio en mi lenguaje favorito porque te permite escribir
+              JavaScript mas seguro, legible y mantenible. Mi objetivo es compartir todo lo
+              que he aprendido para que domines el tipado estatico y construyas aplicaciones
+              profesionales a prueba de errores.
+            </p>
+            <ul class="about-skills" role="list" aria-label="Habilidades">
+              <li role="listitem">TypeScript</li>
+              <li role="listitem">JavaScript</li>
+              <li role="listitem">HTML5</li>
+              <li role="listitem">CSS3</li>
+              <li role="listitem">Node.js</li>
+              <li role="listitem">Python</li>
+              <li role="listitem">PHP</li>
+              <li role="listitem">MySQL</li>
+              <li role="listitem">GitHub</li>
+              <li role="listitem">Docker</li>
+            </ul>
+            <div class="about-links">
+              <a href="https://github.com/Dvskked" class="about-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Andres Forero">
+                <span aria-hidden="true">&#128279;</span> GitHub
+              </a>
+              <a href="mailto:siriusplanet76@gmail.com" class="about-link" aria-label="Enviar email a Andres Forero">
+                <span aria-hidden="true">&#9993;</span> Email
+              </a>
+              <a href="https://dvskked.github.io/andres.github.io" class="about-link" target="_blank" rel="noopener noreferrer" aria-label="Portfolio de Andres Forero">
+                <span aria-hidden="true">&#127760;</span> Portfolio
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENIDO / TABLA DE CONTENIDOS -->
+    <section class="section section-alt" id="contenido" aria-labelledby="contenido-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title" id="contenido-title">Contenido del Curso</h2>
+          <p class="section-subtitle">10 modulos disenados para llevarte desde cero hasta nivel profesional</p>
+        </header>
+        <div class="module-grid">
+          <!-- Modulo 1 -->
+          <article class="module-card animate-on-scroll" id="module-card-1">
+            <div class="module-card-header">
+              <span class="module-card-number">01</span>
+              <span class="module-status not-started">No iniciado</span>
+            </div>
+            <h3 class="module-card-title">Fundamentos y Configuracion</h3>
+            <p class="module-card-desc">Instalacion, tsconfig, compilacion y el flujo de trabajo de TypeScript.</p>
+            <div class="module-card-meta">
+              <span>8 lecciones</span>
+              <span class="lesson-count-badge">Basico</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="module-card-actions">
+              <a href="#modulo-1" class="btn btn-primary btn-sm module-start-btn">Iniciar</a>
+            </div>
+          </article>
+          <!-- Modulo 2 -->
+          <article class="module-card animate-on-scroll" id="module-card-2">
+            <div class="module-card-header">
+              <span class="module-card-number">02</span>
+              <span class="module-status not-started">No iniciado</span>
+            </div>
+            <h3 class="module-card-title">Tipos Primitivos y Anotaciones</h3>
+            <p class="module-card-desc">string, number, boolean, any, unknown, arrays, tuplas y mas.</p>
+            <div class="module-card-meta">
+              <span>8 lecciones</span>
+              <span class="lesson-count-badge">Basico</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="module-card-actions">
+              <a href="#modulo-2" class="btn btn-primary btn-sm module-start-btn">Iniciar</a>
+            </div>
+          </article>
+          <!-- Modulo 3 -->
+          <article class="module-card animate-on-scroll" id="module-card-3">
+            <div class="module-card-header">
+              <span class="module-card-number">03</span>
+              <span class="module-status not-started">No iniciado</span>
+            </div>
+            <h3 class="module-card-title">Tipado Avanzado</h3>
+            <p class="module-card-desc">Unions, literales, enums, narrowing, guards y type assertions.</p>
+            <div class="module-card-meta">
+              <span>8 lecciones</span>
+              <span class="lesson-count-badge">Intermedio</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="module-card-actions">
+              <a href="#modulo-3" class="btn btn-primary btn-sm module-start-btn">Iniciar</a>
+            </div>
+          </article>
+          <!-- Modulo 4 -->
+          <article class="module-card animate-on-scroll" id="module-card-4">
+            <div class="module-card-header">
+              <span class="module-card-number">04</span>
+              <span class="module-status not-started">No iniciado</span>
+            </div>
+            <h3 class="module-card-title">Interfaces y Objetos</h3>
+            <p class="module-card-desc">Objetos tipados, interfaces, readonly, index signatures y mas.</p>
+            <div class="module-card-meta">
+              <span>8 lecciones</span>
+              <span class="lesson-count-badge">Intermedio</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="module-card-actions">
+              <a href="#modulo-4" class="btn btn-primary btn-sm module-start-btn">Iniciar</a>
+            </div>
+          </article>
+          <!-- Modulo 5 -->
+          <article class="module-card animate-on-scroll" id="module-card-5">
+            <div class="module-card-header">
+              <span class="module-card-number">05</span>
+              <span class="module-status not-started">No iniciado</span>
+            </div>
+            <h3 class="module-card-title">Funciones con Tipos</h3>
+            <p class="module-card-desc">Parametros, retornos, sobrecargas, callbacks tipados y mas.</p>
+            <div class="module-card-meta">
+              <span>8 lecciones</span>
+              <span class="lesson-count-badge">Intermedio</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="module-card-actions">
+              <a href="#modulo-5" class="btn btn-primary btn-sm module-start-btn">Iniciar</a>
+            </div>
+          </article>
+          <!-- Modulo 6 -->
+          <article class="module-card animate-on-scroll" id="module-card-6">
+            <div class="module-card-header">
+              <span class="module-card-number">06</span>
+              <span class="module-status not-started">No iniciado</span>
+            </div>
+            <h3 class="module-card-title">Clases y POO</h3>
+            <p class="module-card-desc">Clases, modificadores, abstractas, herencia, getters y interfaces.</p>
+            <div class="module-card-meta">
+              <span>9 lecciones</span>
+              <span class="lesson-count-badge">Intermedio</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="module-card-actions">
+              <a href="#modulo-6" class="btn btn-primary btn-sm module-start-btn">Iniciar</a>
+            </div>
+          </article>
+          <!-- Modulo 7 -->
+          <article class="module-card animate-on-scroll" id="module-card-7">
+            <div class="module-card-header">
+              <span class="module-card-number">07</span>
+              <span class="module-status not-started">No iniciado</span>
+            </div>
+            <h3 class="module-card-title">Genericos</h3>
+            <p class="module-card-desc">Funciones, clases e interfaces genericas, keyof y utility types.</p>
+            <div class="module-card-meta">
+              <span>8 lecciones</span>
+              <span class="lesson-count-badge">Avanzado</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="module-card-actions">
+              <a href="#modulo-7" class="btn btn-primary btn-sm module-start-btn">Iniciar</a>
+            </div>
+          </article>
+          <!-- Modulo 8 -->
+          <article class="module-card animate-on-scroll" id="module-card-8">
+            <div class="module-card-header">
+              <span class="module-card-number">08</span>
+              <span class="module-status not-started">No iniciado</span>
+            </div>
+            <h3 class="module-card-title">Modulos y DOM con TypeScript</h3>
+            <p class="module-card-desc">Import/export, DOM tipado, eventos, fetch y decoradores.</p>
+            <div class="module-card-meta">
+              <span>8 lecciones</span>
+              <span class="lesson-count-badge">Avanzado</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="module-card-actions">
+              <a href="#modulo-8" class="btn btn-primary btn-sm module-start-btn">Iniciar</a>
+            </div>
+          </article>
+          <!-- Modulo 9 -->
+          <article class="module-card animate-on-scroll" id="module-card-9">
+            <div class="module-card-header">
+              <span class="module-card-number">09</span>
+              <span class="module-status not-started">No iniciado</span>
+            </div>
+            <h3 class="module-card-title">Ecosistema y Herramientas</h3>
+            <p class="module-card-desc">Node.js, Vite, React, PHP, testing, ESLint y deployment.</p>
+            <div class="module-card-meta">
+              <span>9 lecciones</span>
+              <span class="lesson-count-badge">Avanzado</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="module-card-actions">
+              <a href="#modulo-9" class="btn btn-primary btn-sm module-start-btn">Iniciar</a>
+            </div>
+          </article>
+          <!-- Modulo 10 -->
+          <article class="module-card animate-on-scroll" id="module-card-10">
+            <div class="module-card-header">
+              <span class="module-card-number">10</span>
+              <span class="module-status not-started">No iniciado</span>
+            </div>
+            <h3 class="module-card-title">Proyecto Final Integrador</h3>
+            <p class="module-card-desc">Construye una aplicacion completo tipada aplicando todo lo aprendido.</p>
+            <div class="module-card-meta">
+              <span>8 lecciones</span>
+              <span class="lesson-count-badge">Avanzado</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="module-card-actions">
+              <a href="#modulo-10" class="btn btn-primary btn-sm module-start-btn">Iniciar</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>

@@ -1,0 +1,542 @@
+<!-- MODULO 3: TIPADO AVANZADO -->
+    <section class="module" id="modulo-3" aria-labelledby="modulo-3-title">
+      <div class="container">
+        <div class="module-progress-header">
+          <span class="module-progress-label">Modulo 3 &mdash; 0/8 lecciones</span>
+          <div class="progress-bar-container"><div class="progress-fill" style="width:0%"></div></div>
+          <button class="module-back-btn" type="button" onclick="document.body.classList.remove('course-mode'); document.querySelectorAll('.module[id]').forEach(function(m){m.classList.remove('active-module')}); window.scrollTo(0,0);">Volver al inicio</button>
+        </div>
+        <header class="module-header">
+          <span class="module-badge">Modulo 03</span>
+          <h2 class="section-title" id="modulo-3-title">Tipado Avanzado</h2>
+          <p class="module-desc">
+            Aqui comienza la magia de TypeScript: combinar tipos con <strong>unions</strong> y
+            <strong>intersecciones</strong>, restringirlos con <strong>literales</strong>,
+            crear <strong>enums</strong> y afinar valores con <strong>type guards</strong>.
+            Este modulo te volverá inmune a los errores de datos ambiguos.
+          </p>
+        </header>
+
+        <!-- Leccion 3.1 -->
+        <article class="lesson" id="leccion-3-1" aria-labelledby="leccion-3-1-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-3-1"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-3-1-title">3.1 Union types y narrowing</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Un <strong>union type</strong> permite que un valor sea de <em>varios</em> tipos:
+              <code>string | number</code> acepta texto o numero. El <strong>narrowing</strong> es
+              el proceso de reducir el tipo a uno concreto dentro de una condicion. Juntos son el
+              patron mas usado en TypeScript real.
+            </p>            <h4 id="m3-subtema-unions">Declarar unions</h4>            <pre class="code-block"><code><span class="code-keyword">type</span> Resultado = <span class="code-type">string</span> | <span class="code-type">number</span> | <span class="code-type">null</span>;
+
+<span class="code-keyword">function</span> <span class="code-func">formatear</span>(valor: <span class="code-type">Resultado</span>): <span class="code-type">string</span> {
+  <span class="code-keyword">if</span> (valor === <span class="code-keyword">null</span>) <span class="code-keyword">return</span> <span class="code-string">"Sin resultado"</span>;
+  <span class="code-keyword">return</span> String(valor);
+}
+
+console.<span class="code-func">log</span>(<span class="code-func">formatear</span>(<span class="code-number">42</span>));      <span class="code-comment">// "42"</span>
+console.<span class="code-func">log</span>(<span class="code-func">formatear</span>(<span class="code-string">"ok"</span>));   <span class="code-comment">// "ok"</span>
+console.<span class="code-func">log</span>(<span class="code-func">formatear</span>(<span class="code-keyword">null</span>));  <span class="code-comment">// "Sin resultado"</span></code></pre>            <h4 id="m3-subtema-narrowing">Narrowing con typeof</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">operar</span>(a: <span class="code-type">string</span> | <span class="code-type">number</span>, b: <span class="code-type">string</span> | <span class="code-type">number</span>) {
+  <span class="code-keyword">if</span> (<span class="code-keyword">typeof</span> a === <span class="code-string">"number"</span> &amp;&amp; <span class="code-keyword">typeof</span> b === <span class="code-string">"number"</span>) {
+    <span class="code-keyword">return</span> a + b; <span class="code-comment">// number + number</span>
+  }
+  <span class="code-keyword">if</span> (<span class="code-keyword">typeof</span> a === <span class="code-string">"string"</span>) {
+    <span class="code-keyword">return</span> a.<span class="code-func">toUpperCase</span>(); <span class="code-comment">// aqui a es string</span>
+  }
+  <span class="code-keyword">return</span> b;
+}</code></pre>            <h4 id="m3-subtema-union-objetos">Unions de objetos</h4>            <pre class="code-block"><code><span class="code-keyword">type</span> Circulo = { tipo: <span class="code-string">"circulo"</span>; radio: <span class="code-type">number</span> };
+<span class="code-keyword">type</span> Rectangulo = { tipo: <span class="code-string">"rectangulo"</span>; ancho: <span class="code-type">number</span>; alto: <span class="code-type">number</span> };
+<span class="code-keyword">type</span> Forma = <span class="code-type">Circulo</span> | <span class="code-type">Rectangulo</span>;
+
+<span class="code-keyword">function</span> <span class="code-func">area</span>(forma: <span class="code-type">Forma</span>): <span class="code-type">number</span> {
+  <span class="code-keyword">switch</span> (forma.tipo) {
+    <span class="code-keyword">case</span> <span class="code-string">"circulo"</span>:
+      <span class="code-keyword">return</span> Math.PI * forma.radio ** <span class="code-number">2</span>;
+    <span class="code-keyword">case</span> <span class="code-string">"rectangulo"</span>:
+      <span class="code-keyword">return</span> forma.ancho * forma.alto;
+  }
+}
+
+console.<span class="code-func">log</span>(<span class="code-func">area</span>({ tipo: <span class="code-string">"circulo"</span>, radio: <span class="code-number">3</span> }));
+console.<span class="code-func">log</span>(<span class="code-func">area</span>({ tipo: <span class="code-string">"rectangulo"</span>, ancho: <span class="code-number">4</span>, alto: <span class="code-number">5</span> }));</code></pre>            <div class="callout callout-info" role="note">
+              <strong>Discriminated unions:</strong> cuando cada objeto de la union tiene un campo
+              literal (como <code>tipo</code>), TypeScript puede estrechar el resto de propiedades
+              automaticamente en cada <code>if</code> o <code>switch</code>.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Define un union <code>Fuente = "publica" | "privada" | "mixta"</code>
+              y una funcion que devuelva un texto distinto por cada caso usando
+              <code>switch</code> con narrowing.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 3.2 -->
+        <article class="lesson" id="leccion-3-2" aria-labelledby="leccion-3-2-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-3-2"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-3-2-title">3.2 Literal types</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Un <strong>literal type</strong> convierte un valor concreto en un tipo: no cualquier
+              string, sino <em>exactamente</em> "pendiente". Son la base de los estados, niveles y
+              opciones cerradas en tu aplicacion.
+            </p>            <h4 id="m3-subtema-literales">Literales basicos</h4>            <pre class="code-block"><code><span class="code-comment">// Solo este valor exacto es permitido</span>
+<span class="code-keyword">let</span> estado: <span class="code-string">"activo"</span> | <span class="code-string">"inactivo"</span> = <span class="code-string">"activo"</span>;
+estado = <span class="code-string">"inactivo"</span>; <span class="code-comment">// ok</span>
+<span class="code-comment">// estado = "pausado"; // Error: "pausado" no esta en el union</span>
+
+<span class="code-comment">// Literales numericos</span>
+<span class="code-keyword">type</span> Nivel = <span class="code-number">1</span> | <span class="code-number">2</span> | <span class="code-number">3</span>;
+<span class="code-keyword">function</span> <span class="code-func">pintarNivel</span>(nivel: <span class="code-type">Nivel</span>): <span class="code-type">string</span> {
+  <span class="code-keyword">return</span> <span class="code-string">"Nivel "</span> + <span class="code-string">"".</span><span class="code-func">repeat</span>(nivel) + <span class="code-string">"!"</span>;
+}</code></pre>            <h4 id="m3-subtema-alias">Combinar con alias</h4>            <pre class="code-block"><code><span class="code-keyword">type</span> Prioridad = <span class="code-string">"baja"</span> | <span class="code-string">"media"</span> | <span class="code-string">"alta"</span>;
+<span class="code-keyword">type</span> Estado = <span class="code-string">"pendiente"</span> | <span class="code-string">"en-progreso"</span> | <span class="code-string">"completada"</span>;
+
+<span class="code-keyword">type</span> TareaNueva = {
+  titulo: <span class="code-type">string</span>;
+  prioridad: <span class="code-type">Prioridad</span>;
+  estado: <span class="code-type">Estado</span>;
+};
+
+<span class="code-keyword">const</span> correcta: <span class="code-type">TareaNueva</span> = {
+  titulo: <span class="code-string">"Estudiar TS"</span>,
+  prioridad: <span class="code-string">"alta"</span>,
+  estado: <span class="code-string">"pendiente"</span>,
+};
+
+<span class="code-comment">// const invalida: TareaNueva = { prioridad: "urgente" }; // Error</span></code></pre>            <h4 id="m3-subtema-as-const">Literales con as const</h4>            <pre class="code-block"><code><span class="code-comment">// Con as const, el array se vuelve un union de literales</span>
+<span class="code-keyword">const</span> colores = [<span class="code-string">"rojo"</span>, <span class="code-string">"verde"</span>, <span class="code-string">"azul"</span>] <span class="code-keyword">as const</span>;
+<span class="code-keyword">type</span> ColorValido = (typeof colores)[<span class="code-type">number</span>];
+<span class="code-comment">// ColorValido = "rojo" | "verde" | "azul"</span>
+
+<span class="code-keyword">function</span> <span class="code-func">usarColor</span>(c: <span class="code-type">ColorValido</span>): <span class="code-type">void</span> {
+  console.<span class="code-func">log</span>(c);
+}
+
+<span class="code-func">usarColor</span>(<span class="code-string">"rojo"</span>); <span class="code-comment">// ok</span>
+<span class="code-comment">// usarColor("negro"); // Error</span></code></pre>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Define un conjunto de monedas <code>["COP", "USD", "EUR"]</code>
+              con <code>as const</code> y crea un tipo con sus literales. Escribe una funcion que
+              valide que una entrada pertenezca al conjunto.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 3.3 -->
+        <article class="lesson" id="leccion-3-3" aria-labelledby="leccion-3-3-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-3-3"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-3-3-title">3.3 Enums</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Un <strong>enum</strong> (enumeracion) agrupa un conjunto de constantes con nombre.
+              Provee valores legibles, numeros de indice automaticos y una experiencia de editor
+              superior. En codigo moderno se suele preferir literales, pero los enums siguen
+              apareciendo en muchas bases de codigo.
+            </p>            <h4 id="m3-subtema-enum">Enum numerico</h4>            <pre class="code-block"><code><span class="code-keyword">enum</span> Dia {
+  Lunes,      <span class="code-comment">// 0</span>
+  Martes,     <span class="code-comment">// 1</span>
+  Miercoles,  <span class="code-comment">// 2</span>
+  Jueves,     <span class="code-comment">// 3</span>
+  Viernes,    <span class="code-comment">// 4</span>
+}
+
+console.<span class="code-func">log</span>(Dia.Lunes);      <span class="code-comment">// 0</span>
+console.<span class="code-func">log</span>(Dia.Viernes);    <span class="code-comment">// 4</span></code></pre>            <h4 id="m3-subtema-string-enum">Enum de texto</h4>            <pre class="code-block"><code><span class="code-keyword">enum</span> Rol {
+  Admin = <span class="code-string">"ADMIN"</span>,
+  Usuario = <span class="code-string">"USUARIO"</span>,
+  Invitado = <span class="code-string">"INVITADO"</span>,
+}
+
+<span class="code-keyword">function</span> <span class="code-func">tieneAcceso</span>(rol: <span class="code-type">Rol</span>): <span class="code-type">boolean</span> {
+  <span class="code-keyword">return</span> rol === Rol.Admin;
+}
+
+console.<span class="code-func">log</span>(<span class="code-func">tieneAcceso</span>(Rol.Admin));   <span class="code-comment">// true</span>
+console.<span class="code-func">log</span>(Rol.Usuario);           <span class="code-comment">// "USUARIO"</span></code></pre>            <h4 id="m3-subtema-const-enum">Enums const (sin codigo extra)</h4>            <pre class="code-block"><code><span class="code-comment">// const enum se elimina al compilar: cero costo en runtime</span>
+<span class="code-keyword">const enum</span> NivelLog {
+  Info = <span class="code-string">"INFO"</span>,
+  Warn = <span class="code-string">"WARN"</span>,
+  Error = <span class="code-string">"ERROR"</span>,
+}
+
+<span class="code-keyword">function</span> <span class="code-func">log</span>(nivel: <span class="code-type">NivelLog</span>, msg: <span class="code-type">string</span>): <span class="code-type">void</span> {
+  console.<span class="code-func">log</span>(<span class="code-string">`[</span><span class="code-keyword">${</span>nivel<span class="code-keyword">}</span><span class="code-string">] </span><span class="code-keyword">${</span>msg<span class="code-keyword">}</span><span class="code-string">`</span>);
+}
+
+<span class="code-func">log</span>(NivelLog.Info, <span class="code-string">"Aplicacion iniciada"</span>);</code></pre>
+            <div class="comparison">
+              <div class="comparison-bad">
+                <h4>&#10007; String magicos</h4>
+            <pre class="code-block"><code><span class="code-keyword">if</span> (usuario.rol === <span class="code-string">"admin"</span>) { <span class="code-comment">// "admin"? "Admin"? "ADMIN"?</span>
+  <span class="code-comment">// Propenso a typos silenciosos</span>
+}</code></pre>
+              </div>
+              <div class="comparison-good">
+                <h4>&#10003; Enums legibles</h4>
+            <pre class="code-block"><code><span class="code-keyword">if</span> (usuario.rol === Rol.Admin) {
+  <span class="code-comment">// Autocompletado y sin typos</span>
+}</code></pre>
+              </div>
+            </div>            <div class="callout callout-warning" role="alert">
+              <strong>Consideracion:</strong> los enums de texto agregan codigo al JavaScript final.
+              Si buscas cero overhead, usa unions de literales con <code>as const</code>.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea un enum <code>MetodoPago</code> con
+              <code>Tarjeta</code>, <code>Efectivo</code> y <code>Transferencia</code>. Escribe una
+              funcion que devuelva un mensaje de confirmacion segun el metodo.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 3.4 -->
+        <article class="lesson" id="leccion-3-4" aria-labelledby="leccion-3-4-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-3-4"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-3-4-title">3.4 Type aliases</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Un <strong>type alias</strong> crea un nombre para un tipo complejo. Reutilizar formas
+              con nombre mejora legibilidad, evita repeticion y facilita los cambios. Los alias se
+              declaran con la palabra clave <code>type</code>.
+            </p>            <h4 id="m3-subtema-alias-basico">Aliases basicos</h4>            <pre class="code-block"><code><span class="code-keyword">type</span> Id = <span class="code-type">number</span>;
+<span class="code-keyword">type</span> Nombre = <span class="code-type">string</span>;
+<span class="code-keyword">type</span> Etiquetas = <span class="code-type">string[]</span>;
+
+<span class="code-keyword">function</span> <span class="code-func">obtener</span>(id: <span class="code-type">Id</span>): <span class="code-type">Nombre</span> {
+  <span class="code-keyword">return</span> <span class="code-string">`Usuario </span><span class="code-keyword">${</span>id<span class="code-keyword">}</span><span class="code-string">`</span>;
+}</code></pre>            <h4 id="m3-subtema-alias-tipo">Aliases para objetos y funcion</h4>            <pre class="code-block"><code><span class="code-keyword">type</span> Producto = {
+  id: <span class="code-type">number</span>;
+  nombre: <span class="code-type">string</span>;
+  precio: <span class="code-type">number</span>;
+  enStock: <span class="code-type">boolean</span>;
+};
+
+<span class="code-keyword">type</span> Descuento = (precio: <span class="code-type">number</span>, porcentaje: <span class="code-type">number</span>) =&gt; <span class="code-type">number</span>;
+
+<span class="code-keyword">const</span> aplicarDescuento: <span class="code-type">Descuento</span> = (precio, pct) =&gt; {
+  <span class="code-keyword">return</span> precio - (precio * pct) / <span class="code-number">100</span>;
+};
+
+<span class="code-keyword">const</span> camisa: <span class="code-type">Producto</span> = {
+  id: <span class="code-number">1</span>,
+  nombre: <span class="code-string">"Camisa azul"</span>,
+  precio: <span class="code-number">35</span>,
+  enStock: <span class="code-keyword">true</span>,
+};
+console.<span class="code-func">log</span>(<span class="code-func">aplicarDescuento</span>(camisa.precio, <span class="code-number">10</span>)); <span class="code-comment">// 31.5</span></code></pre>            <h4 id="m3-subtema-alias-union">Aliases de unions y combinaciones</h4>            <pre class="code-block"><code><span class="code-keyword">type</span> Respuesta = { exito: <span class="code-keyword">true</span>; datos: <span class="code-type">Producto</span> } | { exito: <span class="code-keyword">false</span>; error: <span class="code-type">string</span> };
+
+<span class="code-keyword">function</span> <span class="code-func">comprar</span>(id: <span class="code-type">number</span>): <span class="code-type">Respuesta</span> {
+  <span class="code-keyword">const</span> producto = catalogo.<span class="code-func">find</span>(p =&gt; p.id === id);
+  <span class="code-keyword">if</span> (!producto) <span class="code-keyword">return</span> { exito: <span class="code-keyword">false</span>, error: <span class="code-string">"No existe"</span> };
+  <span class="code-keyword">return</span> { exito: <span class="code-keyword">true</span>, datos: producto };
+}
+
+<span class="code-keyword">const</span> resultado = <span class="code-func">comprar</span>(<span class="code-number">1</span>);
+<span class="code-keyword">if</span> (resultado.exito) {
+  console.<span class="code-func">log</span>(resultado.datos.nombre);
+} <span class="code-keyword">else</span> {
+  console.<span class="code-func">log</span>(resultado.error);
+}</code></pre>            <div class="callout callout-info" role="note">
+              <strong>type vs interface:</strong> los veras comparados en el modulo 4. Regla rapida:
+              <code>type</code> para unions, primitivos y funciones; <code>interface</code> para
+              objetos y contratos de clases.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Define aliases para <code>RespuestaApi</code> (exito/error),
+              <code>Categoria</code> y <code>FiltroBusqueda</code>. Crea una funcion que devuelva
+              <code>RespuestaApi</code> y consumela con narrowing.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 3.5 -->
+        <article class="lesson" id="leccion-3-5" aria-labelledby="leccion-3-5-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-3-5"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-3-5-title">3.5 Type guards y predicados de tipo</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Los <strong>type guards</strong> son comprobaciones que habilitan el narrowing.
+              <code>typeof</code>, <code>instanceof</code>, <code>in</code> y los
+              <strong>predicados de tipo</strong> (<code>es: Tipo</code>) son tus herramientas para
+              confirmar el tipo antes de usarlo.
+            </p>            <h4 id="m3-subtema-guards">Guards incorporados</h4>            <pre class="code-block"><code><span class="code-comment">// typeof: tipos primitivos</span>
+<span class="code-keyword">function</span> <span class="code-func">formatear</span>(valor: <span class="code-keyword">unknown</span>): <span class="code-type">string</span> {
+  <span class="code-keyword">if</span> (<span class="code-keyword">typeof</span> valor === <span class="code-string">"string"</span>) <span class="code-keyword">return</span> valor;
+  <span class="code-keyword">if</span> (<span class="code-keyword">typeof</span> valor === <span class="code-string">"number"</span>) <span class="code-keyword">return</span> valor.<span class="code-func">toFixed</span>(<span class="code-number">2</span>);
+  <span class="code-keyword">return</span> String(valor);
+}
+
+<span class="code-comment">// instanceof: instancias de clases</span>
+<span class="code-keyword">if</span> (error <span class="code-keyword">instanceof</span> TypeError) {
+  console.<span class="code-func">log</span>(<span class="code-string">"Tipo incorrecto"</span>);
+} <span class="code-keyword">else</span> <span class="code-keyword">if</span> (error <span class="code-keyword">instanceof</span> RangeError) {
+  console.<span class="code-func">log</span>(<span class="code-string">"Fuera de rango"</span>);
+}
+
+<span class="code-comment">// in: propiedades de objetos</span>
+<span class="code-keyword">if</span> (<span class="code-string">"radio"</span> <span class="code-keyword">in</span> forma) {
+  console.<span class="code-func">log</span>(forma.radio); <span class="code-comment">// acceso seguro</span>
+}</code></pre>            <h4 id="m3-subtema-predicados">Predicados de tipo</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Usuario {
+  nombre: <span class="code-type">string</span>;
+  membresia: <span class="code-type">"gratis"</span> | <span class="code-string">"pro"</span>;
+}
+
+<span class="code-comment">// Predicado: "valor is Usuario"</span>
+<span class="code-keyword">function</span> <span class="code-func">esUsuario</span>(valor: <span class="code-keyword">unknown</span>): valor <span class="code-keyword">is</span> <span class="code-type">Usuario</span> {
+  <span class="code-keyword">if</span> (valor === <span class="code-keyword">null</span> || <span class="code-keyword">typeof</span> valor !== <span class="code-string">"object"</span>) <span class="code-keyword">return</span> <span class="code-keyword">false</span>;
+  <span class="code-keyword">const</span> v = valor <span class="code-keyword">as</span> Record&lt;string, <span class="code-keyword">unknown</span>&gt;;
+  <span class="code-keyword">return</span> <span class="code-keyword">typeof</span> v.nombre === <span class="code-string">"string"</span>;
+}
+
+<span class="code-keyword">const</span> dato: <span class="code-keyword">unknown</span> = JSON.<span class="code-func">parse</span>(respuesta);
+
+<span class="code-keyword">if</span> (<span class="code-func">esUsuario</span>(dato)) {
+  dato.nombre.<span class="code-func">toUpperCase</span>(); <span class="code-comment">// TS ahora sabe que es Usuario</span>
+}</code></pre>            <h4 id="m3-subtema-narrowing-func">Narrowing con ayuda de funciones</h4>            <pre class="code-block"><code><span class="code-keyword">type</span> Animal = { especie: <span class="code-type">string</span> } | { raza: <span class="code-type">string</span> };
+
+<span class="code-keyword">function</span> <span class="code-func">tieneEspecie</span>(v: <span class="code-type">Animal</span>): v <span class="code-keyword">is</span>
+  <span class="code-type">Extract&lt;Animal, { especie: <span class="code-type">string</span> }&gt;</span> {
+  <span class="code-keyword">return</span> <span class="code-string">"especie"</span> <span class="code-keyword">in</span> v;
+}
+
+<span class="code-keyword">function</span> <span class="code-func">describir</span>(a: <span class="code-type">Animal</span>): <span class="code-type">string</span> {
+  <span class="code-keyword">if</span> (<span class="code-func">tieneEspecie</span>(a)) <span class="code-keyword">return</span> <span class="code-string">`Especie: </span><span class="code-keyword">${</span>a.especie<span class="code-keyword">}</span><span class="code-string">`</span>;
+  <span class="code-keyword">return</span> <span class="code-string">`Raza: </span><span class="code-keyword">${</span>a.raza<span class="code-keyword">}</span><span class="code-string">`</span>;
+}</code></pre>            <div class="callout callout-warning" role="alert">
+              <strong>Los predicados deben ser exactos:</strong> un predicado incorrecto miente al
+              compilador y causa errores en ejecucion. Verifica siempre TODAS las propiedades
+              necesarias.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Recibe datos de una API (simulados), valida con
+              <code>esUsuario</code>/<code>esProducto</code> usando predicados de tipo y muestra
+              los campos de forma segura. Agrega casos donde las validaciones fallen.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 3.6 -->
+        <article class="lesson" id="leccion-3-6" aria-labelledby="leccion-3-6-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-3-6"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-3-6-title">3.6 Intersection types</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              El <strong>intersection type</strong> (<code>&amp;</code>) combina objetos: el resultado
+              tiene TODAS las propiedades de ambos. Es perfecto para componer piezas de datos poco a
+              poco (composicion por combinacion).
+            </p>            <h4 id="m3-subtema-intersection">Combinar con &amp;</h4>            <pre class="code-block"><code><span class="code-keyword">type</span> DatosBasicos = {
+  id: <span class="code-type">number</span>;
+  nombre: <span class="code-type">string</span>;
+};
+
+<span class="code-keyword">type</span> Direccion = {
+  ciudad: <span class="code-type">string</span>;
+  pais: <span class="code-type">string</span>;
+};
+
+<span class="code-keyword">type</span> UsuarioCompleto = <span class="code-type">DatosBasicos</span> &amp; <span class="code-type">Direccion</span>;
+
+<span class="code-keyword">const</span> usuario: <span class="code-type">UsuarioCompleto</span> = {
+  id: <span class="code-number">7</span>,
+  nombre: <span class="code-string">"Luis"</span>,
+  ciudad: <span class="code-string">"Bucaramanga"</span>,
+  pais: <span class="code-string">"Colombia"</span>,
+};
+<span class="code-comment">// Tiene las 4 propiedades: DatosBasicos + Direccion</span></code></pre>            <h4 id="m3-subtema-composicion">Composicion con funciones y objetos</h4>            <pre class="code-block"><code><span class="code-keyword">type</span> TieneNombre = { nombre: <span class="code-type">string</span> };
+<span class="code-keyword">type</span> TieneEdad = { edad: <span class="code-type">number</span> };
+<span class="code-keyword">type</span> TieneEmail = { email: <span class="code-type">string</span> };
+
+<span class="code-keyword">type</span> Persona = <span class="code-type">TieneNombre</span> &amp; <span class="code-type">TieneEdad</span> &amp; <span class="code-type">TieneEmail</span>;
+
+<span class="code-keyword">function</span> <span class="code-func">perfil</span>(p: <span class="code-type">Persona</span>): <span class="code-type">string</span> {
+  <span class="code-keyword">return</span> <span class="code-string">`</span><span class="code-keyword">${</span>p.nombre<span class="code-keyword">}</span><span class="code-string">, </span><span class="code-keyword">${</span>p.edad<span class="code-keyword">}</span><span class="code-string"> anios, </span><span class="code-keyword">${</span>p.email<span class="code-keyword">}</span><span class="code-string">`</span>;
+}
+
+console.<span class="code-func">log</span>(
+  <span class="code-func">perfil</span>({ nombre: <span class="code-string">"Ana"</span>, edad: <span class="code-number">28</span>, email: <span class="code-string">"ana@mail.com"</span> })
+);</code></pre>            <h4 id="m3-subtema-intersection-vs-interface">Intersection vs extends</h4>            <pre class="code-block"><code><span class="code-comment">// Con interfaces, "extiende" logra lo mismo</span>
+<span class="code-keyword">interface</span> UsuarioBase { id: <span class="code-type">number</span>; }
+<span class="code-keyword">interface</span> UsuarioAdmin extends <span class="code-type">UsuarioBase</span> { permisos: <span class="code-type">string[]</span>; }
+
+<span class="code-comment">// Con types, se combina con &amp;</span>
+<span class="code-keyword">type</span> UsuarioMod = <span class="code-type">UsuarioBase</span> &amp; { permisos: <span class="code-type">string[]</span> };
+
+<span class="code-comment">// Ambos producen los mismos campos finales</span></code></pre>
+            <div class="comparison">
+              <div class="comparison-bad">
+                <h4>&#10007; Repeticion de campos</h4>
+            <pre class="code-block"><code><span class="code-keyword">type</span> Producto {
+  id; nombre; precio; stock; <span class="code-comment">// y en el siguiente...</span>
+}
+<span class="code-keyword">type</span> Servicio {
+  id; nombre; precio; duracion; <span class="code-comment">// campos repetidos</span>
+}</code></pre>
+              </div>
+              <div class="comparison-good">
+                <h4>&#10003; Composicion con &amp;</h4>
+            <pre class="code-block"><code><span class="code-keyword">type</span> Base = { id; nombre; precio };
+<span class="code-keyword">type</span> Producto = <span class="code-type">Base</span> &amp; { stock: <span class="code-type">number</span> };
+<span class="code-keyword">type</span> Servicio = <span class="code-type">Base</span> &amp; { duracion: <span class="code-type">number</span> };
+<span class="code-comment">// Un solo lugar para los campos comunes</span></code></pre>
+              </div>
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Combina tres types pequenos
+              (<code>Base</code>, <code>ConIdentificacion</code>, <code>ConFechas</code>) en uno solo.
+              Crea un objeto que los satisfaga y muéstralo en consola.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 3.7 -->
+        <article class="lesson" id="leccion-3-7" aria-labelledby="leccion-3-7-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-3-7"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-3-7-title">3.7 Optional chaining y nullish coalescing tipados</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <strong>Optional chaining</strong> (<code>?.</code>) accede de forma segura a
+              propiedades de valores que podrian ser null/undefined. El
+              <strong>nullish coalescing</strong> (<code>??</code>) entrega un valor por defecto solo
+              cuando hay null/undefined. TypeScript las entiende y ajusta los tipos automaticamente.
+            </p>            <h4 id="m3-subtema-chaining">Optional chaining</h4>            <pre class="code-block"><code><span class="code-keyword">type</span> Perfil = {
+  contacto: { telefono?: <span class="code-type">string</span> } | <span class="code-keyword">null</span>;
+};
+
+<span class="code-keyword">const</span> perfil: <span class="code-type">Perfil</span> = { contacto: <span class="code-keyword">null</span> };
+
+<span class="code-comment">// ?. detiene la cadena si algo es null/undefined</span>
+<span class="code-comment">// El tono del telefono o undefined</span>
+<span class="code-keyword">const</span> telefono = perfil.contacto?.telefono;
+console.<span class="code-func">log</span>(telefono); <span class="code-comment">// undefined (sin error)</span>
+
+<span class="code-comment">// Sin ?. habria un TypeError</span>
+<span class="code-comment">// const roto = perfil.contacto.telefono; // Error TS y runtime</span></code></pre>            <h4 id="m3-subtema-nullish">Nullish coalescing ??</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">saludo</span>(nombre?: <span class="code-type">string</span>): <span class="code-type">string</span> {
+  <span class="code-comment">// ?? usa el valor de la derecha SOLO si la izquierda es null/undefined</span>
+  <span class="code-keyword">return</span> <span class="code-string">`Hola, </span><span class="code-keyword">${</span>nombre ?? <span class="code-string">"Invitado"</span><span class="code-keyword">}</span><span class="code-string">`</span>;
+}
+
+console.<span class="code-func">log</span>(<span class="code-func">saludo</span>(<span class="code-string">"Ana"</span>)); <span class="code-comment">// "Hola, Ana"</span>
+console.<span class="code-func">log</span>(<span class="code-func">saludo</span>(<span class="code-keyword">undefined</span>)); <span class="code-comment">// "Hola, Invitado"</span>
+console.<span class="code-func">log</span>(<span class="code-func">saludo</span>(<span class="code-string">""</span>)); <span class="code-comment">// "Hola, " (como ?? no ignora "")</span></code></pre>            <h4 id="m3-subtema-encadenado">Combinar ambos patrones</h4>            <pre class="code-block"><code><span class="code-keyword">type</span> Cliente = {
+  datos: { usuario?: { nombre?: <span class="code-type">string</span> } } | <span class="code-keyword">null</span>;
+};
+
+<span class="code-keyword">const</span> cliente: <span class="code-type">Cliente</span> = { datos: { usuario: {} } };
+
+<span class="code-comment">// Cadena completa con valores por defecto</span>
+<span class="code-keyword">const</span> nombreCliente = cliente.datos?.usuario?.nombre ?? <span class="code-string">"Anonimo"</span>;
+
+console.<span class="code-func">log</span>(nombreCliente); <span class="code-comment">// "Anonimo"</span></code></pre>
+            <div class="comparison">
+              <div class="comparison-bad">
+                <h4>&#10007; || para por defecto</h4>
+            <pre class="code-block"><code><span class="code-comment">// || tambien ignora 0, "", false</span>
+<span class="code-keyword">const</span> cantidad = recuento || <span class="code-number">1</span>;
+<span class="code-comment">// recuento = 0 seria reemplazado por 1 (bug)</span></code></pre>
+              </div>
+              <div class="comparison-good">
+                <h4>&#10003; ?? para null/undefined</h4>
+            <pre class="code-block"><code><span class="code-comment">// ?? solo reacciona a null/undefined</span>
+<span class="code-keyword">const</span> cantidad = recuento ?? <span class="code-number">1</span>;
+<span class="code-comment">// recuento = 0 mantiene el 0 (correcto)</span></code></pre>
+              </div>
+            </div>            <div class="callout callout-warning" role="alert">
+              <strong>Diferencia clave:</strong> <code>||</code> filtra valores falsy
+              (<code>0</code>, <code>""</code>, <code>false</code>) y <code>??</code> solo elige el
+              default ante <code>null</code>/<code>undefined</code>. No los mezcles sin pensar.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Modela un carrito <code>{ items?: Item[] | null }</code>.
+              Muestra el total (o <code>0</code>) usando <code>?.</code> y <code>??</code>, y la
+              cantidad de items de forma segura ante datos incompletos.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 3.8 -->
+        <article class="lesson" id="leccion-3-8" aria-labelledby="leccion-3-8-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-3-8"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-3-8-title">3.8 Ejercicio: validador de formularios tipado</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Un validador de formularios es el caso perfecto para tipado avanzado:
+              unions, literales, narrowing y guards trabajan juntos para aceptar solo datos validos.
+            </p>            <h4 id="m3-subtema-tipos-valid">Modelo de datos</h4>            <pre class="code-block"><code><span class="code-keyword">type</span> CampoValido =
+  | { resultado: <span class="code-string">"valido"</span> }
+  | { resultado: <span class="code-string">"invalido"</span>; razon: <span class="code-type">string</span> };
+
+<span class="code-keyword">type</span> Credenciales = {
+  usuario: <span class="code-type">string</span>;
+  email: <span class="code-type">string</span>;
+  edad: <span class="code-type">number</span>;
+};</code></pre>            <h4 id="m3-subtema-validadores">Validadores individuales</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">validarUsuario</span>(nombre: <span class="code-type">string</span>): <span class="code-type">CampoValido</span> {
+  <span class="code-keyword">if</span> (nombre.trim().length &lt; <span class="code-number">3</span>) {
+    <span class="code-keyword">return</span> { resultado: <span class="code-string">"invalido"</span>, razon: <span class="code-string">"Minimo 3 caracteres"</span> };
+  }
+  <span class="code-keyword">return</span> { resultado: <span class="code-string">"valido"</span> };
+}
+
+<span class="code-keyword">function</span> <span class="code-func">validarEmail</span>(email: <span class="code-type">string</span>): <span class="code-type">CampoValido</span> {
+  <span class="code-keyword">const</span> patron = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  <span class="code-keyword">if</span> (!patron.<span class="code-func">test</span>(email)) {
+    <span class="code-keyword">return</span> { resultado: <span class="code-string">"invalido"</span>, razon: <span class="code-string">"Email no valido"</span> };
+  }
+  <span class="code-keyword">return</span> { resultado: <span class="code-string">"valido"</span> };
+}
+
+<span class="code-keyword">function</span> <span class="code-func">validarEdad</span>(edad: <span class="code-type">number</span>): <span class="code-type">CampoValido</span> {
+  <span class="code-keyword">if</span> (edad &lt; <span class="code-number">13</span> || edad &gt; <span class="code-number">120</span>) {
+    <span class="code-keyword">return</span> { resultado: <span class="code-string">"invalido"</span>, razon: <span class="code-string">"Edad fuera de rango"</span> };
+  }
+  <span class="code-keyword">return</span> { resultado: <span class="code-string">"valido"</span> };
+}</code></pre>            <h4 id="m3-subtema-orquestador">Orquestador con narrowing</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">validarFormulario</span>(c: <span class="code-type">Credenciales</span>): <span class="code-type">CampoValido</span> {
+  <span class="code-keyword">const</span> chequeos = [
+    <span class="code-func">validarUsuario</span>(c.usuario),
+    <span class="code-func">validarEmail</span>(c.email),
+    <span class="code-func">validarEdad</span>(c.edad),
+  ];
+
+  <span class="code-keyword">for</span> (<span class="code-keyword">const</span> chequeo <span class="code-keyword">of</span> chequeos) {
+    <span class="code-keyword">if</span> (chequeo.resultado === <span class="code-string">"invalido"</span>) {
+      <span class="code-keyword">return</span> chequeo; <span class="code-comment">// narrowing: aqui chequeo.razon existe</span>
+    }
+  }
+  <span class="code-keyword">return</span> { resultado: <span class="code-string">"valido"</span> };
+}
+
+<span class="code-keyword">const</span> entrada: <span class="code-type">Credenciales</span> = {
+  usuario: <span class="code-string">"an"</span>,
+  email: <span class="code-string">"correo-invalido"</span>,
+  edad: <span class="code-number">200</span>,
+};
+
+<span class="code-comment">// Acceso seguro a "razon" gracias a la union discriminada</span>
+<span class="code-keyword">const</span> resultado = <span class="code-func">validarFormulario</span>(entrada);
+<span class="code-keyword">if</span> (resultado.resultado === <span class="code-string">"invalido"</span>) {
+  console.<span class="code-func">log</span>(<span class="code-string">`Error: </span><span class="code-keyword">${</span>resultado.razon<span class="code-keyword">}</span><span class="code-string">`</span>);
+} <span class="code-keyword">else</span> {
+  console.<span class="code-func">log</span>(<span class="code-string">"Formulario valido"</span>);
+}</code></pre>            <div class="callout callout-success" role="note">
+              <strong>Reto extra:</strong> Agrega validacion de contrasena (longitud minima de 8,
+              al menos un numero y una mayuscula) y genera mensajes especificos. Luego conecta el
+              validador a un formulario HTML real con <code>addEventListener</code>.
+            </div>          </div>
+        </article>
+      </div>
+      <div class="module-next-bar">
+        <h3>Siguiente: Modulo 4 &mdash; Interfaces y Objetos</h3>
+        <p>Continua tu aprendizaje con el siguiente modulo</p>
+        <button class="btn btn-primary module-next-btn" data-next="4">Siguiente Modulo &rarr;</button>
+      </div>
+    </section>

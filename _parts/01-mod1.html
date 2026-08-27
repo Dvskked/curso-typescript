@@ -1,0 +1,486 @@
+<!-- MODULO 1: FUNDAMENTOS Y CONFIGURACION -->
+    <section class="module" id="modulo-1" aria-labelledby="modulo-1-title">
+      <div class="container">
+        <div class="module-progress-header">
+          <span class="module-progress-label">Modulo 1 &mdash; 0/8 lecciones</span>
+          <div class="progress-bar-container"><div class="progress-fill" style="width:0%"></div></div>
+          <button class="module-back-btn" type="button" onclick="document.body.classList.remove('course-mode'); document.querySelectorAll('.module[id]').forEach(function(m){m.classList.remove('active-module')}); window.scrollTo(0,0);">Volver al inicio</button>
+        </div>
+        <header class="module-header">
+          <span class="module-badge">Modulo 01</span>
+          <h2 class="section-title" id="modulo-1-title">Fundamentos y Configuracion</h2>
+          <p class="module-desc">
+            En este modulo aprenderas que es TypeScript, por que se creo, como instalarlo
+            y como configurar tu primer proyecto profesional. Configurar el compilador
+            correctamente desde el principio es la clave de todo el curso.
+          </p>
+        </header>
+
+        <!-- Leccion 1.1 -->
+        <article class="lesson" id="leccion-1-1" aria-labelledby="leccion-1-1-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-1-1"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-1-1-title">1.1 Que es TypeScript y por que usarlo</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <strong>TypeScript</strong> es un <strong>superconjunto tipado de JavaScript</strong> creado por Microsoft en 2012.
+              Todo codigo JavaScript valido es tambien TypeScript valido. Su gran diferencia: agrega
+              <strong>tipado estatico</strong>, interfaces, genericos y una deteccion de errores en
+              <strong>tiempo de desarrollo</strong>, antes de que tu codigo llegue a produccion.
+            </p>            <h4 id="m1-subtema-ts-vs-js">TypeScript vs JavaScript</h4>            <p>
+              JavaScript es dinamico: el tipo de cada valor se conoce solo en tiempo de ejecucion.
+              TypeScript le anade una capa que describe <em>que forma</em> deben tener los datos,
+              y el compilador la verifica antes de ejecutar nada.
+            </p>            <pre class="code-block"><code><span class="code-comment">// JavaScript puro: los errores aparecen en ejecucion</span>
+<span class="code-keyword">function</span> <span class="code-func">sumar</span>(a, b) {
+  <span class="code-keyword">return</span> a + b;
+}
+console.<span class="code-func">log</span>(<span class="code-func">sumar</span>(<span class="code-string">"2"</span>, <span class="code-number">3</span>)); <span class="code-comment">// "23" - nadie te aviso!</span>
+
+<span class="code-comment">// TypeScript: el compilador detiene el error</span>
+<span class="code-keyword">function</span> <span class="code-func">sumarTS</span>(a: <span class="code-type">number</span>, b: <span class="code-type">number</span>): <span class="code-type">number</span> {
+  <span class="code-keyword">return</span> a + b;
+}
+<span class="code-comment">// sumarTS("2", 3); // Error: Argument of type 'string' is not assignable</span></code></pre>            <div class="callout callout-info" role="note">
+              <strong>Dato clave:</strong> TypeScript NO se ejecuta en el navegador. Se <strong>compila</strong> a
+              JavaScript limpio. Tu navegador, Node.js y Deno entienden JavaScript; TypeScript es
+              la capa que te protege mientras desarrollas.
+            </div>            <h4 id="m1-subtema-ventajas">Ventajas principales</h4>            <ul class="lesson-list">
+              <li><strong>Errores antes de ejecutar:</strong> el compilador detecta typos, argumentos equivocados y datos mal formados.</li>
+              <li><strong>Autocompletado:</strong> tu editor conoce los tipos y te sugiere metodos y propiedades validos.</li>
+              <li><strong>Refactorizacion segura:</strong> mover, renombrar o cambiar estructuras no rompe el codigo en silencio.</li>
+              <li><strong>Auto-documentacion:</strong> los tipos describen la intencion de tu codigo.</li>
+              <li><strong>Adoptado por la industria:</strong> React, Angular, Vue, Node.js y Vite lo usan de forma nativa.</li>
+            </ul>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio Practico:</strong> Escribe una funcion <code>multiplicar(a, b)</code> en
+              JavaScript puro y provoca un error sumando strings. Luego escribe la misma funcion con
+              anotaciones <code>: number</code> y observa el error que muestra el compilador.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 1.2 -->
+        <article class="lesson" id="leccion-1-2" aria-labelledby="leccion-1-2-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-1-2"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-1-2-title">1.2 Instalacion y primer programa</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              TypeScript se distribuye como un paquete de <strong>npm</strong>. Necesitas tener instalado
+              <strong>Node.js</strong> (version 18 o superior). El compilador se llama <code>tsc</code>
+              (TypeScript Compiler) y convierte tus archivos <code>.ts</code> en <code>.js</code>.
+            </p>            <h4 id="m1-subtema-node">Requisitos previos</h4>            <pre class="code-block"><code><span class="code-comment"># Verifica que Node.js y npm esten instalados</span>
+node --version   <span class="code-comment"># v18.17.0 o superior</span>
+npm --version    <span class="code-comment"># 9.x o superior</span>
+
+<span class="code-comment"># Instala TypeScript de forma global (opcional) o local al proyecto</span>
+npm install --global typescript
+tsc --version    <span class="code-comment"># Version 5.x</span></code></pre>            <h4 id="m1-subtema-proyecto">Crea tu primer proyecto</h4>            <pre class="code-block"><code><span class="code-comment"># 1. Crea la carpeta del proyecto</span>
+mkdir mi-primer-ts
+cd mi-primer-ts
+
+<span class="code-comment"># 2. Inicializa el proyecto npm</span>
+npm init -y
+
+<span class="code-comment"># 3. Instala TypeScript como dependencia de desarrollo</span>
+npm install --save-dev typescript
+
+<span class="code-comment"># 4. Crea el archivo de configuracion</span>
+npx tsc --init</code></pre>            <h4 id="m1-subtema-hola">Tu primer archivo .ts</h4>            <pre class="code-block"><code><span class="code-comment">// saludo.ts - un parametro tipado y un retorno tipado</span>
+<span class="code-keyword">const</span> saludar = (nombre: <span class="code-type">string</span>): <span class="code-type">string</span> =&gt; {
+  <span class="code-keyword">return</span> <span class="code-string">`Hola, </span><span class="code-keyword">${</span>nombre<span class="code-keyword">}</span><span class="code-string">! Ahora usas TypeScript.`</span>;
+};
+
+console.<span class="code-func">log</span>(<span class="code-func">saludar</span>(<span class="code-string">"Andres"</span>));</code></pre>            <h4 id="m1-subtema-compilar">Compilar y ejecutar</h4>            <pre class="code-block"><code><span class="code-comment"># Compila saludo.ts y genera saludo.js</span>
+npx tsc saludo.ts
+
+<span class="code-comment"># Ejecuta el codigo compilado con Node.js</span>
+node saludo.js
+<span class="code-comment">// Hola, Andres! Ahora usas TypeScript.</span></code></pre>            <div class="comparison">
+              <div class="comparison-bad">
+                <h4>&#10007; Sin tipo en el retorno</h4>
+            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">obtenerEdad</span>() {
+  <span class="code-keyword">return</span> <span class="code-number">25</span>;
+}
+<span class="code-comment">// TypeScript infiere: number</span>
+<span class="code-comment">// Pero perdemos intencion explicita</span></code></pre>
+              </div>
+              <div class="comparison-good">
+                <h4>&#10003; Retorno explicito</h4>
+            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">obtenerEdad</span>(): <span class="code-type">number</span> {
+  <span class="code-keyword">return</span> <span class="code-number">25</span>;
+}
+<span class="code-comment">// Obliga a devolver number</span>
+<span class="code-comment">// Error si alguien cambia el contrato</span></code></pre>
+              </div>
+            </div>            <div class="callout callout-warning" role="alert">
+              <strong>Tip global vs local:</strong> Prefiere TypeScript local por proyecto. Asi cada
+              proyecto usa la version que necesita y evitas conflictos de versiones.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea un proyecto nuevo, instala TypeScript y escribe una
+              funcion <code>calcularAreaCirculo(radio: number): number</code>. Compila con
+              <code>npx tsc</code> y ejecuta el JavaScript generado.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 1.3 -->
+        <article class="lesson" id="leccion-1-3" aria-labelledby="leccion-1-3-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-1-3"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-1-3-title">1.3 El compilador tsc y el flujo de compilacion</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              El compilador <code>tsc</code> cumple dos tareas: <strong>verifica tipos</strong> y
+              <strong>transpila</strong> tu codigo a JavaScript. Entender su flujo te permite saber
+              que espera tu proyecto y como controlarlo desde terminal.
+            </p>            <h4 id="m1-subtema-flujo">El flujo de compilacion</h4>            <pre class="code-block"><code><span class="code-comment">// 1. Escribes codigo TypeScript (.ts)</span>
+<span class="code-keyword">let</span> contador: <span class="code-type">number</span> = <span class="code-number">0</span>;
+contador = contador + <span class="code-number">1</span>;
+
+<span class="code-comment">// 2. tsc verifica los tipos (analisis estatico)</span>
+<span class="code-comment">// contador = "texto"; // ts(2322): Type 'string' is not assignable to type 'number'</span>
+
+<span class="code-comment">// 3. tsc transpila a JavaScript (.js) eliminando los tipos</span>
+<span class="code-keyword">let</span> contador = <span class="code-number">0</span>;
+contador = contador + <span class="code-number">1</span>;</code></pre>            <h4 id="m1-subtema-comandos">Comandos utiles del compilador</h4>            <pre class="code-block"><code><span class="code-comment"># Compila un archivo especifico</span>
+npx tsc archivo.ts
+
+<span class="code-comment"># Compila todos los archivos segun tsconfig.json</span>
+npx tsc
+
+<span class="code-comment"># Modo observador: recompila cada vez que guardas</span>
+npx tsc --watch
+
+<span class="code-comment"># Verifica tipos sin emitir archivos (muy util en CI)</span>
+npx tsc --noEmit
+
+<span class="code-comment"># Ver tipos validos segun el archivo objetivo del DOM</span>
+npx tsc --target es2022 --lib es2022,dom archivo.ts</code></pre>            <h4 id="m1-subtema-tsconfig">Por que usar un tsconfig.json</h4>            <p>
+              Cuando el proyecto crece, compilar archivo por archivo es imposible. El archivo
+              <code>tsconfig.json</code> centraliza la configuracion: que carpetas compilar, a qué
+              version de JavaScript emitir, que tan estricto ser y donde dejar los resultados.
+            </p>            <div class="callout callout-info" role="note">
+              <strong>Regla de oro:</strong> Usa <code>npx tsc --watch</code> en desarrollo y
+              <code>npx tsc --noEmit</code> en tu pipeline de CI. Asi nunca envias codigo roto a produccion.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea tres archivos <code>.ts</code> con errores de tipo
+              distintos. Compila con <code>npx tsc --noEmit</code> y anota el codigo de error
+              (ej: ts(2322)) de cada uno. Luego activa <code>--watch</code> y corrigelos gradualmente.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 1.4 -->
+        <article class="lesson" id="leccion-1-4" aria-labelledby="leccion-1-4-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-1-4"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-1-4-title">1.4 tsconfig.json: la configuracion del proyecto</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              <code>tsconfig.json</code> es el corazon de cualquier proyecto TypeScript. Define
+              <strong>que archivos se compilan</strong> (<code>include</code>/<code>exclude</code>) y
+              <strong>como se compilan</strong> (<code>compilerOptions</code>). Aqui revisamos las
+              opciones mas importantes.
+            </p>            <h4 id="m1-subtema-config">Configuracion recomendada</h4>            <pre class="code-block"><code>{
+  <span class="code-string">"compilerOptions"</span>: {
+    <span class="code-string">"target"</span>: <span class="code-string">"ES2022"</span>,              <span class="code-comment">// Version de JS de salida</span>
+    <span class="code-string">"module"</span>: <span class="code-string">"ES2022"</span>,             <span class="code-comment">// Sistema de modulos de salida</span>
+    <span class="code-string">"moduleResolution"</span>: <span class="code-string">"bundler"</span>, <span class="code-comment">// Resolucion compatible con bundlers</span>
+    <span class="code-string">"outDir"</span>: <span class="code-string">"./dist"</span>,            <span class="code-comment">// Carpeta con el JavaScript final</span>
+    <span class="code-string">"rootDir"</span>: <span class="code-string">"./src"</span>,           <span class="code-comment">// Carpeta del codigo fuente</span>
+    <span class="code-string">"strict"</span>: <span class="code-keyword">true</span>,                <span class="code-comment">// Maximo rigor del compilador</span>
+    <span class="code-string">"noImplicitAny"</span>: <span class="code-keyword">true</span>,        <span class="code-comment">// Prohibe el tipo "any" implicito</span>
+    <span class="code-string">"noUnusedLocals"</span>: <span class="code-keyword">true</span>,       <span class="code-comment">// Error si hay variables sin usar</span>
+    <span class="code-string">"removeComments"</span>: <span class="code-keyword">true</span>,        <span class="code-comment">// Quita comentarios en el build</span>
+    <span class="code-string">"sourceMap"</span>: <span class="code-keyword">true</span>,             <span class="code-comment">// Mapas para depurar el TS real</span>
+    <span class="code-string">"forceConsistentCasingInFileNames"</span>: <span class="code-keyword">true</span>
+  },
+  <span class="code-string">"include"</span>: [<span class="code-string">"src"</span>],
+  <span class="code-string">"exclude"</span>: [<span class="code-string">"node_modules"</span>, <span class="code-string">"dist"</span>]
+}</code></pre>            <h4 id="m1-subtema-opciones">Las opciones mas importantes</h4>            <ul class="lesson-list">
+              <li><strong>target:</strong> version de JavaScript que se genera (ES2017, ES2020, ES2022).</li>
+              <li><strong>module:</strong> sistema de modulos (CommonJS para Node, ESNext para navegador).</li>
+              <li><strong>strict:</strong> activa todas las comprobaciones estrictas de una sola vez.</li>
+              <li><strong>outDir / rootDir:</strong> separa el codigo fuente (src) del resultado (dist).</li>
+              <li><strong>sourceMap:</strong> permite depurar el codigo TypeScript original desde el navegador.</li>
+            </ul>            <div class="comparison">
+              <div class="comparison-bad">
+                <h4>&#10007; Todo en la raiz, sin estructura</h4>
+            <pre class="code-block"><code>{
+  <span class="code-string">"compilerOptions"</span>: {
+    <span class="code-string">"target"</span>: <span class="code-string">"ES5"</span>,
+    <span class="code-string">"strict"</span>: <span class="code-keyword">false</span>
+  }
+}
+<span class="code-comment">// Sin outDir: el .js se mezcla con el .ts</span></code></pre>
+              </div>
+              <div class="comparison-good">
+                <h4>&#10003; Separacion de carpetas</h4>
+            <pre class="code-block"><code>{
+  <span class="code-string">"compilerOptions"</span>: {
+    <span class="code-string">"target"</span>: <span class="code-string">"ES2022"</span>,
+    <span class="code-string">"outDir"</span>: <span class="code-string">"./dist"</span>,
+    <span class="code-string">"rootDir"</span>: <span class="code-string">"./src"</span>,
+    <span class="code-string">"strict"</span>: <span class="code-keyword">true</span>
+  },
+  <span class="code-string">"include"</span>: [<span class="code-string">"src"</span>]
+}
+<span class="code-comment">// El codigo final queda limpio en dist/</span></code></pre>
+              </div>
+            </div>            <div class="callout callout-warning" role="alert">
+              <strong>Consejo:</strong> Activa <code>"strict": true</code> desde el primer dia.
+              Migrar de permisivo a estricto despues es mucho mas doloroso que empezar estricto.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea un <code>tsconfig.json</code> con <code>strict: true</code>,
+              <code>outDir</code> en <code>dist</code> y <code>rootDir</code> en <code>src</code>.
+              Coloca un archivo en <code>src</code>, compila con <code>npx tsc</code> y verifica que
+              el JavaScript quede en <code>dist</code>.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 1.5 -->
+        <article class="lesson" id="leccion-1-5" aria-labelledby="leccion-1-5-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-1-5"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-1-5-title">1.5 TypeScript en el navegador con HTML y CSS</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              TypeScript cobra todo su valor cuando lo usas junto a <strong>HTML</strong> y
+              <strong>CSS</strong>. Un proyecto web típico tiene estructura HTML semantica, estilos
+              con CSS y logica escrita en TypeScript que el navegador recibe como JavaScript.
+            </p>            <h4 id="m1-subtema-html">HTML semantico bien estructurado</h4>            <pre class="code-block"><code>&lt;<span class="code-tag">main</span> <span class="code-attr">class</span>=<span class="code-string">"app"</span>&gt;
+  &lt;<span class="code-tag">h1</span>&gt;Lista de tareas con TypeScript&lt;/<span class="code-tag">h1</span>&gt;
+  &lt;<span class="code-tag">form</span> <span class="code-attr">id</span>=<span class="code-string">"taskForm"</span>&gt;
+    &lt;<span class="code-tag">label</span> <span class="code-attr">for</span>=<span class="code-string">"task"</span>&gt;Nueva tarea&lt;/<span class="code-tag">label</span>&gt;
+    &lt;<span class="code-tag">input</span> <span class="code-attr">type</span>=<span class="code-string">"text"</span> <span class="code-attr">id</span>=<span class="code-string">"task"</span>
+           <span class="code-attr">placeholder</span>=<span class="code-string">"Escribe una tarea"</span> <span class="code-attr">required</span>&gt;
+    &lt;<span class="code-tag">button</span> <span class="code-attr">type</span>=<span class="code-string">"submit"</span>&gt;Agregar&lt;/<span class="code-tag">button</span>&gt;
+  &lt;/<span class="code-tag">form</span>&gt;
+  &lt;<span class="code-tag">ul</span> <span class="code-attr">id</span>=<span class="code-string">"taskList"</span>&gt;&lt;/<span class="code-tag">ul</span>&gt;
+&lt;/<span class="code-tag">main</span>&gt;</code></pre>            <h4 id="m1-subtema-css">CSS limpio y moderno</h4>            <pre class="code-block"><code><span class="code-selector">.app</span> {
+  <span class="code-property">max-width</span>: <span class="code-value">600px</span>;
+  <span class="code-property">margin-inline</span>: <span class="code-value">auto</span>;
+  <span class="code-property">padding-inline</span>: <span class="code-value">1rem</span>;
+}
+<span class="code-selector">form</span> { <span class="code-property">display</span>: <span class="code-value">flex</span>; <span class="code-property">gap</span>: <span class="code-value">0.5rem</span>; }
+<span class="code-selector">input</span> {
+  <span class="code-property">flex</span>: <span class="code-value">1</span>;
+  <span class="code-property">padding</span>: <span class="code-value">0.5rem 0.75rem</span>;
+  <span class="code-property">border-radius</span>: <span class="code-value">8px</span>;
+  <span class="code-property">border</span>: <span class="code-value">1px solid #cbd5e1</span>;
+}</code></pre>            <h4 id="m1-subtema-logica">Logica en TypeScript</h4>            <pre class="code-block"><code><span class="code-comment">// app.ts - selecciona elementos del DOM de forma tipada</span>
+<span class="code-keyword">const</span> form = document.<span class="code-func">querySelector</span>(<span class="code-string">"#taskForm"</span>) <span class="code-keyword">as</span> HTMLFormElement;
+<span class="code-keyword">const</span> input = document.<span class="code-func">querySelector</span>(<span class="code-string">"#task"</span>) <span class="code-keyword">as</span> HTMLInputElement;
+<span class="code-keyword">const</span> lista = document.<span class="code-func">querySelector</span>(<span class="code-string">"#taskList"</span>)!
+
+form.<span class="code-func">addEventListener</span>(<span class="code-string">"submit"</span>, (e) =&gt; {
+  e.<span class="code-func">preventDefault</span>();
+  <span class="code-keyword">const</span> texto = input.value.<span class="code-func">trim</span>();
+  <span class="code-keyword">if</span> (!texto) <span class="code-keyword">return</span>;
+
+  <span class="code-keyword">const</span> item = document.<span class="code-func">createElement</span>(<span class="code-string">"li"</span>);
+  item.textContent = texto;
+  lista.<span class="code-func">appendChild</span>(item);
+  input.value = <span class="code-string">""</span>;
+});</code></pre>            <div class="callout callout-info" role="note">
+              <strong>Para el navegador:</strong> el HTML carga el archivo <code>.js</code> compilado,
+              no el <code>.ts</code>. Con <code>type="module"</code> y <code>import</code>/
+              <code>export</code> puedes dividir tu logica en modulos.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea un <code>index.html</code> con un formulario, un
+              <code>styles.css</code> con estilos basicos y un <code>app.ts</code> que valide el
+              formulario. Compila con <code>npx tsc</code> y vincula el JavaScript generado.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 1.6 -->
+        <article class="lesson" id="leccion-1-6" aria-labelledby="leccion-1-6-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-1-6"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-1-6-title">1.6 Type checking: errores en tiempo de diseno</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              La mayor virtud de TypeScript es detectar problemas <strong>antes</strong> de ejecutar.
+              Con la extension del editor y el compilador observador, los errores aparecen al escribir
+              y no cuando el usuario final abre la aplicacion.
+            </p>            <h4 id="m1-subtema-tsc-errors">Errores de asignacion</h4>            <pre class="code-block"><code><span class="code-keyword">let</span> edad: <span class="code-type">number</span> = <span class="code-number">30</span>;
+<span class="code-comment">// edad = "treinta"; // ts(2322): Type 'string' is not assignable to type 'number'</span>
+
+<span class="code-keyword">function</span> <span class="code-func">esMayor</span>(valor: <span class="code-type">number</span>): <span class="code-type">boolean</span> {
+  <span class="code-keyword">return</span> valor &gt;= <span class="code-number">18</span>;
+}
+
+<span class="code-comment">// esMayor("18"); // ts(2345): Argument of type 'string' is not assignable</span>
+
+<span class="code-keyword">const</span> numeros: <span class="code-type">number[]</span> = [<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>];
+<span class="code-comment">// numeros.push("cuatro"); // Error: string no es number</span></code></pre>            <h4 id="m1-subtema-narrowing-errors">Errores al acceder a propiedades</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> producto: { nombre: <span class="code-type">string</span>; precio: <span class="code-type">number</span> } = {
+  nombre: <span class="code-string">"Teclado"</span>,
+  precio: <span class="code-number">120.5</span>,
+};
+
+<span class="code-comment">// producto.stock; // ts(2339): Property 'stock' does not exist on type ...</span>
+<span class="code-comment">// producto.precio.toUpperCase(); // Error: toUpperCase no existe en number</span>
+
+console.<span class="code-func">log</span>(producto.nombre.<span class="code-func">toUpperCase</span>()); <span class="code-comment">// Correcto</span></code></pre>            <div class="callout callout-warning" role="alert">
+              <strong>El compilador no frena tu codigo:</strong> los errores de tipo se reportan pero
+              el JavaScript se genera de todos modos (con <code>tsc</code> por defecto). En CI usa
+              <code>--noEmit</code> para bloquear el despliegue cuando existan errores.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea un objeto con forma <code>{ usuario: string; puntos: number }</code>.
+              Intenta: (1) sumar un string, (2) llamar un metodo que no existe, (3) asignar un tipo
+              equivocado. Copia los mensajes de error y explica cada uno.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 1.7 -->
+        <article class="lesson" id="leccion-1-7" aria-labelledby="leccion-1-7-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-1-7"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-1-7-title">1.7 Inferencia de tipos y anotaciones basicas</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              TypeScript es inteligente: <strong>infiere</strong> el tipo de muchas variables sin que
+              tengas que escribirlo. Esa inferencia es la que vuelve el lenguaje rapido de escribir.
+              Las <strong>anotaciones</strong> (<code>: tipo</code>) se reservan para casos donde la
+              inferencia falla o quieres ser explicito.
+            </p>            <h4 id="m1-subtema-inferencia">Inferencia automatica</h4>            <pre class="code-block"><code><span class="code-comment">// Inferencia: TS deduce el tipo del valor inicial</span>
+<span class="code-keyword">const</span> nombre = <span class="code-string">"Ana"</span>;       <span class="code-comment">// const nombre: string</span>
+<span class="code-keyword">let</span> puntos = <span class="code-number">100</span>;          <span class="code-comment">// let puntos: number</span>
+<span class="code-keyword">let</span> activo = <span class="code-keyword">true</span>;         <span class="code-comment">// let activo: boolean</span>
+<span class="code-keyword">const</span> tags = [<span class="code-string">"ts"</span>, <span class="code-string">"js"</span>]; <span class="code-comment">// const tags: string[]</span>
+
+<span class="code-comment">// El tipo inferido se aplica luego</span>
+puntos = <span class="code-number">99</span>;   <span class="code-comment">// ok</span>
+<span class="code-comment">// puntos = "cien"; // Error: no se puede cambiar el tipo</span></code></pre>            <h4 id="m1-subtema-anotaciones">Anotaciones explicitas</h4>            <pre class="code-block"><code><span class="code-comment">// Anotacion: declaras el tipo tu mismo/a</span>
+<span class="code-keyword">let</span> contador: <span class="code-type">number</span> = <span class="code-number">0</span>;
+<span class="code-keyword">let</span> mensaje: <span class="code-type">string</span>;
+mensaje = <span class="code-string">"inicializado despues"</span>; <span class="code-comment">// ok</span>
+
+<span class="code-comment">// Sin valor inicial, sin anotacion, el tipo es any</span>
+<span class="code-keyword">let</span> algo; <span class="code-comment">// let algo: any - evitalo</span>
+
+<span class="code-comment">// Para arrays y funciones, las anotaciones ayudan</span>
+<span class="code-keyword">const</span> ids: <span class="code-type">number[]</span> = [<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>];
+<span class="code-keyword">const</span> pares: [<span class="code-type">string</span>, <span class="code-type">number</span>] = [<span class="code-string">"clave"</span>, <span class="code-number">42</span>];
+
+<span class="code-keyword">function</span> <span class="code-func">saludar</span>(nombre: <span class="code-type">string</span>): <span class="code-type">string</span> {
+  <span class="code-keyword">return</span> <span class="code-string">`Hola </span><span class="code-keyword">${</span>nombre<span class="code-keyword">}</span><span class="code-string">`</span>;
+}</code></pre>            <div class="comparison">
+              <div class="comparison-bad">
+                <h4>&#10007; Redundancia de tipos</h4>
+            <pre class="code-block"><code><span class="code-keyword">const</span> nombre: <span class="code-type">string</span> = <span class="code-string">"Ana"</span>;
+<span class="code-comment">// El literal ya es string;</span>
+<span class="code-comment">// la anotacion no aporta nada</span></code></pre>
+              </div>
+              <div class="comparison-good">
+                <h4>&#10003; Inferencia util y limpia</h4>
+            <pre class="code-block"><code><span class="code-keyword">const</span> nombre = <span class="code-string">"Ana"</span>;
+<span class="code-comment">// TS infiere string automaticamente</span>
+<span class="code-comment">// Menos ruido, mismo tipo</span></code></pre>
+              </div>
+            </div>            <div class="callout callout-info" role="note">
+              <strong>Buen equilibrio:</strong> deja la inferencia para las variables simples y anota
+              <strong>parametros de funciones</strong>, <strong>retornos</strong> y limites de
+              <strong>contexto</strong> (eventos, callbacks, desestructuracion).
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Declara 5 variables dejando que TS infiera el tipo. Pasa el
+              mouse sobre cada una en el editor y confirma el tipo deducido. Luego anota
+              explicitamente 3 variables mas usando los tipos <code>string</code>, <code>number[]</code>
+              y <code>boolean[]</code>.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 1.8 -->
+        <article class="lesson" id="leccion-1-8" aria-labelledby="leccion-1-8-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-1-8"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-1-8-title">1.8 Ejercicio: configura tu primer proyecto</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Es momento de unir todo lo aprendido en un proyecto real. Configuraremos una
+              aplicacion de consola con TypeScript que permita gestionar una lista de tareas por
+              terminal. Aplicaras instalacion, tsconfig y compilacion.
+            </p>            <h4 id="m1-subtema-paso1">Paso 1: estructura y configuracion</h4>            <pre class="code-block"><code><span class="code-comment"># Estructura del proyecto</span>
+mi-tareas/
+  package.json
+  tsconfig.json
+  src/
+    index.ts</code></pre>            <pre class="code-block"><code><span class="code-comment">// tsconfig.json</span>
+{
+  <span class="code-string">"compilerOptions"</span>: {
+    <span class="code-string">"target"</span>: <span class="code-string">"ES2022"</span>,
+    <span class="code-string">"module"</span>: <span class="code-string">"CommonJS"</span>,
+    <span class="code-string">"rootDir"</span>: <span class="code-string">"./src"</span>,
+    <span class="code-string">"outDir"</span>: <span class="code-string">"./dist"</span>,
+    <span class="code-string">"strict"</span>: <span class="code-keyword">true</span>
+  },
+  <span class="code-string">"include"</span>: [<span class="code-string">"src"</span>]
+}</code></pre>            <h4 id="m1-subtema-paso2">Paso 2: logica de la aplicacion</h4>            <pre class="code-block"><code><span class="code-comment">// src/index.ts</span>
+<span class="code-keyword">type</span> Tarea = {
+  id: <span class="code-type">number</span>;
+  titulo: <span class="code-type">string</span>;
+  completada: <span class="code-type">boolean</span>;
+};
+
+<span class="code-keyword">const</span> tareas: <span class="code-type">Tarea[]</span> = [];
+
+<span class="code-keyword">function</span> <span class="code-func">agregar</span>(titulo: <span class="code-type">string</span>): <span class="code-type">void</span> {
+  <span class="code-keyword">const</span> nueva: <span class="code-type">Tarea</span> = {
+    id: tareas.length + <span class="code-number">1</span>,
+    titulo,
+    completada: <span class="code-keyword">false</span>,
+  };
+  tareas.<span class="code-func">push</span>(nueva);
+}
+
+<span class="code-keyword">function</span> <span class="code-func">completar</span>(id: <span class="code-type">number</span>): <span class="code-type">void</span> {
+  <span class="code-keyword">const</span> tarea = tareas.<span class="code-func">find</span>(t =&gt; t.id === id);
+  <span class="code-keyword">if</span> (tarea) tarea.completada = <span class="code-keyword">true</span>;
+}
+
+<span class="code-keyword">function</span> <span class="code-func">listar</span>(): <span class="code-type">void</span> {
+  tareas.<span class="code-func">forEach</span>(t =&gt; {
+    <span class="code-keyword">const</span> estado = t.completada ? <span class="code-string">"[x]"</span> : <span class="code-string">"[ ]"</span>;
+    console.<span class="code-func">log</span>(<span class="code-string">`</span><span class="code-keyword">${estado}</span><span class="code-string"> </span><span class="code-keyword">${</span>t.id<span class="code-keyword">}</span><span class="code-string">. </span><span class="code-keyword">${</span>t.titulo<span class="code-keyword">}</span><span class="code-string">`</span>);
+  });
+}
+
+<span class="code-func">agregar</span>(<span class="code-string">"Aprender TypeScript"</span>);
+<span class="code-func">agregar</span>(<span class="code-string">"Configurar tsconfig"</span>);
+<span class="code-func">agregar</span>(<span class="code-string">"Compilar el proyecto"</span>);
+<span class="code-func">completar</span>(<span class="code-number">1</span>);
+<span class="code-func">listar</span>();</code></pre>            <h4 id="m1-subtema-paso3">Paso 3: compilar y ejecutar</h4>            <pre class="code-block"><code><span class="code-comment"># Compila todo segun tsconfig</span>
+npx tsc
+
+<span class="code-comment"># Ejecuta la aplicacion</span>
+node dist/index.js
+
+<span class="code-comment">// [x] 1. Aprender TypeScript</span>
+<span class="code-comment">// [ ] 2. Configurar tsconfig</span>
+<span class="code-comment">// [ ] 3. Compilar el proyecto</span></code></pre>            <div class="callout callout-success" role="note">
+              <strong>Reto extra:</strong> Agrega una funcion <code>eliminar(id)</code> que quite una
+              tarea del array usando <code>filter</code>, y una funcion <code>pendientes()</code> que
+              cuente cuantas tareas faltan por completar. Verifica todo con <code>npx tsc --noEmit</code>.
+            </div>          </div>
+        </article>
+      </div>
+      <div class="module-next-bar">
+        <h3>Siguiente: Modulo 2 &mdash; Tipos Primitivos y Anotaciones</h3>
+        <p>Continua tu aprendizaje con el siguiente modulo</p>
+        <button class="btn btn-primary module-next-btn" data-next="2">Siguiente Modulo &rarr;</button>
+      </div>
+    </section>

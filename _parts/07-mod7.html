@@ -1,0 +1,467 @@
+<!-- MODULO 7: GENERICOS -->
+    <section class="module" id="modulo-7" aria-labelledby="modulo-7-title">
+      <div class="container">
+        <div class="module-progress-header">
+          <span class="module-progress-label">Modulo 7 &mdash; 0/8 lecciones</span>
+          <div class="progress-bar-container"><div class="progress-fill" style="width:0%"></div></div>
+          <button class="module-back-btn" type="button" onclick="document.body.classList.remove('course-mode'); document.querySelectorAll('.module[id]').forEach(function(m){m.classList.remove('active-module')}); window.scrollTo(0,0);">Volver al inicio</button>
+        </div>
+        <header class="module-header">
+          <span class="module-badge">Modulo 07</span>
+          <h2 class="section-title" id="modulo-7-title">Genericos</h2>
+          <p class="module-desc">
+            Los <strong>genericos</strong> permiten escribir codigo que funciona con muchos tipos
+            sin perder el tipado: funciones, clases, constrains, default types, utilidades y buenas
+            practicas. Es el corazon de las librerias modernas.
+          </p>
+        </header>
+
+        <!-- Leccion 7.1 -->
+        <article class="lesson" id="leccion-7-1" aria-labelledby="leccion-7-1-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-7-1"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-7-1-title">7.1 Por que genericos: el problema de any</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Sin genericos caemos en <code>any</code>, que desactiva la seguridad de tipos.
+              Los <strong>genericos</strong> capturen el tipo en una variable (<code>T</code>) y lo
+              mantienen a lo largo de la funcion, clase o interface.
+            </p>            <h4 id="m7-subtema-any">El problema con any</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">primero</span>(lista: <span class="code-type">any[]</span>): <span class="code-type">any</span> {
+  <span class="code-keyword">return</span> lista[<span class="code-number">0</span>];
+}
+
+<span class="code-keyword">const</span> num = <span class="code-func">primero</span>([<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>]);
+num.<span class="code-func">toUpperCase</span>(); <span class="code-comment">// compila (any) y explota en runtime: numero no tiene toUpperCase()</span>
+<span class="code-comment">// Perdimos toda la ayuda del editor</span></code></pre>            <h4 id="m7-subtema-generico">Con genericos</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">primero</span>&lt;T&gt;(lista: <span class="code-type">T[]</span>): <span class="code-type">T</span> {
+  <span class="code-keyword">return</span> lista[<span class="code-number">0</span>];
+}
+
+<span class="code-keyword">const</span> num = <span class="code-func">primero</span>([<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>]);  <span class="code-comment">// T = number</span>
+<span class="code-keyword">const</span> texto = <span class="code-func">primero</span>([<span class="code-string">"a"</span>, <span class="code-string">"b"</span>]); <span class="code-comment">// T = string</span>
+
+<span class="code-comment">// num es number: toUpperCase no compila aqui (bien!)</span>
+<span class="code-comment">// num.toFixed(2); // ok: number tiene toFixed</span>
+console.<span class="code-func">log</span>(num, texto);</code></pre>            <h4 id="m7-subtema-inferencia">Inferencia y sintaxis explicita</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">reflejar</span>&lt;T&gt;(valor: <span class="code-type">T</span>): <span class="code-type">T</span> {
+  <span class="code-keyword">return</span> valor;
+}
+
+<span class="code-comment">// Implicito: se infiere solo</span>
+<span class="code-keyword">const</span> a = <span class="code-func">reflejar</span>(<span class="code-string">"hola"</span>);
+
+<span class="code-comment">// Explicito: cuando quieres fijar el tipo</span>
+<span class="code-keyword">const</span> b = <span class="code-func">reflejar</span>&lt;<span class="code-type">number</span>&gt;(<span class="code-number">42</span>);</code></pre>
+            <div class="callout callout-warning" role="alert">
+              <strong>any es contagioso:</strong> una sola funcion <code>any</code> en el camino
+              erosiona el tipado del resto. Los genericos son la alternativa segura y mantenible.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Escribe <code>ultimo&lt;T&gt;(lista: T[]): T</code> y un
+              <code>intercambiar&lt;T,U&gt;(par: [T, U]): [U, T]</code>. Pruebalos con strings y
+              numeros y confirma que los retornos conservan el tipo original.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 7.2 -->
+        <article class="lesson" id="leccion-7-2" aria-labelledby="leccion-7-2-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-7-2"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-7-2-title">7.2 Tipos genericos en funciones</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Las funciones genericas pueden tener <strong>varias variables de tipo</strong> y
+              combinar con el sistema de inferencias de TypeScript. Son la herramienta para APIs
+              expresivas y seguras.
+            </p>            <h4 id="m7-subtema-multi">Multiples genericos</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">emparejar</span>&lt;K, V&gt;(clave: <span class="code-type">K</span>, valor: <span class="code-type">V</span>): { clave: <span class="code-type">K</span>; valor: <span class="code-type">V</span> } {
+  <span class="code-keyword">return</span> { clave, valor };
+}
+
+<span class="code-keyword">const</span> par = <span class="code-func">emparejar</span>(<span class="code-string">"edad"</span>, <span class="code-number">26</span>);
+console.<span class="code-func">log</span>(par.clave.toUpperCase(), par.valor.toFixed(<span class="code-number">0</span>)); <span class="code-comment">// EDAD 26</span></code></pre>            <h4 id="m7-subtema-generico-array">Genericos sobre arrays</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">mover</span>&lt;T&gt;(origen: <span class="code-type">T[]</span>, destino: <span class="code-type">T[]</span>, indice: <span class="code-type">number</span>): <span class="code-type">T[]</span> {
+  <span class="code-keyword">const</span> [extraido] = origen.<span class="code-func">splice</span>(indice, <span class="code-number">1</span>);
+  destino.<span class="code-func">push</span>(extraido);
+  <span class="code-keyword">return</span> origen;
+}
+
+<span class="code-keyword">const</span> pendientes = [<span class="code-string">"tarea1"</span>, <span class="code-string">"tarea2"</span>];
+<span class="code-keyword">const</span> hechas: <span class="code-type">string[]</span> = [];
+
+<span class="code-func">mover</span>(pendientes, hechas, <span class="code-number">0</span>); <span class="code-comment">// T infiere string de ambos arrays</span>
+console.<span class="code-func">log</span>(pendientes, hechas); <span class="code-comment">// ["tarea2"] ["tarea1"]</span></code></pre>            <h4 id="m7-subtema-tipos-compuestos">Genericos con tipos compuestos</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Resultado&lt;TExitoso, TError&gt; {
+  ok: <span class="code-type">boolean</span>;
+  dato: <span class="code-type">TExitoso</span> | <span class="code-keyword">undefined</span>;
+  error?: <span class="code-type">TError</span>;
+}
+
+<span class="code-keyword">const</span> exito: <span class="code-type">Resultado</span>&lt;<span class="code-type">string</span>, <span class="code-type">Error</span>&gt; = { ok: <span class="code-keyword">true</span>, dato: <span class="code-string">"cargado"</span> };
+<span class="code-keyword">const</span> falla: <span class="code-type">Resultado</span>&lt;<span class="code-type">string</span>, <span class="code-type">Error</span>&gt; = { ok: <span class="code-keyword">false</span>, dato: <span class="code-keyword">undefined</span>, error: <span class="code-keyword">new</span> Error(<span class="code-string">"404"</span>) };
+
+<span class="code-keyword">function</span> <span class="code-func">mostrar</span>&lt;<span class="code-type">T</span>&gt;(r: <span class="code-type">Resultado</span>&lt;<span class="code-type">T</span>, <span class="code-type">Error</span>&gt;): <span class="code-type">void</span> {
+  <span class="code-keyword">if</span> (r.ok) console.<span class="code-func">log</span>(r.dato);
+  <span class="code-keyword">else</span> console.<span class="code-func">log</span>(<span class="code-string">"Error:"</span>, r.error?.message);
+}
+
+<span class="code-func">mostrar</span>(exito);
+<span class="code-func">mostrar</span>&lt;<span class="code-type">string</span>&gt;(falla);</code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>naming:</strong> por convencion: <code>T</code> = tipo, <code>K</code> = clave
+              (key), <code>V</code> = valor, <code>U</code> = siguiente variable. Descriptivos
+              (<code>Entidad</code>) se usan en proyectos grandes.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea <code>identidadPareja&lt;A, B&gt;(a: A, b: B): [A, B]</code>
+              y <code>unirArrays&lt;T&gt;(a: T[], b: T[]): T[]</code>. Utilizalos con objetos propios
+              y comprueba que el editor autocompleta las propiedades.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 7.3 -->
+        <article class="lesson" id="leccion-7-3" aria-labelledby="leccion-7-3-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-7-3"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-7-3-title">7.3 Clases genericas y constrains</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Las <strong>clases genericas</strong> guardan el tipo a nivel de instancia, y los
+              <strong>constrains</strong> (<code>extends Tipominimo</code>) restringen que tipos
+              pueden usarse.
+            </p>            <h4 id="m7-subtema-clase">Clase generica</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> Caja&lt;T&gt; {
+  <span class="code-keyword">constructor</span>(<span class="code-keyword">public</span> contenido: <span class="code-type">T</span>) {}
+
+  <span class="code-func">obtener</span>(): <span class="code-type">T</span> {
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.contenido;
+  }
+}
+
+<span class="code-keyword">const</span> cajaTexto = <span class="code-keyword">new</span> Caja&lt;<span class="code-type">string</span>&gt;(<span class="code-string">"sorpresa"</span>);
+<span class="code-keyword">const</span> cajaNumero = <span class="code-keyword">new</span> Caja&lt;<span class="code-type">number</span>&gt;(<span class="code-number">7</span>);
+
+console.<span class="code-func">log</span>(cajaTexto.<span class="code-func">obtener</span>().toUpperCase());
+console.<span class="code-func">log</span>(cajaNumero.<span class="code-func">obtener</span>().toFixed(<span class="code-number">2</span>));</code></pre>            <h4 id="m7-subtema-constrain">Constrains con extends</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> TieneLongitud {
+  longitud: <span class="code-type">number</span>;
+}
+
+<span class="code-keyword">function</span> <span class="code-func">medirLongitud</span>&lt;T extends <span class="code-type">TieneLongitud</span>&gt;(valor: <span class="code-type">T</span>): <span class="code-type">number</span> {
+  <span class="code-keyword">return</span> valor.longitud; <span class="code-comment">// garantizado que existe</span>
+}
+
+console.<span class="code-func">log</span>(<span class="code-func">medirLongitud</span>(<span class="code-string">"hola"</span>));       <span class="code-comment">// 4  (string tiene longitud)</span>
+console.<span class="code-func">log</span>(<span class="code-func">medirLongitud</span>([<span class="code-number">1</span>, <span class="code-number">2</span>]));    <span class="code-comment">// 2  (array tiene longitud)</span>
+<span class="code-comment">// medirLongitud(42); // Error: number no tiene "longitud"</span></code></pre>            <h4 id="m7-subtema-keyof">Constraints con keyof</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">obtenerPropiedad</span>&lt;T, K extends keyof T&gt;(objeto: <span class="code-type">T</span>, clave: <span class="code-type">K</span>): <span class="code-type">T[K]</span> {
+  <span class="code-keyword">return</span> objeto[clave];
+}
+
+<span class="code-keyword">const</span> usuario = { nombre: <span class="code-string">"Ana"</span>, edad: <span class="code-number">26</span>, activo: <span class="code-keyword">true</span> };
+
+console.<span class="code-func">log</span>(<span class="code-func">obtenerPropiedad</span>(usuario, <span class="code-string">"nombre"</span>)); <span class="code-comment">// string</span>
+console.<span class="code-func">log</span>(<span class="code-func">obtenerPropiedad</span>(usuario, <span class="code-string">"edad"</span>));   <span class="code-comment">// number</span>
+<span class="code-comment">// obtenerPropiedad(usuario, "apellido"); // Error: clave invalida</span></code></pre>
+            <div class="callout callout-warning" role="alert">
+              <strong>K extends keyof T:</strong> restringe la clave a las que existen en T. Muy
+              comun en bibliotecas de formularios, ORMs y stores de estado.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea <code>Pila&lt;T&gt;</code> con <code>push</code>,
+              <code>pop</code> y <code>vacia()</code>. Escribe <code>claveDe&lt;T&gt;(obj, ...nombres: (keyof T)[])</code>
+              y usalo para extraer solo algunas propiedades de un objeto.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 7.4 -->
+        <article class="lesson" id="leccion-7-4" aria-labelledby="leccion-7-4-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-7-4"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-7-4-title">7.4 Genericos con default types</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Los <strong>tipos por defecto</strong> (<code>&lt;T = ...&gt;</code>) dan un tipo
+              cuando no se pasa ni se puede inferir. Son la API de docenas de funciones de utilidad.
+            </p>            <h4 id="m7-subtema-default">Tipo por defecto en funciones</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">crearEstado</span>&lt;T = <span class="code-type">string</span>&gt;(valorInicial?: <span class="code-type">T</span>) {
+  <span class="code-keyword">let</span> valor = valorInicial;
+  <span class="code-keyword">return</span> {
+    <span class="code-func">leer</span>() { <span class="code-keyword">return</span> valor; },
+    <span class="code-func">escribir</span>(nuevo: <span class="code-type">T</span>) { valor = nuevo; },
+  };
+}
+
+<span class="code-keyword">const</span> estado = <span class="code-func">crearEstado</span>(); <span class="code-comment">// T = string (default)</span>
+estado.<span class="code-func">escribir</span>(<span class="code-string">"ok"</span>);
+<span class="code-comment">// estado.escribir(1); // Error: T era string</span></code></pre>            <h4 id="m7-subtema-default-clase">Default en clases</h4>            <pre class="code-block"><code><span class="code-keyword">class</span> Cola&lt;T = <span class="code-type">unknown</span>&gt; {
+  <span class="code-keyword">private</span> items: <span class="code-type">T[]</span> = [];
+
+  <span class="code-func">encolar</span>(item: <span class="code-type">T</span>): <span class="code-type">void</span> {
+    <span class="code-keyword">this</span>.items.<span class="code-func">push</span>(item);
+  }
+
+  <span class="code-func">desencolar</span>(): <span class="code-type">T</span> | <span class="code-keyword">undefined</span> {
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.items.<span class="code-func">shift</span>();
+  }
+}
+
+<span class="code-keyword">const</span> colaGen = <span class="code-keyword">new</span> Cola(); <span class="code-comment">// Cola&lt;unknown&gt; si no se infiere</span>
+colaGen.<span class="code-func">encolar</span>(<span class="code-string">"a"</span>); <span class="code-comment">// ok</span></code></pre>            <h4 id="m7-subtema-default-interface">Default en interfaces</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Respuesta&lt;T = <span class="code-type">any</span>&gt; {
+  status: <span class="code-type">number</span>;
+  data: <span class="code-type">T</span>;
+}
+
+<span class="code-keyword">const</span> generica: <span class="code-type">Respuesta</span> = { status: <span class="code-number">200</span>, data: <span class="code-string">"sin tipado"</span> };
+<span class="code-keyword">const</span> tipada: <span class="code-type">Respuesta</span>&lt;{ id: <span class="code-type">number</span> }&gt; = { status: <span class="code-number">200</span>, data: { id: <span class="code-number">1</span> } };</code></pre>
+            <div class="callout callout-warning" role="alert">
+              <strong>Ojo con el typo:</strong> en el ejemplo <code>colaGen</code> esta escrito mal a
+              proposito como ejercicio mental: el metodo se llama <code>encolar</code>.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Crea <code>anotador&lt;T = string&gt;</code> que devuelva
+              <code>(valor: T) =&gt; T</code>. Usa el default sin pasarlo y luego pasalo
+              explicitamente con un objeto. Verifica que solo acepta ese tipo.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 7.5 -->
+        <article class="lesson" id="leccion-7-5" aria-labelledby="leccion-7-5-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-7-5"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-7-5-title">7.5 Genericos en interfaces y alias</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Interfaces y alias pueden ser <strong>genericos</strong>, lo que permite construir
+              tipos reutilizables parametrizables: pares, resultados, paginas, eventos.
+            </p>            <h4 id="m7-subtema-interface">Interface generica</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> ApiEstado&lt;T&gt; {
+  cargando: <span class="code-type">boolean</span>;
+  error: <span class="code-type">string</span> | <span class="code-keyword">null</span>;
+  datos: <span class="code-type">T</span>;
+}
+
+<span class="code-keyword">const</span> estadoUsuario: <span class="code-type">ApiEstado</span>&lt;<span class="code-type">Usuario</span>&gt; = {
+  cargando: <span class="code-keyword">false</span>,
+  error: <span class="code-keyword">null</span>,
+  datos: { id: <span class="code-number">1</span>, nombre: <span class="code-string">"Ana"</span> },
+};
+
+<span class="code-keyword">const</span> estadoPedidos: <span class="code-type">ApiEstado</span>&lt;<span class="code-type">Pedido[]</span>&gt; = {
+  cargando: <span class="code-keyword">true</span>,
+  error: <span class="code-keyword">null</span>,
+  datos: [],
+};</code></pre>            <h4 id="m7-subtema-alias">Type alias generic</h4>            <pre class="code-block"><code><span class="code-keyword">type</span> Par&lt;K, V&gt; = { clave: <span class="code-type">K</span>; valor: <span class="code-type">V</span> };
+
+<span class="code-keyword">const</span> entrada: <span class="code-type">Par</span>&lt;<span class="code-type">string</span>, <span class="code-type">number</span>&gt; = { clave: <span class="code-string">"precio"</span>, valor: <span class="code-number">120</span> };
+
+<span class="code-keyword">type</span> Mapper&lt;Entrada, Salida&gt; = (item: <span class="code-type">Entrada</span>) =&gt; <span class="code-type">Salida</span>;
+
+<span class="code-keyword">const</span> aTexto: <span class="code-type">Mapper</span>&lt;<span class="code-type">number</span>, <span class="code-type">string</span>&gt; = n =&gt; n.<span class="code-func">toString</span>();</code></pre>            <h4 id="m7-subtema-eventos">Eventos genericos</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Evento&lt;Detalle extends <span class="code-type">Record</span>&lt;<span class="code-type">string</span>, <span class="code-type">unknown</span>&gt;&gt; {
+  tipo: <span class="code-type">string</span>;
+  detalle: <span class="code-type">Detalle</span>;
+}
+
+<span class="code-keyword">const</span> clic: <span class="code-type">Evento</span>&lt;{ x: <span class="code-type">number</span>; y: <span class="code-type">number</span> }&gt; = {
+  tipo: <span class="code-string">"click"</span>,
+  detalle: { x: <span class="code-number">10</span>, y: <span class="code-number">20</span> },
+};
+
+console.<span class="code-func">log</span>(clic.detalle.x, clic.detalle.y); <span class="code-comment">// tipado por el generico</span></code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Record:</strong> <code>Record&lt;K, V&gt;</code> es una utilidad nativa
+              (modulo 9) que describe un objeto cuyas claves son del tipo K.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Define <code>Paginado&lt;T&gt;</code> con
+              <code>items</code>, <code>pagina</code>, <code>total</code>. Crea instancias para
+              <code>Producto</code> y <code>Usuario</code>. Agrega un alias <code>CallbackVoid = () =&gt; void</code>.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 7.6 -->
+        <article class="lesson" id="leccion-7-6" aria-labelledby="leccion-7-6-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-7-6"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-7-6-title">7.6 Utilidades de tipos (built-ins)</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              TypeScript trae <strong>utility types</strong>: <code>Partial</code>,
+              <code>Required</code>, <code>Readonly</code>, <code>Pick</code>, <code>Omit</code>,
+              <code>ReturnType</code> y mas. Transforman tipos existentes sin reescribirlos.
+            </p>            <h4 id="m7-subtema-basicos">Los basicos</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Producto {
+  id: <span class="code-type">number</span>;
+  nombre: <span class="code-type">string</span>;
+  precio: <span class="code-type">number</span>;
+  categoria: <span class="code-type">string</span>;
+}
+
+<span class="code-keyword">type</span> Parcial = <span class="code-type">Partial</span>&lt;Producto&gt;;   <span class="code-comment">// todas opcionales</span>
+<span class="code-keyword">type</span> Obligatorio = <span class="code-type">Required</span>&lt;Producto&gt;; <span class="code-comment">// todas obligatorias</span>
+<span class="code-keyword">type</span> Congelado = <span class="code-type">Readonly</span>&lt;Producto&gt;; <span class="code-comment">// ninguna modificable</span>
+<span class="code-keyword">type</span> NombreYPrecio = <span class="code-type">Pick</span>&lt;Producto, <span class="code-string">"nombre"</span> | <span class="code-string">"precio"</span>&gt;; <span class="code-comment">// solo esos</span>
+<span class="code-keyword">type</span> SinCategoria = <span class="code-type">Omit</span>&lt;Producto, <span class="code-string">"categoria"</span>&gt;; <span class="code-comment">// todos menos ese</span>
+
+<span class="code-keyword">const</span> cambios: <span class="code-type">Partial</span>&lt;Producto&gt; = { precio: <span class="code-number">99</span> }; <span class="code-comment">// ideal para PATCH</span></code></pre>            <h4 id="m7-subtema-return">ReturnType y otros de funciones</h4>            <pre class="code-block"><code><span class="code-keyword">function</span> <span class="code-func">crearSesion</span>(): { token: <span class="code-type">string</span>; expira: <span class="code-type">number</span> } {
+  <span class="code-keyword">return</span> { token: <span class="code-string">"abc"</span>, expira: <span class="code-number">3600</span> };
+}
+
+<span class="code-keyword">type</span> Sesion = <span class="code-type">ReturnType</span>&lt;<span class="code-keyword">typeof</span> crearSesion&gt;; <span class="code-comment">// { token: string; expira: number }</span>
+
+<span class="code-keyword">type</span> Parametros = <span class="code-type">Parameters</span>&lt;<span class="code-keyword">typeof</span> crearSesion&gt;; <span class="code-comment">// []</span>
+
+<span class="code-keyword">class</span> Cargo {
+  <span class="code-keyword">constructor</span>(<span class="code-keyword">public</span> nombre: <span class="code-type">string</span>) {}
+}
+<span class="code-keyword">type</span> Instancia = <span class="code-type">InstanceType</span>&lt;<span class="code-keyword">typeof</span> Cargo&gt;; <span class="code-comment">// Cargo (funciona con clases)</span></code></pre>            <h4 id="m7-subtema-record">Record y extraccion</h4>            <pre class="code-block"><code><span class="code-keyword">type</span> Roles = <span class="code-string">"admin"</span> | <span class="code-string">"editor"</span> | <span class="code-string">"lector"</span>;
+<span class="code-keyword">type</span> Permisos = <span class="code-type">Record</span>&lt;Roles, <span class="code-type">string[]</span>&gt;;
+
+<span class="code-keyword">const</span> permisos: <span class="code-type">Permisos</span> = {
+  admin: [<span class="code-string">"*"</span>],
+  editor: [<span class="code-string">"crear"</span>, <span class="code-string">"editar"</span>],
+  lector: [<span class="code-string">"leer"</span>],
+};
+
+<span class="code-keyword">type</span> SoloExito = <span class="code-type">Extract</span>&lt;<span class="code-string">"ok"</span> | <span class="code-string">"fail"</span> | <span class="code-string">"ok"</span>, <span class="code-string">"ok"</span>&gt;; <span class="code-comment">// "ok"</span>
+<span class="code-keyword">type</span> SinError = <span class="code-type">Exclude</span>&lt;<span class="code-string">"ok"</span> | <span class="code-string">"fail"</span>, <span class="code-string">"fail"</span>&gt;; <span class="code-comment">// "ok"</span></code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Combinalas:</strong> <code>Pick</code> + <code>Partial</code> es el patron de
+              formularios de edicion: <code>Partial&lt;Pick&lt;Usuario, "nombre" | "bio"&gt;&gt;</code>.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Con tu <code>Usuario</code> preferido, crea tipos para:
+              edicion parcial, perfil publico (Pick de 3 campos), snapshot Readonly y
+              resultado de una funcion con ReturnType.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 7.7 -->
+        <article class="lesson" id="leccion-7-7" aria-labelledby="leccion-7-7-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-7-7"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-7-7-title">7.7 Template literal types</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Los <strong>template literal types</strong> construyen cadenas tipadas usando
+              backticks. Combinados con <code>typeof</code>, <code>keyof</code> y genericos generan
+              strings validos que el editor valida.
+            </p>            <h4 id="m7-subtema-template">Template basico</h4>            <pre class="code-block"><code><span class="code-keyword">type</span> Saludo = <span class="code-string">`Hola </span><span class="code-keyword">${string}</span><span class="code-string">`</span>;
+<span class="code-keyword">type</span> SesionId = <span class="code-string">`ses_</span><span class="code-keyword">${number}</span><span class="code-string">`</span>;
+
+<span class="code-keyword">const</span> s1: <span class="code-type">Saludo</span> = <span class="code-string">"Hola Ana"</span>;
+<span class="code-keyword">const</span> s2: <span class="code-type">SesionId</span> = <span class="code-string">"ses_1234"</span>;
+<span class="code-comment">// const s3: SesionId = "ses_abcdef"; // Error: no es un numero</span></code></pre>            <h4 id="m7-subtema-combinacion">Con unions</h4>            <pre class="code-block"><code><span class="code-keyword">type</span> Direccion = <span class="code-string">"izquierda"</span> | <span class="code-string">"derecha"</span>;
+<span class="code-keyword">type</span> EventoFlecha = <span class="code-string">`flecha_</span><span class="code-keyword">${Direccion}</span><span class="code-string">`</span>; <span class="code-comment">// "flecha_izquierda" | "flecha_derecha"</span>
+
+<span class="code-keyword">type</span> Cambio = <span class="code-string">`cambiar_</span><span class="code-keyword">${Direccion}</span><span class="code-string">`</span>;
+
+<span class="code-keyword">const</span> e: <span class="code-type">EventoFlecha</span> = <span class="code-string">"flecha_derecha"</span>;</code></pre>            <h4 id="m7-subtema-keys">Generar claves con keyof</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Usuario {
+  nombre: <span class="code-type">string</span>;
+  email: <span class="code-type">string</span>;
+}
+
+<span class="code-keyword">type</span> Prefijos = <span class="code-string">`get_</span><span class="code-keyword">${keyof Usuario}</span><span class="code-string">`</span>;
+<span class="code-comment">// "get_nombre" | "get_email"</span>
+
+<span class="code-keyword">function</span> <span class="code-func">leer</span>(usuario: <span class="code-type">Usuario</span>, metodo: <span class="code-type">Prefijos</span>): <span class="code-type">string</span> {
+  <span class="code-keyword">const</span> clave = metodo.<span class="code-func">replace</span>(<span class="code-string">"get_"</span>, <span class="code-string">""</span>) <span class="code-keyword">as keyof Usuario</span>;
+  <span class="code-keyword">return</span> usuario[clave];
+}
+
+console.<span class="code-func">log</span>(<span class="code-func">leer</span>({ nombre: <span class="code-string">"Ana"</span>, email: <span class="code-string">"a@b.c"</span> }, <span class="code-string">"get_nombre"</span>)); <span class="code-comment">// Ana</span></code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>Donde brillan:</strong> generan ids tipados (<code>u_123</code>), eventos de DOM,
+              queries (<code>incrementar_edad</code>) y APIRest autocompletadas. Combinadas con
+              <code>as const</code> y genericos son poderosas.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Ejercicio:</strong> Define <code>Metas</code> como union de
+              <code>"crear" | "editar" | "borrar"</code> y genera los tipos de
+              <code>"boton_" + Meta</code>. Creá una funcion que use esos literales como etiquetas
+              de acceso. Prueba con un valor inválido y observa el autocompletado.
+            </div>          </div>
+        </article>
+
+        <!-- Leccion 7.8 -->
+        <article class="lesson" id="leccion-7-8" aria-labelledby="leccion-7-8-title">
+          <header class="lesson-header">
+            <button class="lesson-complete-btn" type="button" aria-label="Marcar leccion como completada" title="Marcar como completada">
+              <span class="lesson-complete-checkbox" data-lesson="leccion-7-8"></span>
+            </button>
+            <h3 class="lesson__title" id="leccion-7-8-title">7.8 Ejercicio: repositorio generico reutilizable</h3>
+          </header>
+          <div class="lesson-content">            <p>
+              Unamos todo: un <strong>repositorio generico</strong> que sirva para cualquier
+              entidad con id, reutilizando genericos, constrains, utilities y tipando el CRUD
+              completo.
+            </p>            <h4 id="m7-subtema-repo-1">Base y repositorio</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> ConId { id: <span class="code-type">number</span>; }
+
+<span class="code-keyword">class</span> Repositorio&lt;T extends <span class="code-type">ConId</span>&gt; {
+  <span class="code-keyword">private</span> datos: <span class="code-type">T[]</span> = [];
+
+  <span class="code-func">guardar</span>(item: <span class="code-type">T</span>): <span class="code-type">T</span> {
+    <span class="code-keyword">const</span> indice = <span class="code-keyword">this</span>.datos.<span class="code-func">findIndex</span>(e =&gt; e.id === item.id);
+    <span class="code-keyword">if</span> (indice &gt;= <span class="code-number">0</span>) <span class="code-keyword">this</span>.datos[indice] = item;
+    <span class="code-keyword">else</span> <span class="code-keyword">this</span>.datos.<span class="code-func">push</span>(item);
+    <span class="code-keyword">return</span> item;
+  }
+
+  <span class="code-func">porId</span>(id: <span class="code-type">number</span>): <span class="code-type">T</span> | <span class="code-keyword">undefined</span> {
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.datos.<span class="code-func">find</span>(e =&gt; e.id === id);
+  }
+
+  <span class="code-func">todos</span>(): <span class="code-type">T[]</span> {
+    <span class="code-keyword">return</span> [...<span class="code-keyword">this</span>.datos];
+  }
+
+  <span class="code-func">actualizarParcial</span>(id: <span class="code-type">number</span>, cambios: <span class="code-type">Partial</span>&lt;T&gt;): <span class="code-type">T</span> | <span class="code-keyword">undefined</span> {
+    <span class="code-keyword">const</span> actual = <span class="code-keyword">this</span>.<span class="code-func">porId</span>(id);
+    <span class="code-keyword">if</span> (!actual) <span class="code-keyword">return undefined</span>;
+    <span class="code-keyword">const</span> nuevo = { ...actual, ...cambios, id };
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.<span class="code-func">guardar</span>(nuevo);
+  }
+
+  <span class="code-func">eliminar</span>(id: <span class="code-type">number</span>): <span class="code-type">void</span> {
+    <span class="code-keyword">this</span>.datos = <span class="code-keyword">this</span>.datos.<span class="code-func">filter</span>(e =&gt; e.id !== id);
+  }
+}</code></pre>            <h4 id="m7-subtema-repo-2">Usarlo con entidades reales</h4>            <pre class="code-block"><code><span class="code-keyword">interface</span> Producto extends <span class="code-type">ConId</span> {
+  nombre: <span class="code-type">string</span>;
+  precio: <span class="code-type">number</span>;
+}
+
+<span class="code-keyword">interface</span> Cliente extends <span class="code-type">ConId</span> {
+  nombre: <span class="code-type">string</span>;
+  email: <span class="code-type">string</span>;
+}
+
+<span class="code-keyword">const</span> productos = <span class="code-keyword">new</span> Repositorio&lt;<span class="code-type">Producto</span>&gt;();
+<span class="code-keyword">const</span> clientes = <span class="code-keyword">new</span> Repositorio&lt;<span class="code-type">Cliente</span>&gt;();
+
+productos.<span class="code-func">guardar</span>({ id: <span class="code-number">1</span>, nombre: <span class="code-string">"Teclado"</span>, precio: <span class="code-number">65</span> });
+productos.<span class="code-func">guardar</span>({ id: <span class="code-number">2</span>, nombre: <span class="code-string">"Pad"</span>, precio: <span class="code-number">25</span> });
+
+clientes.<span class="code-func">guardar</span>({ id: <span class="code-number">7</span>, nombre: <span class="code-string">"Ana"</span>, email: <span class="code-string">"ana@mail.com"</span> });
+
+console.<span class="code-func">log</span>(productos.<span class="code-func">porId</span>(<span class="code-number">1</span>));
+console.<span class="code-func">log</span>(clientes.<span class="code-func">todos</span>().<span class="code-func">map</span>(c =&gt; c.email));</code></pre>            <h4 id="m7-subtema-repo-3">Proteger la inmutabilidad y editar parcial</h4>            <pre class="code-block"><code><span class="code-keyword">const</span> lista = productos.<span class="code-func">todos</span>();
+<span class="code-comment">// lista.push(...) no puede tocar el estado interno: devolvemos copia</span>
+
+productos.<span class="code-func">actualizarParcial</span>(<span class="code-number">1</span>, { precio: <span class="code-number">70</span> });
+console.<span class="code-func">log</span>(productos.<span class="code-func">porId</span>(<span class="code-number">1</span>)?.precio); <span class="code-comment">// 70</span>
+
+productos.<span class="code-func">eliminar</span>(<span class="code-number">2</span>);
+console.<span class="code-func">log</span>(productos.<span class="code-func">todos</span>().<span class="code-func">length</span>); <span class="code-comment">// 1</span></code></pre>
+            <div class="callout callout-info" role="note">
+              <strong>En sintesis:</strong> escribimos un CRUD generico una sola vez y lo reutilizamos
+              para Producto, Cliente o lo que sea que extienda <code>ConId</code>. Es exactamente el
+              patron que usan los ORMs.
+            </div>            <div class="callout callout-success" role="note">
+              <strong>Reto extra:</strong> Agrega un metodo <code>filtrar(predicado: (item: T) =&gt; boolean)</code>
+              y un contador <code>cuantos()</code>. Crea una tercera entidad <code>Pedido</code> con
+              <code>total: number</code> y usa el repositorio para filtrar pedidos caros.
+            </div>          </div>
+        </article>
+      </div>
+      <div class="module-next-bar">
+        <h3>Siguiente: Modulo 8 &mdash; Modulos y DOM</h3>
+        <p>Continua tu aprendizaje con el siguiente modulo</p>
+        <button class="btn btn-primary module-next-btn" data-next="8">Siguiente Modulo &rarr;</button>
+      </div>
+    </section>
